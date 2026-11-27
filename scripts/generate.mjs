@@ -43,7 +43,8 @@ async function fetchJSON(url, init = {}, tries = 4) {
     try {
       const res = await fetch(url, { ...init, signal: AbortSignal.timeout(30000) });
       if (res.ok) return await res.json();
-      err = new Error(`HTTP ${res.status} for ${url.slice(0, 90)}`);
+      let body = ''; try { body = (await res.text()).slice(0, 300); } catch {}
+      err = new Error(`HTTP ${res.status} for ${url.slice(0, 90)} ${body}`);
       if (res.status !== 429 && res.status < 500) break; // do not retry client errors
     } catch (e) { err = e; }
     await sleep(1500 * 2 ** i);
