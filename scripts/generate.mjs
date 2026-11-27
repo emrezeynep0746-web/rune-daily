@@ -156,7 +156,8 @@ async function itunesPreview(title, artist) {
   lastItunes = Date.now();
   let j;
   try { j = await fetchJSON(`https://itunes.apple.com/search?term=${encodeURIComponent(title + ' ' + artist)}&entity=song&limit=10&country=us`, {}, 2); } catch (e) { log('iTunes failed -', e.message); return null; }
-  const cands = (j.results || []).filter((r) => r.previewUrl).map((r) => ({ r, t: norm(stripVersion(r.trackName)), a: norm(r.artistName) }));
+  const bad = /karaoke|instrumental|cover|tribute|lullaby|piano|8-bit|music box|made famous/i;
+  const cands = (j.results || []).filter((r) => r.previewUrl && !bad.test(r.trackName + ' ' + (r.collectionName || ''))).map((r) => ({ r, t: norm(stripVersion(r.trackName)), a: norm(r.artistName) }));
   const okA = (c) => aTok.some((w) => c.a.includes(w));
   const hit = cands.find((c) => c.t === wanted && okA(c)) || cands.find((c) => c.t.length >= 4 && (c.t.includes(wanted) || wanted.includes(c.t)) && okA(c));
   return hit ? { audio: hit.r.previewUrl, t: hit.r.trackName } : null;
@@ -167,7 +168,7 @@ async function fallbackSongs(order, r, used, songs, need) {
   let tried = 0;
   for (const item of order) {
     if (songs.length >= need || tried >= 40) break;
-    if (used.has(item.id) || !item.mal) continue;
+    if (used.has(item.id) || !item.mal || item.format === 'MOVIE') continue;
     tried++;
     let themes = [];
     try { themes = await jikanThemes(item); await sleep(450); }
