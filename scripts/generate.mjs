@@ -197,7 +197,9 @@ async function claude(text, maxTokens = 4000) {
     headers: { 'content-type': 'application/json', 'x-api-key': process.env.ANTHROPIC_API_KEY, 'anthropic-version': '2023-06-01' },
     body: JSON.stringify({ model: MODEL, max_tokens: maxTokens, messages: [{ role: 'user', content: text }] }),
   }, 3);
-  return (j.content || []).map((c) => c.text || '').join('');
+  const out = (j.content || []).map((c) => c.text || '').join('');
+  if (!out.trim()) log(`empty Claude reply: stop_reason=${j.stop_reason} blocks=${(j.content || []).map((c) => c.type).join(',') || 'none'} usage=${JSON.stringify(j.usage || {})}`);
+  return out;
 }
 function extractJSON(txt) {
   const a = txt.indexOf('{'), b = txt.lastIndexOf('}');
@@ -255,14 +257,14 @@ Reply in plain text only (no JSON). For each prompt write one line "### <the pro
   let best = [];
   for (let i = 0; i < 3 && best.length < 5; i++) {
     try {
-      const raw = await claude(base, 6000);
+      const raw = await claude(base, 16000);
       const parsed = parsePromptText(raw);
       const gen = validatePrompts(parsed);
       if (gen.length < 5) log(`parsed ${parsed.prompts.length} prompts from ${raw.length} chars; shape: ${parsed.prompts.map((p) => p.q.length + 'ch/' + p.a.length + 'a/' + new Set(p.a.map((x) => x[1])).size + 't').join(' ')}; start: ${JSON.stringify(raw.slice(0, 160))}`);
       log(`prompts attempt ${i + 1}: ${gen.length} valid before fact check`);
       if (gen.length < 5) { continue; }
       // second pass: fact check
-      const check = await claude(`You are a strict fact checker for an anime trivia game. For each prompt below, delete every answer that does NOT clearly satisfy the prompt, and fix a rarity tier only if it is obviously wrong (10 common, 30 known, 60 rare, 100 obscure). Do not add new answers. Keep exactly the same plain-text format (a ### prompt line, then one "<points> | <answer>" line per answer) and the same prompts.\n\n${promptsToText(gen)}\n\nReply with that plain text only.`, 6000);
+      const check = await claude(`You are a strict fact checker for an anime trivia game. For each prompt below, delete every answer that does NOT clearly satisfy the prompt, and fix a rarity tier only if it is obviously wrong (10 common, 30 known, 60 rare, 100 obscure). Do not add new answers. Keep exactly the same plain-text format (a ### prompt line, then one "<points> | <answer>" line per answer) and the same prompts.\n\n${promptsToText(gen)}\n\nReply with that plain text only.`, 16000);
       const fixed = validatePrompts(parsePromptText(check));
       log(`prompts attempt ${i + 1}: ${fixed.length} valid after fact check`);
       if (fixed.length > best.length) best = fixed;
@@ -277,7 +279,7 @@ async function genClues(item) {
   const title = norm(item.name), alts = [item.romaji, ...item.syn].map(norm);
   const txt = await claude(`Write 5 clues for a daily "guess the anime" game. The anime is "${item.name}" (${item.year}, ${item.studio}). Synopsis for reference: ${item.desc}
 Clues go from vague to obvious. Each is one short English sentence. Clues 1-4 must not contain the title, character names or other direct giveaways; clue 5 may name a main character. Only state facts you are sure about.
-Reply JSON only: {"clues":["...","...","...","...","..."]}`, 800);
+Reply JSON only: {"clues":["...","...","...","...","..."]}`, 4000);
   const clues = (extractJSON(txt).clues || []).map(String);
   if (clues.length !== 5) throw new Error('need 5 clues');
   for (const c of clues.slice(0, 4)) { const n = norm(c); if ([title, ...alts].some((t) => t.length > 3 && n.includes(t))) throw new Error('clue leaks the title'); }
