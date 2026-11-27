@@ -195,7 +195,7 @@ async function claude(text, maxTokens = 4000) {
   const j = await fetchJSON('https://api.anthropic.com/v1/messages', {
     method: 'POST',
     headers: { 'content-type': 'application/json', 'x-api-key': process.env.ANTHROPIC_API_KEY, 'anthropic-version': '2023-06-01' },
-    body: JSON.stringify({ model: MODEL, max_tokens: maxTokens, messages: [{ role: 'user', content: text }] }),
+    body: JSON.stringify({ model: MODEL, max_tokens: Math.max(maxTokens, 3000), messages: [{ role: 'user', content: text }] }),
   }, 3);
   const out = (j.content || []).map((c) => c.text || '').join('');
   if (!out.trim()) log(`empty Claude reply: stop_reason=${j.stop_reason} blocks=${(j.content || []).map((c) => c.type).join(',') || 'none'} usage=${JSON.stringify(j.usage || {})}`);
