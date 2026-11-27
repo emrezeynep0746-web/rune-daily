@@ -1,0 +1,400 @@
+{
+ "date": "2026-11-28",
+ "generated": "2026-11-27T20:56:22.062Z",
+ "model": "claude-sonnet-5-5",
+ "prompts": [
+  {
+   "q": "Name an anime character who can use fire-based powers",
+   "a": [
+    [
+     "Natsu Dragneel|Natsu",
+     10
+    ],
+    [
+     "Roy Mustang|Mustang",
+     10
+    ],
+    [
+     "Portgas D. Ace|Ace|Fire Fist Ace",
+     10
+    ],
+    [
+     "Endeavor|Enji Todoroki",
+     30
+    ],
+    [
+     "Shoto Todoroki|Shouto Todoroki|Todoroki",
+     30
+    ],
+    [
+     "Sasuke Uchiha|Sasuke",
+     30
+    ],
+    [
+     "Itachi Uchiha|Itachi",
+     30
+    ],
+    [
+     "Hiei",
+     30
+    ],
+    [
+     "Sanji",
+     30
+    ],
+    [
+     "Shinra Kusakabe|Shinra",
+     60
+    ],
+    [
+     "Escanor",
+     60
+    ],
+    [
+     "Sabo",
+     60
+    ],
+    [
+     "Madara Uchiha|Madara",
+     60
+    ],
+    [
+     "Genryusai Yamamoto|Yamamoto|Yamamoto Genryusai",
+     60
+    ],
+    [
+     "Ryomen Sukuna|Sukuna",
+     60
+    ]
+   ]
+  },
+  {
+   "q": "Name an anime detective or detective character",
+   "a": [
+    [
+     "Conan Edogawa|Edogawa Conan|Conan",
+     10
+    ],
+    [
+     "L|L Lawliet",
+     10
+    ],
+    [
+     "Shinichi Kudo|Jimmy Kudo|Kudo Shinichi",
+     10
+    ],
+    [
+     "Heiji Hattori|Hattori Heiji",
+     30
+    ],
+    [
+     "Kogoro Mouri|Richard Moore|Mouri Kogoro",
+     30
+    ],
+    [
+     "Hajime Kindaichi|Kindaichi Hajime|Kindaichi",
+     30
+    ],
+    [
+     "Sherlock Holmes",
+     30
+    ],
+    [
+     "Osamu Dazai|Dazai",
+     30
+    ],
+    [
+     "Ranpo Edogawa|Edogawa Ranpo",
+     60
+    ],
+    [
+     "Shinya Kogami|Kogami",
+     60
+    ],
+    [
+     "Saguru Hakuba|Hakuba Saguru",
+     60
+    ],
+    [
+     "Doppo Kunikida|Kunikida",
+     60
+    ],
+    [
+     "Ayumi Yoshida",
+     100
+    ],
+    [
+     "Genta Kojima",
+     100
+    ],
+    [
+     "Mitsuhiko Tsuburaya",
+     100
+    ]
+   ]
+  },
+  {
+   "q": "Name an anime opening theme song",
+   "a": [
+    [
+     "The Cruel Angel's Thesis|Cruel Angel's Thesis|Zankoku na Tenshi no Te-ze",
+     10
+    ],
+    [
+     "Gurenge",
+     10
+    ],
+    [
+     "Guren no Yumiya|Crimson Bow and Arrow",
+     10
+    ],
+    [
+     "We Are!",
+     10
+    ],
+    [
+     "Tank!",
+     30
+    ],
+    [
+     "Unravel",
+     30
+    ],
+    [
+     "Blue Bird",
+     30
+    ],
+    [
+     "Silhouette",
+     30
+    ],
+    [
+     "Kaikai Kitan",
+     30
+    ],
+    [
+     "Peace Sign",
+     30
+    ],
+    [
+     "Again",
+     30
+    ],
+    [
+     "Cha-La Head-Cha-La",
+     30
+    ],
+    [
+     "Departure!|Departure",
+     60
+    ],
+    [
+     "Crossing Field",
+     60
+    ],
+    [
+     "Rewrite",
+     60
+    ],
+    [
+     "Haruka Kanata",
+     60
+    ],
+    [
+     "Butter-Fly",
+     60
+    ],
+    [
+     "Inner Universe",
+     100
+    ]
+   ]
+  },
+  {
+   "q": "Name a sports anime",
+   "a": [
+    [
+     "Haikyu!!|Haikyuu|Haikyuu!!",
+     10
+    ],
+    [
+     "Slam Dunk",
+     10
+    ],
+    [
+     "Kuroko's Basketball|Kuroko no Basuke",
+     10
+    ],
+    [
+     "Blue Lock",
+     10
+    ],
+    [
+     "Yuri!!! on Ice|Yuri on Ice",
+     30
+    ],
+    [
+     "Hajime no Ippo|Fighting Spirit",
+     30
+    ],
+    [
+     "The Prince of Tennis|Prince of Tennis",
+     30
+    ],
+    [
+     "Captain Tsubasa",
+     30
+    ],
+    [
+     "Free!|Free! Iwatobi Swim Club",
+     30
+    ],
+    [
+     "Ace of Diamond|Diamond no Ace",
+     30
+    ],
+    [
+     "Eyeshield 21",
+     30
+    ],
+    [
+     "Inazuma Eleven",
+     30
+    ],
+    [
+     "Ping Pong the Animation|Ping Pong",
+     60
+    ],
+    [
+     "Major",
+     60
+    ],
+    [
+     "Baby Steps",
+     60
+    ],
+    [
+     "Yowamushi Pedal",
+     60
+    ],
+    [
+     "Big Windup!|Ookiku Furikabutte",
+     60
+    ],
+    [
+     "Ahiru no Sora|Sora in the Sky",
+     100
+    ]
+   ]
+  },
+  {
+   "q": "Name an anime studio",
+   "a": [
+    [
+     "Studio Ghibli|Ghibli",
+     10
+    ],
+    [
+     "MAPPA",
+     10
+    ],
+    [
+     "Madhouse",
+     10
+    ],
+    [
+     "Kyoto Animation|KyoAni",
+     10
+    ],
+    [
+     "Toei Animation|Toei",
+     10
+    ],
+    [
+     "Bones|Studio Bones",
+     30
+    ],
+    [
+     "Ufotable",
+     30
+    ],
+    [
+     "Wit Studio|WIT",
+     30
+    ],
+    [
+     "Sunrise",
+     30
+    ],
+    [
+     "A-1 Pictures|A1 Pictures",
+     30
+    ],
+    [
+     "Trigger|Studio Trigger",
+     30
+    ],
+    [
+     "Production I.G|Production IG",
+     30
+    ],
+    [
+     "CloverWorks",
+     30
+    ],
+    [
+     "Pierrot|Studio Pierrot",
+     30
+    ],
+    [
+     "Gainax",
+     30
+    ],
+    [
+     "J.C.Staff|JC Staff",
+     60
+    ],
+    [
+     "Shaft",
+     60
+    ],
+    [
+     "Studio Deen|Deen",
+     60
+    ],
+    [
+     "Brain's Base",
+     60
+    ],
+    [
+     "Lerche",
+     60
+    ],
+    [
+     "TMS Entertainment|TMS",
+     60
+    ],
+    [
+     "P.A. Works|PA Works",
+     60
+    ],
+    [
+     "Silver Link",
+     60
+    ],
+    [
+     "David Production",
+     60
+    ],
+    [
+     "Doga Kobo",
+     100
+    ],
+    [
+     "Studio 4°C|Studio 4C",
+     100
+    ]
+   ]
+  }
+ ]
+}
