@@ -238,9 +238,9 @@ function validatePrompts(obj) {
 
 async function genPrompts(recent, r) {
   if (MOCK) return MOCK_PROMPTS;
-  const topics = shuffle(['characters', 'villains', 'anime series by genre', 'anime movies', 'abilities and powers', 'studios and creators', 'food and places in anime', 'sports anime', 'mecha and sci-fi', 'fantasy and isekai', 'school life and romance', 'animals and mascots', 'theme songs and music', 'iconic catchphrases or objects'], r).slice(0, 5);
+  const topics = shuffle(['characters', 'villains', 'anime series by genre', 'anime movies', 'abilities and powers', 'studios and creators', 'food and places in anime', 'sports anime', 'mecha and sci-fi', 'fantasy and isekai', 'school life and romance', 'animals and mascots', 'theme songs and music', 'iconic catchphrases or objects'], r).slice(0, 7);
   const base = `You write the daily open-ended prompts for an anime guessing game similar to Krillion. Players type any valid answer and score by how rare it is.
-Write exactly 5 NEW prompts, one for each of these themes: ${topics.join('; ')}.
+Write exactly 7 NEW prompts, one for each of these themes (the 5 best will be used): ${topics.join('; ')}.
 Rules:
 - Each prompt is a short English instruction such as "Name an anime character with blue hair" or "Name an anime set in space". Many valid answers must exist.
 - Every listed answer MUST be clearly and verifiably correct for the prompt. Prefer well-known anime. If unsure, leave the answer out.
@@ -256,11 +256,13 @@ Reply in plain text only (no JSON). For each prompt write one line "### <the pro
   for (let i = 0; i < 3 && best.length < 5; i++) {
     try {
       const gen = validatePrompts(parsePromptText(await claude(base, 6000)));
-      if (gen.length < 5) { best = gen.length > best.length ? gen : best; continue; }
+      log(`prompts attempt ${i + 1}: ${gen.length} valid before fact check`);
+      if (gen.length < 5) { continue; }
       // second pass: fact check
       const check = await claude(`You are a strict fact checker for an anime trivia game. For each prompt below, delete every answer that does NOT clearly satisfy the prompt, and fix a rarity tier only if it is obviously wrong (10 common, 30 known, 60 rare, 100 obscure). Do not add new answers. Keep exactly the same plain-text format (a ### prompt line, then one "<points> | <answer>" line per answer) and the same prompts.\n\n${promptsToText(gen)}\n\nReply with that plain text only.`, 6000);
       const fixed = validatePrompts(parsePromptText(check));
-      best = fixed.length >= 5 ? fixed.slice(0, 5) : (fixed.length > best.length ? fixed : best);
+      log(`prompts attempt ${i + 1}: ${fixed.length} valid after fact check`);
+      if (fixed.length > best.length) best = fixed;
     } catch (e) { log('prompt attempt failed:', e.message); }
   }
   if (best.length < 5) throw new Error(`could only build ${best.length}/5 valid prompts`);
