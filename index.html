@@ -443,6 +443,25 @@ async function loadDay(day){
     DAYDATA[day]=j&&(Array.isArray(j.prompts)||Array.isArray(j.songs)||j.clip)?j:null}catch(e){DAYDATA[day]=null}
   return DAYDATA[day];
 }
+let API='';
+async function loadConfig(){
+  try{const r=await fetch('data/config.json',{cache:'no-cache'});if(r.ok){const j=await r.json();if(typeof j.api==='string'&&/^https:\/\//.test(j.api))API=j.api.replace(/\/$/,'')}}catch(e){}
+}
+const playerId=()=>{try{let v=localStorage.getItem('rune:pid');if(!v){v=(crypto.randomUUID?crypto.randomUUID():String(Math.random()).slice(2)+Date.now());localStorage.setItem('rune:pid',v)}return v}catch(e){return 'anon-'+Date.now()}};
+const MIN_PLAYERS=30;
+const tierFromShare=s=>s>=.2?10:s>=.05?30:s>=.01?60:100;
+// Registers the player's answer and returns how common it is today (null if the API is unavailable).
+async function rarity(day,i,key){
+  if(!API||day!==today())return null;
+  try{
+    const iso=new Date(day*DAY_MS).toISOString().slice(0,10);
+    const r=await fetch(API+'/answer',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({day:iso,i,pid:playerId(),key}),signal:AbortSignal.timeout(2500)});
+    if(!r.ok)return null;const j=await r.json();
+    if(!(j.total>0))return null;
+    const share=j.count/j.total;
+    return {total:j.total,share,p:j.total>=MIN_PLAYERS?tierFromShare(share):null};
+  }catch(e){return null}
+}
 async function loadAnime(){
   if(loadAnime.done)return;loadAnime.done=1;
   try{const r=await fetch('data/anime.json');if(r.ok){const j=await r.json();if(Array.isArray(j.names)){ANIMEX=j.names;ANIMEALL=null}}}catch(e){}
@@ -465,7 +484,7 @@ function route(){
   app.replaceChildren();
   const rid=++routeId,run=()=>{if(rid!==routeId)return;({home:viewHome,quiz:viewQuiz,songs:()=>viewRiddle('songs'),clip:()=>viewRiddle('clip'),archive:viewArchive,crew:viewCrew,faq:viewFaq}[v]||viewHome)();window.scrollTo(0,0)};
   if(['crew','faq'].includes(v))return run();
-  Promise.race([Promise.all([loadDay(viewDay),loadAnime()]),new Promise(r=>setTimeout(r,2500))]).then(run,run);
+  Promise.race([Promise.all([loadDay(viewDay),loadAnime(),loadConfig()]),new Promise(r=>setTimeout(r,2500))]).then(run,run);
 }
 window.addEventListener('hashchange',route);
 
@@ -778,11 +797,17 @@ function viewQuiz(){
       const btn=h('button',{class:'btn'},'Lock in');
       const fill=h('i'),lab=h('span',{class:'tleft'},SECS+'s');
       let done=false;
-      const submit=()=>{
+      const submit=async()=>{
         if(done)return;done=true;clearInterval(timer);
         const txt=input.value.trim(),n=nn(txt);
         const hit=n?it.ans.find(a=>a.names.includes(n)):null;
-        p.r[p.cur]=!n?{t:'',p:0,m:'miss'}:hit?{t:txt,p:hit.p,l:hit.label,m:'hit'}:{t:txt,p:10,m:'unlisted'};
+        let rec=!n?{t:'',p:0,m:'miss'}:hit?{t:txt,p:hit.p,l:hit.label,m:'hit'}:{t:txt,p:10,m:'unlisted'};
+        if(hit){
+          input.disabled=true;btn.disabled=true;
+          const live=await rarity(day,p.cur,hit.label);
+          if(live){rec.share=live.share;rec.total=live.total;if(live.p)rec.p=live.p}
+        }
+        p.r[p.cur]=rec;
         setP('quiz',day,p);draw();
       };
       const start=Date.now();
@@ -805,6 +830,7 @@ function viewQuiz(){
         burst(tier,r.p),
         h('div',{class:'big'},r.t||'Time ran out'),
         r.m==='unlisted'?h('div',{class:'note'},'Not on our list, so it scores the base 10 points.'):null,
+        r.share!=null?h('div',{class:'note'},(r.share*100<1?'<1':Math.round(r.share*100))+'% of today\'s players gave this answer'+(r.total<MIN_PLAYERS?' (early estimate: points use our own rarity guess until '+MIN_PLAYERS+' players have played)':'')):null,
         better.length?h('div',{class:'note'},'Rarer answers: '+better.join(', ')):null));
       app.append(ledger(day,p,'last'));
       app.append(h('div',{class:'actions'},h('button',{class:'btn',onclick:()=>{p.cur++;if(p.cur>=5)complete('quiz',day,p);else setP('quiz',day,p);draw()}},p.cur===4?'See result':'Next prompt')));

@@ -1,0 +1,81 @@
+name: Deploy API
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['worker/**', '.github/workflows/deploy-api.yml']
+
+permissions:
+  contents: write
+
+concurrency:
+  group: deploy-api
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    env:
+      CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+      CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+      WRANGLER_SEND_METRICS: 'false'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Check secrets
+        id: sec
+        run: |
+          if [ -z "$CLOUDFLARE_API_TOKEN" ] || [ -z "$CLOUDFLARE_ACCOUNT_ID" ]; then
+            echo "::warning::Skipping: add repository secrets CLOUDFLARE_API_TOKEN and CLOUDFLARE_ACCOUNT_ID, then run this workflow again."
+            echo "ok=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "ok=true" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Make sure the account has a workers.dev subdomain
+        if: steps.sec.outputs.ok == 'true'
+        run: |
+          API="https://api.cloudflare.com/client/v4/accounts/$CLOUDFLARE_ACCOUNT_ID/workers/subdomain"
+          SUB=$(curl -s -H "Authorization: Bearer $CLOUDFLARE_API_TOKEN" "$API" | node -e 'let s="";process.stdin.on("data",d=>s+=d).on("end",()=>{try{console.log(JSON.parse(s).result.subdomain||"")}catch{console.log("")}})')
+          if [ -z "$SUB" ]; then
+            echo "No workers.dev subdomain yet, registering one"
+            curl -s -X PUT -H "Authorization: Bearer $CLOUDFLARE_API_TOKEN" -H "Content-Type: application/json" \
+              -d "{\"subdomain\":\"runedaily-$RANDOM$RANDOM\"}" "$API" | head -c 300 || true
+          else
+            echo "Subdomain: $SUB"
+          fi
+
+      - name: Create the D1 database if needed
+        if: steps.sec.outputs.ok == 'true'
+        working-directory: worker
+        run: |
+          find_id() { npx --yes wrangler@4 d1 list --json | node -e 'let s="";process.stdin.on("data",d=>s+=d).on("end",()=>{const l=JSON.parse(s);const x=l.find(d=>d.name==="rune-daily");console.log(x?x.uuid:"")})'; }
+          ID=$(find_id)
+          if [ -z "$ID" ]; then npx --yes wrangler@4 d1 create rune-daily; ID=$(find_id); fi
+          [ -n "$ID" ] || { echo "::error::Could not find or create the D1 database"; exit 1; }
+          sed -i "s/REPLACE_ME/$ID/" wrangler.toml
+          npx --yes wrangler@4 d1 execute rune-daily --remote --file schema.sql
+
+      - name: Deploy the Worker
+        if: steps.sec.outputs.ok == 'true'
+        working-directory: worker
+        run: npx --yes wrangler@4 deploy 2>&1 | tee /tmp/deploy.log
+
+      - name: Publish the API address for the site
+        if: steps.sec.outputs.ok == 'true'
+        run: |
+          URL=$(grep -oE 'https://[A-Za-z0-9._-]+\.workers\.dev' /tmp/deploy.log | head -1)
+          [ -n "$URL" ] || { echo "::error::Could not read the Worker URL from the deploy log"; exit 1; }
+          mkdir -p data
+          printf '{ "api": "%s" }\n' "$URL" > data/config.json
+          git config user.name "rune-daily-bot"
+          git config user.email "actions@users.noreply.github.com"
+          git add data/config.json
+          if git diff --cached --quiet; then echo "config unchanged"; exit 0; fi
+          git commit -m "config: API address"
+          git pull --rebase origin main
+          git push
