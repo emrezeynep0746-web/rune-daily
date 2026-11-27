@@ -58,13 +58,13 @@ async function writeJSON(file, obj) { await fs.mkdir(path.dirname(file), { recur
 /* ---------- AniList (anime pool, titles, genres, studios) ---------- */
 const ANILIST = 'https://graphql.anilist.co';
 const POOL_QUERY = `query($page:Int){Page(page:$page,perPage:50){media(type:ANIME,sort:POPULARITY_DESC,format_in:[TV,MOVIE]){
-  id title{romaji english} synonyms seasonYear genres format description(asHtml:false) studios(isMain:true){nodes{name}}}}}`;
+  id idMal title{romaji english} synonyms seasonYear genres format description(asHtml:false) studios(isMain:true){nodes{name}}}}}`;
 
 async function loadPool() {
   if (MOCK) return MOCK_POOL;
   const cache = path.join(DATA, 'pool.json');
   const cached = await readJSON(cache, null);
-  if (cached && Date.now() - cached.at < 14 * 864e5 && cached.items?.length > 200) return cached.items;
+  if (cached && Date.now() - cached.at < 14 * 864e5 && cached.items?.length > 200 && 'mal' in cached.items[0]) return cached.items;
   const items = [];
   for (let page = 1; page <= 8; page++) {
     const j = await fetchJSON(ANILIST, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ query: POOL_QUERY, variables: { page } }) });
@@ -72,7 +72,7 @@ async function loadPool() {
       const name = m.title.english || m.title.romaji;
       if (!name) continue;
       items.push({
-        id: m.id, name, romaji: m.title.romaji || name, english: m.title.english || '',
+        id: m.id, mal: m.idMal || 0, name, romaji: m.title.romaji || name, english: m.title.english || '',
         syn: (m.synonyms || []).filter((s) => /^[\x20-\x7e]+$/.test(s)).slice(0, 4),
         year: m.seasonYear || 0, genres: (m.genres || []).slice(0, 2), format: m.format,
         studio: m.studios?.nodes?.[0]?.name || '', desc: (m.description || '').replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim().slice(0, 700),
@@ -119,6 +119,74 @@ function toSong(item, theme, r) {
     y: item.year, st: item.studio || 'Unknown studio', ge: item.genres.join(' / ') || 'Anime',
     audio, video: video.link, s, e: s + 20,
   };
+}
+
+/* ---------- Fallback when AnimeThemes is down: Jikan (MyAnimeList) theme list + iTunes 30 s previews ---------- */
+const stripJP = (x) => String(x).replace(/\s*\([^)]*[^\x00-\x7F][^)]*\)/g, '').replace(/[^\x00-\x7F]+/g, ' ').replace(/\s+/g, ' ').trim();
+const stripVersion = (x) => String(x).replace(/\s*[\(\[].*?[\)\]]/g, '').replace(/\s*-\s*(tv|anime|opening|ending|from|short).*$/i, '').trim();
+
+function parseTheme(str, type) {
+  const m = String(str).match(/"(.+?)"\s+by\s+(.+?)(?:\s*\((?:eps?|ep)\b[^)]*\))?\s*$/i);
+  if (!m) return null;
+  const title = stripJP(m[1]), artist = stripJP(m[2]);
+  return title && artist ? { type, title, artist } : null;
+}
+async function jikanThemes(item) {
+  if (!item.mal) return [];
+  const j = await fetchJSON(`https://api.jikan.moe/v4/anime/${item.mal}/themes`, {}, 2);
+  const out = [];
+  for (const x of j.data?.openings || []) { const t = parseTheme(x, 'OP'); if (t) out.push(t); }
+  for (const x of j.data?.endings || []) { const t = parseTheme(x, 'ED'); if (t) out.push(t); }
+  return out;
+}
+// Only used when Jikan cannot be reached. The song is still verified against iTunes (title and artist must match).
+async function claudeThemes(item) {
+  const txt = await claude(`Name the single most famous opening or ending theme song of the anime "${item.name}" (${item.year}). Reply with exactly one line: TYPE | Song title (romanized, as on streaming services) | Artist. TYPE is OP or ED. If you are not sure, reply only: UNKNOWN`, 120);
+  const m = txt.match(/^\s*(OP|ED)\s*\|\s*(.+?)\s*\|\s*(.+?)\s*$/m);
+  return m ? [{ type: m[1], title: m[2], artist: m[3] }] : [];
+}
+
+let lastItunes = 0;
+async function itunesPreview(title, artist) {
+  const wanted = norm(stripVersion(title));
+  const aTok = norm(artist).split(' ').filter((w) => w.length > 2);
+  if (!wanted || !aTok.length) return null;
+  const wait = 3500 - (Date.now() - lastItunes); // Apple allows about 20 searches a minute
+  if (wait > 0) await sleep(wait);
+  lastItunes = Date.now();
+  let j;
+  try { j = await fetchJSON(`https://itunes.apple.com/search?term=${encodeURIComponent(title + ' ' + artist)}&entity=song&limit=10&country=us`, {}, 2); } catch (e) { log('iTunes failed -', e.message); return null; }
+  const cands = (j.results || []).filter((r) => r.previewUrl).map((r) => ({ r, t: norm(stripVersion(r.trackName)), a: norm(r.artistName) }));
+  const okA = (c) => aTok.some((w) => c.a.includes(w));
+  const hit = cands.find((c) => c.t === wanted && okA(c)) || cands.find((c) => c.t.length >= 4 && (c.t.includes(wanted) || wanted.includes(c.t)) && okA(c));
+  return hit ? { audio: hit.r.previewUrl, t: hit.r.trackName } : null;
+}
+
+async function fallbackSongs(order, r, used, songs, need) {
+  log('AnimeThemes unavailable: using Jikan + iTunes previews for songs');
+  let tried = 0;
+  for (const item of order) {
+    if (songs.length >= need || tried >= 40) break;
+    if (used.has(item.id) || !item.mal) continue;
+    tried++;
+    let themes = [];
+    try { themes = await jikanThemes(item); await sleep(450); }
+    catch (e) {
+      log('Jikan failed for', item.name, '-', e.message);
+      try { themes = await claudeThemes(item); } catch (e2) { log('Claude theme lookup failed -', e2.message); }
+    }
+    for (const t of shuffle(themes, r).slice(0, 2)) {
+      const pv = await itunesPreview(t.title, t.artist);
+      if (!pv) continue;
+      songs.push({
+        aid: item.id, a: item.name, alt: [...new Set([item.romaji, item.english, ...item.syn].filter((x) => x && x !== item.name))],
+        t: t.title, by: t.artist, type: t.type, y: item.year, st: item.studio || 'Unknown studio', ge: item.genres.join(' / ') || 'Anime',
+        audio: pv.audio, video: '', s: 0, e: 20,
+      });
+      used.add(item.id); log('song (preview):', item.name, '-', t.title);
+      break;
+    }
+  }
 }
 
 /* ---------- Claude API (prompts + clip clues) ---------- */
@@ -256,6 +324,7 @@ async function buildDay(date, pool, hist) {
       } catch (e) { log('clues failed for', item.name, '-', e.message); }
     }
   }
+  if (songs.length < 5 && !MOCK) await fallbackSongs(order, r, used, songs, 5);
   const okSongs = songs.length >= 5;
   if (!okSongs) log(`WARNING: only ${songs.length}/5 songs found - writing day without songs (site uses its built-in list)`);
   if (!clip) log('WARNING: no clip found - writing day without clip (site uses its built-in list)');
