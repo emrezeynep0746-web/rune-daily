@@ -1,8 +1,9 @@
 {
- "at": 1795812850970,
+ "at": 1795815576049,
  "items": [
   {
    "id": 16498,
+   "mal": 16498,
    "name": "Attack on Titan",
    "romaji": "Shingeki no Kyojin",
    "english": "Attack on Titan",
@@ -23,6 +24,7 @@
   },
   {
    "id": 101922,
+   "mal": 38000,
    "name": "Demon Slayer: Kimetsu no Yaiba",
    "romaji": "Kimetsu no Yaiba",
    "english": "Demon Slayer: Kimetsu no Yaiba",
@@ -43,6 +45,7 @@
   },
   {
    "id": 113415,
+   "mal": 40748,
    "name": "JUJUTSU KAISEN",
    "romaji": "Jujutsu Kaisen",
    "english": "JUJUTSU KAISEN",
@@ -61,6 +64,7 @@
   },
   {
    "id": 1535,
+   "mal": 1535,
    "name": "Death Note",
    "romaji": "DEATH NOTE",
    "english": "Death Note",
@@ -78,6 +82,7 @@
   },
   {
    "id": 21459,
+   "mal": 31964,
    "name": "My Hero Academia",
    "romaji": "Boku no Hero Academia",
    "english": "My Hero Academia",
@@ -96,6 +101,7 @@
   },
   {
    "id": 11061,
+   "mal": 11061,
    "name": "Hunter x Hunter (2011)",
    "romaji": "HUNTER×HUNTER (2011)",
    "english": "Hunter x Hunter (2011)",
@@ -113,6 +119,7 @@
   },
   {
    "id": 21087,
+   "mal": 30276,
    "name": "One-Punch Man",
    "romaji": "One Punch Man",
    "english": "One-Punch Man",
@@ -132,6 +139,7 @@
   },
   {
    "id": 21,
+   "mal": 21,
    "name": "ONE PIECE",
    "romaji": "ONE PIECE",
    "english": "ONE PIECE",
@@ -151,6 +159,7 @@
   },
   {
    "id": 20605,
+   "mal": 22319,
    "name": "Tokyo Ghoul",
    "romaji": "Tokyo Ghoul",
    "english": "Tokyo Ghoul",
@@ -168,6 +177,7 @@
   },
   {
    "id": 20958,
+   "mal": 25777,
    "name": "Attack on Titan Season 2",
    "romaji": "Shingeki no Kyojin Season 2",
    "english": "Attack on Titan Season 2",
@@ -188,6 +198,7 @@
   },
   {
    "id": 5114,
+   "mal": 5114,
    "name": "Fullmetal Alchemist: Brotherhood",
    "romaji": "Hagane no Renkinjutsushi: FULLMETAL ALCHEMIST",
    "english": "Fullmetal Alchemist: Brotherhood",
@@ -208,6 +219,7 @@
   },
   {
    "id": 20,
+   "mal": 20,
    "name": "Naruto",
    "romaji": "NARUTO",
    "english": "Naruto",
@@ -223,6 +235,7 @@
   },
   {
    "id": 20954,
+   "mal": 28851,
    "name": "A Silent Voice",
    "romaji": "Koe no Katachi",
    "english": "A Silent Voice",
@@ -243,6 +256,7 @@
   },
   {
    "id": 11757,
+   "mal": 11757,
    "name": "Sword Art Online",
    "romaji": "Sword Art Online",
    "english": "Sword Art Online",
@@ -261,6 +275,7 @@
   },
   {
    "id": 21519,
+   "mal": 32281,
    "name": "Your Name.",
    "romaji": "Kimi no Na wa.",
    "english": "Your Name.",
@@ -281,6 +296,7 @@
   },
   {
    "id": 99147,
+   "mal": 35760,
    "name": "Attack on Titan Season 3",
    "romaji": "Shingeki no Kyojin Season 3",
    "english": "Attack on Titan Season 3",
@@ -301,6 +317,7 @@
   },
   {
    "id": 21856,
+   "mal": 33486,
    "name": "My Hero Academia Season 2",
    "romaji": "Boku no Hero Academia 2",
    "english": "My Hero Academia Season 2",
@@ -319,6 +336,7 @@
   },
   {
    "id": 110277,
+   "mal": 40028,
    "name": "Attack on Titan Final Season",
    "romaji": "Shingeki no Kyojin: The Final Season",
    "english": "Attack on Titan Final Season",
@@ -339,6 +357,7 @@
   },
   {
    "id": 127230,
+   "mal": 44511,
    "name": "Chainsaw Man",
    "romaji": "Chainsaw Man",
    "english": "Chainsaw Man",
@@ -356,6 +375,7 @@
   },
   {
    "id": 101759,
+   "mal": 37779,
    "name": "The Promised Neverland",
    "romaji": "Yakusoku no Neverland",
    "english": "The Promised Neverland",
@@ -374,6 +394,7 @@
   },
   {
    "id": 21507,
+   "mal": 32182,
    "name": "Mob Psycho 100",
    "romaji": "Mob Psycho 100",
    "english": "Mob Psycho 100",
@@ -389,6 +410,7 @@
   },
   {
    "id": 20755,
+   "mal": 24833,
    "name": "Assassination Classroom",
    "romaji": "Ansatsu Kyoushitsu",
    "english": "Assassination Classroom",
@@ -404,6 +426,7 @@
   },
   {
    "id": 21355,
+   "mal": 31240,
    "name": "Re:ZERO -Starting Life in Another World-",
    "romaji": "Re:Zero kara Hajimeru Isekai Seikatsu",
    "english": "Re:ZERO -Starting Life in Another World-",
@@ -424,6 +447,7 @@
   },
   {
    "id": 20665,
+   "mal": 23273,
    "name": "Your lie in April",
    "romaji": "Shigatsu wa Kimi no Uso",
    "english": "Your lie in April",
@@ -444,6 +468,7 @@
   },
   {
    "id": 104578,
+   "mal": 38524,
    "name": "Attack on Titan Season 3 Part 2",
    "romaji": "Shingeki no Kyojin Season 3 Part 2",
    "english": "Attack on Titan Season 3 Part 2",
@@ -464,6 +489,7 @@
   },
   {
    "id": 1735,
+   "mal": 1735,
    "name": "Naruto: Shippuden",
    "romaji": "NARUTO: Shippuuden",
    "english": "Naruto: Shippuden",
@@ -482,6 +508,7 @@
   },
   {
    "id": 21234,
+   "mal": 31043,
    "name": "ERASED",
    "romaji": "Boku dake ga Inai Machi",
    "english": "ERASED",
@@ -501,6 +528,7 @@
   },
   {
    "id": 100166,
+   "mal": 36456,
    "name": "My Hero Academia Season 3",
    "romaji": "Boku no Hero Academia 3",
    "english": "My Hero Academia Season 3",
@@ -519,6 +547,7 @@
   },
   {
    "id": 9253,
+   "mal": 9253,
    "name": "Steins;Gate",
    "romaji": "Steins;Gate",
    "english": "Steins;Gate",
@@ -536,6 +565,7 @@
   },
   {
    "id": 97940,
+   "mal": 34572,
    "name": "Black Clover",
    "romaji": "Black Clover",
    "english": "Black Clover",
@@ -551,6 +581,7 @@
   },
   {
    "id": 20464,
+   "mal": 20583,
    "name": "HAIKYU!!",
    "romaji": "Haikyuu!!",
    "english": "HAIKYU!!",
@@ -569,6 +600,7 @@
   },
   {
    "id": 101291,
+   "mal": 37450,
    "name": "Rascal Does Not Dream of Bunny Girl Senpai",
    "romaji": "Seishun Buta Yarou wa Bunny Girl Senpai no Yume wo Minai",
    "english": "Rascal Does Not Dream of Bunny Girl Senpai",
@@ -586,6 +618,7 @@
   },
   {
    "id": 140960,
+   "mal": 50265,
    "name": "SPY x FAMILY",
    "romaji": "SPY×FAMILY",
    "english": "SPY x FAMILY",
@@ -603,6 +636,7 @@
   },
   {
    "id": 101921,
+   "mal": 37999,
    "name": "Kaguya-sama: Love is War",
    "romaji": "Kaguya-sama wa Kokurasetai: Tensaitachi no Renai Zunousen",
    "english": "Kaguya-sama: Love is War",
@@ -622,6 +656,7 @@
   },
   {
    "id": 105333,
+   "mal": 38691,
    "name": "Dr. STONE",
    "romaji": "Dr. STONE",
    "english": "Dr. STONE",
@@ -639,6 +674,7 @@
   },
   {
    "id": 101348,
+   "mal": 37521,
    "name": "Vinland Saga",
    "romaji": "VINLAND SAGA",
    "english": "Vinland Saga",
@@ -654,6 +690,7 @@
   },
   {
    "id": 21827,
+   "mal": 33352,
    "name": "Violet Evergarden",
    "romaji": "Violet Evergarden",
    "english": "Violet Evergarden",
@@ -669,6 +706,7 @@
   },
   {
    "id": 124080,
+   "mal": 42897,
    "name": "Horimiya",
    "romaji": "Horimiya",
    "english": "Horimiya",
@@ -684,6 +722,7 @@
   },
   {
    "id": 4224,
+   "mal": 4224,
    "name": "Toradora!",
    "romaji": "Toradora!",
    "english": "Toradora!",
@@ -701,6 +740,7 @@
   },
   {
    "id": 20613,
+   "mal": 22199,
    "name": "Akame ga Kill!",
    "romaji": "Akame ga Kill!",
    "english": "Akame ga Kill!",
@@ -719,6 +759,7 @@
   },
   {
    "id": 19815,
+   "mal": 19815,
    "name": "No Game, No Life",
    "romaji": "No Game No Life",
    "english": "No Game, No Life",
@@ -737,6 +778,7 @@
   },
   {
    "id": 20447,
+   "mal": 20507,
    "name": "Noragami",
    "romaji": "Noragami",
    "english": "Noragami",
@@ -754,6 +796,7 @@
   },
   {
    "id": 104276,
+   "mal": 38408,
    "name": "My Hero Academia Season 4",
    "romaji": "Boku no Hero Academia 4",
    "english": "My Hero Academia Season 4",
@@ -772,6 +815,7 @@
   },
   {
    "id": 20789,
+   "mal": 23755,
    "name": "The Seven Deadly Sins",
    "romaji": "Nanatsu no Taizai",
    "english": "The Seven Deadly Sins",
@@ -789,6 +833,7 @@
   },
   {
    "id": 269,
+   "mal": 269,
    "name": "Bleach",
    "romaji": "BLEACH",
    "english": "Bleach",
@@ -804,6 +849,7 @@
   },
   {
    "id": 21202,
+   "mal": 30831,
    "name": "KONOSUBA -God's blessing on this wonderful world!",
    "romaji": "Kono Subarashii Sekai ni Shukufuku wo!",
    "english": "KONOSUBA -God's blessing on this wonderful world!",
@@ -823,6 +869,7 @@
   },
   {
    "id": 112151,
+   "mal": 40456,
    "name": "Demon Slayer -Kimetsu no Yaiba- The Movie: Mugen Train",
    "romaji": "Kimetsu no Yaiba: Mugen Ressha-hen",
    "english": "Demon Slayer -Kimetsu no Yaiba- The Movie: Mugen Train",
@@ -843,6 +890,7 @@
   },
   {
    "id": 1575,
+   "mal": 1575,
    "name": "Code Geass: Lelouch of the Rebellion",
    "romaji": "Code Geass: Hangyaku no Lelouch",
    "english": "Code Geass: Lelouch of the Rebellion",
@@ -858,6 +906,7 @@
   },
   {
    "id": 99423,
+   "mal": 35849,
    "name": "DARLING in the FRANXX",
    "romaji": "Darling in the Franxx",
    "english": "DARLING in the FRANXX",
@@ -876,6 +925,7 @@
   },
   {
    "id": 20623,
+   "mal": 22535,
    "name": "Parasyte -the maxim-",
    "romaji": "Kiseijuu: Sei no Kakuritsu",
    "english": "Parasyte -the maxim-",
@@ -894,6 +944,7 @@
   },
   {
    "id": 145064,
+   "mal": 51009,
    "name": "JUJUTSU KAISEN Season 2",
    "romaji": "Jujutsu Kaisen 2nd Season",
    "english": "JUJUTSU KAISEN Season 2",
@@ -914,6 +965,7 @@
   },
   {
    "id": 30,
+   "mal": 30,
    "name": "Neon Genesis Evangelion",
    "romaji": "Shin Seiki Evangelion",
    "english": "Neon Genesis Evangelion",
@@ -932,6 +984,7 @@
   },
   {
    "id": 154587,
+   "mal": 52991,
    "name": "Frieren: Beyond Journey’s End",
    "romaji": "Sousou no Frieren",
    "english": "Frieren: Beyond Journey’s End",
@@ -952,6 +1005,7 @@
   },
   {
    "id": 142329,
+   "mal": 47778,
    "name": "Demon Slayer: Kimetsu no Yaiba Entertainment District Arc",
    "romaji": "Kimetsu no Yaiba: Yuukaku-hen",
    "english": "Demon Slayer: Kimetsu no Yaiba Entertainment District Arc",
@@ -970,6 +1024,7 @@
   },
   {
    "id": 105310,
+   "mal": 38671,
    "name": "Fire Force",
    "romaji": "Enen no Shouboutai",
    "english": "Fire Force",
@@ -985,6 +1040,7 @@
   },
   {
    "id": 14719,
+   "mal": 14719,
    "name": "JoJo's Bizarre Adventure (TV)",
    "romaji": "JoJo no Kimyou na Bouken (TV)",
    "english": "JoJo's Bizarre Adventure (TV)",
@@ -1005,6 +1061,7 @@
   },
   {
    "id": 199,
+   "mal": 199,
    "name": "Spirited Away",
    "romaji": "Sen to Chihiro no Kamikakushi",
    "english": "Spirited Away",
@@ -1025,6 +1082,7 @@
   },
   {
    "id": 1,
+   "mal": 1,
    "name": "Cowboy Bebop",
    "romaji": "Cowboy Bebop",
    "english": "Cowboy Bebop",
@@ -1042,6 +1100,7 @@
   },
   {
    "id": 101280,
+   "mal": 37430,
    "name": "That Time I Got Reincarnated as a Slime",
    "romaji": "Tensei Shitara Slime Datta Ken",
    "english": "That Time I Got Reincarnated as a Slime",
@@ -1062,6 +1121,7 @@
   },
   {
    "id": 97668,
+   "mal": 34134,
    "name": "One-Punch Man Season 2",
    "romaji": "One Punch Man 2",
    "english": "One-Punch Man Season 2",
@@ -1081,6 +1141,7 @@
   },
   {
    "id": 20931,
+   "mal": 28223,
    "name": "Death Parade",
    "romaji": "Death Parade",
    "english": "Death Parade",
@@ -1096,6 +1157,7 @@
   },
   {
    "id": 108465,
+   "mal": 39535,
    "name": "Mushoku Tensei: Jobless Reincarnation",
    "romaji": "Mushoku Tensei: Isekai Ittara Honki Dasu",
    "english": "Mushoku Tensei: Jobless Reincarnation",
@@ -1113,6 +1175,7 @@
   },
   {
    "id": 99263,
+   "mal": 35790,
    "name": "The Rising of the Shield Hero",
    "romaji": "Tate no Yuusha no Nariagari",
    "english": "The Rising of the Shield Hero",
@@ -1128,6 +1191,7 @@
   },
   {
    "id": 9919,
+   "mal": 9919,
    "name": "Blue Exorcist",
    "romaji": "Ao no Exorcist",
    "english": "Blue Exorcist",
@@ -1145,6 +1209,7 @@
   },
   {
    "id": 151807,
+   "mal": 52299,
    "name": "Solo Leveling",
    "romaji": "Ore dake Level Up na Ken",
    "english": "Solo Leveling",
@@ -1162,6 +1227,7 @@
   },
   {
    "id": 98314,
+   "mal": 34933,
    "name": "Kakegurui",
    "romaji": "Kakegurui",
    "english": "Kakegurui",
@@ -1181,6 +1247,7 @@
   },
   {
    "id": 20594,
+   "mal": 21881,
    "name": "Sword Art Online II",
    "romaji": "Sword Art Online II",
    "english": "Sword Art Online II",
@@ -1199,6 +1266,7 @@
   },
   {
    "id": 98659,
+   "mal": 35507,
    "name": "Classroom of the Elite",
    "romaji": "Youkoso Jitsuryoku Shijou Shugi no Kyoushitsu e",
    "english": "Classroom of the Elite",
@@ -1218,6 +1286,7 @@
   },
   {
    "id": 101338,
+   "mal": 37510,
    "name": "Mob Psycho 100 II",
    "romaji": "Mob Psycho 100 II",
    "english": "Mob Psycho 100 II",
@@ -1235,6 +1304,7 @@
   },
   {
    "id": 120120,
+   "mal": 42249,
    "name": "Tokyo Revengers",
    "romaji": "Tokyo Revengers",
    "english": "Tokyo Revengers",
@@ -1250,6 +1320,7 @@
   },
   {
    "id": 131681,
+   "mal": 48583,
    "name": "Attack on Titan Final Season Part 2",
    "romaji": "Shingeki no Kyojin: The Final Season Part 2",
    "english": "Attack on Titan Final Season Part 2",
@@ -1270,6 +1341,7 @@
   },
   {
    "id": 6547,
+   "mal": 6547,
    "name": "Angel Beats!",
    "romaji": "Angel Beats!",
    "english": "Angel Beats!",
@@ -1285,6 +1357,7 @@
   },
   {
    "id": 131573,
+   "mal": 48561,
    "name": "JUJUTSU KAISEN 0",
    "romaji": "Jujutsu Kaisen 0",
    "english": "JUJUTSU KAISEN 0",
@@ -1303,6 +1376,7 @@
   },
   {
    "id": 132405,
+   "mal": 48736,
    "name": "My Dress-Up Darling",
    "romaji": "Sono Bisque Doll wa Koi wo Suru",
    "english": "My Dress-Up Darling",
@@ -1323,6 +1397,7 @@
   },
   {
    "id": 20997,
+   "mal": 28999,
    "name": "Charlotte",
    "romaji": "Charlotte",
    "english": "",
@@ -1338,6 +1413,7 @@
   },
   {
    "id": 112641,
+   "mal": 40591,
    "name": "Kaguya-sama: Love is War?",
    "romaji": "Kaguya-sama wa Kokurasetai?: Tensaitachi no Renai Zunousen",
    "english": "Kaguya-sama: Love is War?",
@@ -1357,6 +1433,7 @@
   },
   {
    "id": 10620,
+   "mal": 10620,
    "name": "The Future Diary",
    "romaji": "Mirai Nikki",
    "english": "The Future Diary",
@@ -1372,6 +1449,7 @@
   },
   {
    "id": 21311,
+   "mal": 31478,
    "name": "Bungo Stray Dogs",
    "romaji": "Bungou Stray Dogs",
    "english": "Bungo Stray Dogs",
@@ -1389,6 +1467,7 @@
   },
   {
    "id": 117193,
+   "mal": 41587,
    "name": "My Hero Academia Season 5",
    "romaji": "Boku no Hero Academia 5",
    "english": "My Hero Academia Season 5",
@@ -1407,6 +1486,7 @@
   },
   {
    "id": 18679,
+   "mal": 18679,
    "name": "Kill la Kill",
    "romaji": "Kill la Kill",
    "english": "Kill la Kill",
@@ -1425,6 +1505,7 @@
   },
   {
    "id": 20850,
+   "mal": 27899,
    "name": "Tokyo Ghoul √A",
    "romaji": "Tokyo Ghoul √A",
    "english": "Tokyo Ghoul √A",
@@ -1443,6 +1524,7 @@
   },
   {
    "id": 20832,
+   "mal": 29803,
    "name": "Overlord",
    "romaji": "Overlord",
    "english": "Overlord",
@@ -1460,6 +1542,7 @@
   },
   {
    "id": 97986,
+   "mal": 34599,
    "name": "Made in Abyss",
    "romaji": "Made in Abyss",
    "english": "Made in Abyss",
@@ -1475,6 +1558,7 @@
   },
   {
    "id": 20923,
+   "mal": 28171,
    "name": "Food Wars!",
    "romaji": "Shokugeki no Souma",
    "english": "Food Wars!",
@@ -1492,6 +1576,7 @@
   },
   {
    "id": 20992,
+   "mal": 28891,
    "name": "HAIKYU!! 2nd Season",
    "romaji": "Haikyuu!! 2nd Season",
    "english": "HAIKYU!! 2nd Season",
@@ -1507,6 +1592,7 @@
   },
   {
    "id": 20920,
+   "mal": 28121,
    "name": "Is It Wrong to Try to Pick Up Girls in a Dungeon?",
    "romaji": "Dungeon ni Deai wo Motomeru no wa Machigatteiru Darou ka",
    "english": "Is It Wrong to Try to Pick Up Girls in a Dungeon?",
@@ -1525,6 +1611,7 @@
   },
   {
    "id": 3588,
+   "mal": 3588,
    "name": "Soul Eater",
    "romaji": "Soul Eater",
    "english": "Soul Eater",
@@ -1540,6 +1627,7 @@
   },
   {
    "id": 15809,
+   "mal": 15809,
    "name": "The Devil is a Part-Timer!",
    "romaji": "Hataraku Maou-sama!",
    "english": "The Devil is a Part-Timer!",
@@ -1557,6 +1645,7 @@
   },
   {
    "id": 171018,
+   "mal": 57334,
    "name": "DAN DA DAN",
    "romaji": "Dandadan",
    "english": "DAN DA DAN",
@@ -1574,6 +1663,7 @@
   },
   {
    "id": 9989,
+   "mal": 9989,
    "name": "Anohana: The Flower We Saw That Day",
    "romaji": "Ano Hi Mita Hana no Namae wo Bokutachi wa Mada Shiranai.",
    "english": "Anohana: The Flower We Saw That Day",
@@ -1593,6 +1683,7 @@
   },
   {
    "id": 11111,
+   "mal": 11111,
    "name": "Another",
    "romaji": "Another",
    "english": "Another",
@@ -1608,6 +1699,7 @@
   },
   {
    "id": 108632,
+   "mal": 39587,
    "name": "Re:ZERO -Starting Life in Another World- Season 2",
    "romaji": "Re:Zero kara Hajimeru Isekai Seikatsu 2nd Season",
    "english": "Re:ZERO -Starting Life in Another World- Season 2",
@@ -1625,6 +1717,7 @@
   },
   {
    "id": 14813,
+   "mal": 14813,
    "name": "My Teen Romantic Comedy SNAFU",
    "romaji": "Yahari Ore no Seishun Love Come wa Machigatteiru.",
    "english": "My Teen Romantic Comedy SNAFU",
@@ -1643,6 +1736,7 @@
   },
   {
    "id": 2001,
+   "mal": 2001,
    "name": "Gurren Lagann",
    "romaji": "Tengen Toppa Gurren Lagann",
    "english": "Gurren Lagann",
@@ -1663,6 +1757,7 @@
   },
   {
    "id": 6702,
+   "mal": 6702,
    "name": "Fairy Tail",
    "romaji": "FAIRY TAIL",
    "english": "Fairy Tail",
@@ -1678,6 +1773,7 @@
   },
   {
    "id": 99750,
+   "mal": 36098,
    "name": "I Want to Eat Your Pancreas",
    "romaji": "Kimi no Suizou wo Tabetai",
    "english": "I Want to Eat Your Pancreas",
@@ -1696,6 +1792,7 @@
   },
   {
    "id": 145139,
+   "mal": 51019,
    "name": "Demon Slayer: Kimetsu no Yaiba Swordsmith Village Arc",
    "romaji": "Kimetsu no Yaiba: Katanakaji no Sato-hen",
    "english": "Demon Slayer: Kimetsu no Yaiba Swordsmith Village Arc",
@@ -1714,6 +1811,7 @@
   },
   {
    "id": 21699,
+   "mal": 32937,
    "name": "KONOSUBA -God's blessing on this wonderful world! 2",
    "romaji": "Kono Subarashii Sekai ni Shukufuku wo! 2",
    "english": "KONOSUBA -God's blessing on this wonderful world! 2",
@@ -1733,6 +1831,7 @@
   },
   {
    "id": 101347,
+   "mal": 37520,
    "name": "Dororo",
    "romaji": "Dororo",
    "english": "Dororo",
@@ -1748,6 +1847,7 @@
   },
   {
    "id": 21170,
+   "mal": 30654,
    "name": "Assassination Classroom Second Season",
    "romaji": "Ansatsu Kyoushitsu 2nd Season",
    "english": "Assassination Classroom Second Season",
@@ -1765,6 +1865,7 @@
   },
   {
    "id": 128893,
+   "mal": 46569,
    "name": "Hell’s Paradise",
    "romaji": "Jigokuraku",
    "english": "Hell’s Paradise",
@@ -1780,6 +1881,7 @@
   },
   {
    "id": 2904,
+   "mal": 2904,
    "name": "Code Geass: Lelouch of the Rebellion R2",
    "romaji": "Code Geass: Hangyaku no Lelouch R2",
    "english": "Code Geass: Lelouch of the Rebellion R2",
@@ -1798,6 +1900,7 @@
   },
   {
    "id": 431,
+   "mal": 431,
    "name": "Howl‘s Moving Castle",
    "romaji": "Howl no Ugoku Shiro",
    "english": "Howl‘s Moving Castle",
@@ -1818,6 +1921,7 @@
   },
   {
    "id": 129874,
+   "mal": 49926,
    "name": "Demon Slayer: Kimetsu no Yaiba Mugen Train Arc",
    "romaji": "Kimetsu no Yaiba: Mugen Ressha-hen (TV)",
    "english": "Demon Slayer: Kimetsu no Yaiba Mugen Train Arc",
@@ -1837,6 +1941,7 @@
   },
   {
    "id": 21698,
+   "mal": 32935,
    "name": "HAIKYU!! 3rd Season",
    "romaji": "Haikyuu!!: Karasuno Koukou VS Shiratorizawa Gakuen Koukou",
    "english": "HAIKYU!! 3rd Season",
@@ -1855,6 +1960,7 @@
   },
   {
    "id": 106286,
+   "mal": 38826,
    "name": "Weathering With You",
    "romaji": "Tenki no Ko",
    "english": "Weathering With You",
@@ -1874,6 +1980,7 @@
   },
   {
    "id": 13601,
+   "mal": 13601,
    "name": "PSYCHO-PASS",
    "romaji": "PSYCHO-PASS",
    "english": "PSYCHO-PASS",
@@ -1889,6 +1996,7 @@
   },
   {
    "id": 14741,
+   "mal": 14741,
    "name": "Love, Chunibyo & Other Delusions",
    "romaji": "Chuunibyou demo Koi ga Shitai!",
    "english": "Love, Chunibyo & Other Delusions",
@@ -1907,6 +2015,7 @@
   },
   {
    "id": 12189,
+   "mal": 12189,
    "name": "Hyouka",
    "romaji": "Hyouka",
    "english": "Hyouka",
@@ -1924,6 +2033,7 @@
   },
   {
    "id": 10087,
+   "mal": 10087,
    "name": "Fate/Zero",
    "romaji": "Fate/Zero",
    "english": "Fate/Zero",
@@ -1941,6 +2051,7 @@
   },
   {
    "id": 20474,
+   "mal": 20899,
    "name": "JoJo's Bizarre Adventure: Stardust Crusaders",
    "romaji": "JoJo no Kimyou na Bouken: Stardust Crusaders",
    "english": "JoJo's Bizarre Adventure: Stardust Crusaders",
@@ -1961,6 +2072,7 @@
   },
   {
    "id": 19,
+   "mal": 19,
    "name": "Monster",
    "romaji": "MONSTER",
    "english": "Monster",
@@ -1976,6 +2088,7 @@
   },
   {
    "id": 5081,
+   "mal": 5081,
    "name": "Bakemonogatari",
    "romaji": "Bakemonogatari",
    "english": "Bakemonogatari",
@@ -1994,6 +2107,7 @@
   },
   {
    "id": 161645,
+   "mal": 54492,
    "name": "The Apothecary Diaries",
    "romaji": "Kusuriya no Hitorigoto",
    "english": "The Apothecary Diaries",
@@ -2014,6 +2128,7 @@
   },
   {
    "id": 113936,
+   "mal": 40852,
    "name": "Dr. STONE: STONE WARS",
    "romaji": "Dr. STONE: STONE WARS",
    "english": "Dr. STONE: STONE WARS",
@@ -2031,6 +2146,7 @@
   },
   {
    "id": 115230,
+   "mal": 40221,
    "name": "Tower of God",
    "romaji": "Kami no Tou: Tower of God",
    "english": "Tower of God",
@@ -2050,6 +2166,7 @@
   },
   {
    "id": 150672,
+   "mal": 52034,
    "name": "OSHI NO KO",
    "romaji": "[Oshi no Ko]",
    "english": "OSHI NO KO",
@@ -2070,6 +2187,7 @@
   },
   {
    "id": 142838,
+   "mal": 50602,
    "name": "SPY x FAMILY Cour 2",
    "romaji": "SPY×FAMILY Part 2",
    "english": "SPY x FAMILY Cour 2",
@@ -2087,6 +2205,7 @@
   },
   {
    "id": 116589,
+   "mal": 41457,
    "name": "86 EIGHTY-SIX",
    "romaji": "86: Eighty Six",
    "english": "86 EIGHTY-SIX",
@@ -2104,6 +2223,7 @@
   },
   {
    "id": 137822,
+   "mal": 49596,
    "name": "BLUE LOCK",
    "romaji": "Blue Lock",
    "english": "BLUE LOCK",
@@ -2119,6 +2239,7 @@
   },
   {
    "id": 20829,
+   "mal": 26243,
    "name": "Seraph of the End: Vampire Reign",
    "romaji": "Owari no Seraph",
    "english": "Seraph of the End: Vampire Reign",
@@ -2137,6 +2258,7 @@
   },
   {
    "id": 127720,
+   "mal": 45576,
    "name": "Mushoku Tensei: Jobless Reincarnation Cour 2",
    "romaji": "Mushoku Tensei: Isekai Ittara Honki Dasu Part 2",
    "english": "Mushoku Tensei: Jobless Reincarnation Cour 2",
@@ -2154,6 +2276,7 @@
   },
   {
    "id": 21776,
+   "mal": 33206,
    "name": "Miss Kobayashi's Dragon Maid",
    "romaji": "Kobayashi-san Chi no Maidragon",
    "english": "Miss Kobayashi's Dragon Maid",
@@ -2171,6 +2294,7 @@
   },
   {
    "id": 99578,
+   "mal": 35968,
    "name": "Wotakoi: Love is Hard for Otaku",
    "romaji": "Wotaku ni Koi wa Muzukashii",
    "english": "Wotakoi: Love is Hard for Otaku",
@@ -2191,6 +2315,7 @@
   },
   {
    "id": 9756,
+   "mal": 9756,
    "name": "Puella Magi Madoka Magica",
    "romaji": "Mahou Shoujo Madoka☆Magica",
    "english": "Puella Magi Madoka Magica",
@@ -2211,6 +2336,7 @@
   },
   {
    "id": 103572,
+   "mal": 38101,
    "name": "The Quintessential Quintuplets",
    "romaji": "Go-toubun no Hanayome",
    "english": "The Quintessential Quintuplets",
@@ -2230,6 +2356,7 @@
   },
   {
    "id": 108511,
+   "mal": 39551,
    "name": "That Time I Got Reincarnated as a Slime Season 2",
    "romaji": "Tensei Shitara Slime Datta Ken 2nd Season",
    "english": "That Time I Got Reincarnated as a Slime Season 2",
@@ -2248,6 +2375,7 @@
   },
   {
    "id": 133965,
+   "mal": 48926,
    "name": "Komi Can’t Communicate",
    "romaji": "Komi-san wa, Komyushou desu.",
    "english": "Komi Can’t Communicate",
@@ -2268,6 +2396,7 @@
   },
   {
    "id": 130298,
+   "mal": 48316,
    "name": "The Eminence in Shadow",
    "romaji": "Kage no Jitsuryokusha ni Naritakute!",
    "english": "The Eminence in Shadow",
@@ -2286,6 +2415,7 @@
   },
   {
    "id": 108725,
+   "mal": 39617,
    "name": "The Promised Neverland Season 2",
    "romaji": "Yakusoku no Neverland 2",
    "english": "The Promised Neverland Season 2",
@@ -2304,6 +2434,7 @@
   },
   {
    "id": 176496,
+   "mal": 58567,
    "name": "Solo Leveling Season 2 -Arise from the Shadow-",
    "romaji": "Ore dake Level Up na Ken: Season 2 - Arise from the Shadow",
    "english": "Solo Leveling Season 2 -Arise from the Shadow-",
@@ -2322,6 +2453,7 @@
   },
   {
    "id": 114535,
+   "mal": 41025,
    "name": "To Your Eternity",
    "romaji": "Fumetsu no Anata e",
    "english": "To Your Eternity",
@@ -2342,6 +2474,7 @@
   },
   {
    "id": 21450,
+   "mal": 31933,
    "name": "JoJo's Bizarre Adventure: Diamond is Unbreakable",
    "romaji": "JoJo no Kimyou na Bouken: Diamond wa Kudakenai",
    "english": "JoJo's Bizarre Adventure: Diamond is Unbreakable",
@@ -2361,6 +2494,7 @@
   },
   {
    "id": 11617,
+   "mal": 11617,
    "name": "High School DxD",
    "romaji": "High School DxD",
    "english": "High School DxD",
@@ -2378,6 +2512,7 @@
   },
   {
    "id": 119661,
+   "mal": 42203,
    "name": "Re:ZERO -Starting Life in Another World- Season 2 Part 2",
    "romaji": "Re:Zero kara Hajimeru Isekai Seikatsu 2nd Season Part 2",
    "english": "Re:ZERO -Starting Life in Another World- Season 2 Part 2",
@@ -2395,6 +2530,7 @@
   },
   {
    "id": 105334,
+   "mal": 38680,
    "name": "Fruits Basket (2019)",
    "romaji": "Fruits Basket: 1st Season",
    "english": "Fruits Basket (2019)",
@@ -2414,6 +2550,7 @@
   },
   {
    "id": 21128,
+   "mal": 30503,
    "name": "Noragami Aragoto",
    "romaji": "Noragami ARAGOTO",
    "english": "Noragami Aragoto",
@@ -2429,6 +2566,7 @@
   },
   {
    "id": 100388,
+   "mal": 36649,
    "name": "BANANA FISH",
    "romaji": "BANANA FISH",
    "english": "BANANA FISH",
@@ -2444,6 +2582,7 @@
   },
   {
    "id": 100240,
+   "mal": 36511,
    "name": "Tokyo Ghoul:re",
    "romaji": "Tokyo Ghoul:re",
    "english": "Tokyo Ghoul:re",
@@ -2459,6 +2598,7 @@
   },
   {
    "id": 113813,
+   "mal": 40839,
    "name": "Rent-a-Girlfriend",
    "romaji": "Kanojo, Okarishimasu",
    "english": "Rent-a-Girlfriend",
@@ -2478,6 +2618,7 @@
   },
   {
    "id": 101165,
+   "mal": 37349,
    "name": "GOBLIN SLAYER",
    "romaji": "Goblin Slayer",
    "english": "GOBLIN SLAYER",
@@ -2493,6 +2634,7 @@
   },
   {
    "id": 164,
+   "mal": 164,
    "name": "Princess Mononoke",
    "romaji": "Mononoke-hime",
    "english": "Princess Mononoke",
@@ -2513,6 +2655,7 @@
   },
   {
    "id": 102883,
+   "mal": 37991,
    "name": "JoJo's Bizarre Adventure: Golden Wind",
    "romaji": "JoJo no Kimyou na Bouken: Ougon no Kaze",
    "english": "JoJo's Bizarre Adventure: Golden Wind",
@@ -2532,6 +2675,7 @@
   },
   {
    "id": 114236,
+   "mal": 40956,
    "name": "Fire Force Season 2",
    "romaji": "Enen no Shouboutai: Ni no Shou",
    "english": "Fire Force Season 2",
@@ -2549,6 +2693,7 @@
   },
   {
    "id": 2167,
+   "mal": 2167,
    "name": "Clannad",
    "romaji": "CLANNAD",
    "english": "Clannad",
@@ -2564,6 +2709,7 @@
   },
   {
    "id": 116006,
+   "mal": 41353,
    "name": "The God of High School",
    "romaji": "THE GOD OF HIGH SCHOOL",
    "english": "The God of High School",
@@ -2581,6 +2727,7 @@
   },
   {
    "id": 918,
+   "mal": 918,
    "name": "Gintama",
    "romaji": "Gintama",
    "english": "Gintama",
@@ -2599,6 +2746,7 @@
   },
   {
    "id": 151801,
+   "mal": 52211,
    "name": "MASHLE: MAGIC AND MUSCLES",
    "romaji": "MASHLE",
    "english": "MASHLE: MAGIC AND MUSCLES",
@@ -2614,6 +2762,7 @@
   },
   {
    "id": 125367,
+   "mal": 43608,
    "name": "Kaguya-sama: Love is War -Ultra Romantic-",
    "romaji": "Kaguya-sama wa Kokurasetai: Ultra Romantic",
    "english": "Kaguya-sama: Love is War -Ultra Romantic-",
@@ -2634,6 +2783,7 @@
   },
   {
    "id": 106625,
+   "mal": 38883,
    "name": "HAIKYU!! TO THE TOP",
    "romaji": "Haikyuu!! TO THE TOP",
    "english": "HAIKYU!! TO THE TOP",
@@ -2652,6 +2802,7 @@
   },
   {
    "id": 6746,
+   "mal": 6746,
    "name": "Durarara!!",
    "romaji": "Durarara!!",
    "english": "Durarara!!",
@@ -2669,6 +2820,7 @@
   },
   {
    "id": 20799,
+   "mal": 26055,
    "name": "JoJo's Bizarre Adventure: Stardust Crusaders - Battle in Egypt",
    "romaji": "JoJo no Kimyou na Bouken: Stardust Crusaders - Egypt-hen",
    "english": "JoJo's Bizarre Adventure: Stardust Crusaders - Battle in Egypt",
@@ -2689,6 +2841,7 @@
   },
   {
    "id": 20661,
+   "mal": 23283,
    "name": "Terror in Resonance",
    "romaji": "Zankyou no Terror",
    "english": "Terror in Resonance",
@@ -2706,6 +2859,7 @@
   },
   {
    "id": 100182,
+   "mal": 36474,
    "name": "Sword Art Online: Alicization",
    "romaji": "Sword Art Online: Alicization",
    "english": "Sword Art Online: Alicization",
@@ -2726,6 +2880,7 @@
   },
   {
    "id": 7054,
+   "mal": 7054,
    "name": "Maid-Sama!",
    "romaji": "Kaichou wa Maid-sama!",
    "english": "Maid-Sama!",
@@ -2745,6 +2900,7 @@
   },
   {
    "id": 153288,
+   "mal": 52588,
    "name": "Kaiju No. 8",
    "romaji": "Kaijuu 8-gou",
    "english": "Kaiju No. 8",
@@ -2764,6 +2920,7 @@
   },
   {
    "id": 11771,
+   "mal": 11771,
    "name": "Kuroko's Basketball",
    "romaji": "Kuroko no Basket",
    "english": "Kuroko's Basketball",
@@ -2782,6 +2939,7 @@
   },
   {
    "id": 8074,
+   "mal": 8074,
    "name": "High School of the Dead",
    "romaji": "Gakuen Mokushiroku: HIGHSCHOOL OF THE DEAD",
    "english": "High School of the Dead",
@@ -2801,6 +2959,7 @@
   },
   {
    "id": 141391,
+   "mal": 50346,
    "name": "Call of the Night",
    "romaji": "Yofukashi no Uta",
    "english": "Call of the Night",
@@ -2821,6 +2980,7 @@
   },
   {
    "id": 99539,
+   "mal": 34577,
    "name": "The Seven Deadly Sins: Revival of the Commandments",
    "romaji": "Nanatsu no Taizai: Imashime no Fukkatsu",
    "english": "The Seven Deadly Sins: Revival of the Commandments",
@@ -2836,6 +2996,7 @@
   },
   {
    "id": 124845,
+   "mal": 43299,
    "name": "WONDER EGG PRIORITY",
    "romaji": "Wonder Egg Priority",
    "english": "WONDER EGG PRIORITY",
@@ -2854,6 +3015,7 @@
   },
   {
    "id": 166240,
+   "mal": 55701,
    "name": "Demon Slayer: Kimetsu no Yaiba Hashira Training Arc",
    "romaji": "Kimetsu no Yaiba: Hashira Geiko-hen",
    "english": "Demon Slayer: Kimetsu no Yaiba Hashira Training Arc",
@@ -2871,6 +3033,7 @@
   },
   {
    "id": 21613,
+   "mal": 32615,
    "name": "Saga of Tanya the Evil",
    "romaji": "Youjo Senki",
    "english": "Saga of Tanya the Evil",
@@ -2886,6 +3049,7 @@
   },
   {
    "id": 523,
+   "mal": 523,
    "name": "My Neighbor Totoro",
    "romaji": "Tonari no Totoro",
    "english": "My Neighbor Totoro",
@@ -2906,6 +3070,7 @@
   },
   {
    "id": 205,
+   "mal": 205,
    "name": "Samurai Champloo",
    "romaji": "Samurai Champloo",
    "english": "Samurai Champloo",
@@ -2921,6 +3086,7 @@
   },
   {
    "id": 5680,
+   "mal": 5680,
    "name": "K-ON!",
    "romaji": "K-ON!",
    "english": "K-ON!",
@@ -2940,6 +3106,7 @@
   },
   {
    "id": 136430,
+   "mal": 49387,
    "name": "Vinland Saga Season 2",
    "romaji": "VINLAND SAGA SEASON 2",
    "english": "Vinland Saga Season 2",
@@ -2955,6 +3122,7 @@
   },
   {
    "id": 18153,
+   "mal": 18153,
    "name": "Beyond the Boundary",
    "romaji": "Kyoukai no Kanata",
    "english": "Beyond the Boundary",
@@ -2972,6 +3140,7 @@
   },
   {
    "id": 20698,
+   "mal": 23847,
    "name": "My Teen Romantic Comedy SNAFU TOO!",
    "romaji": "Yahari Ore no Seishun Love Come wa Machigatteiru. Zoku",
    "english": "My Teen Romantic Comedy SNAFU TOO!",
@@ -2990,6 +3159,7 @@
   },
   {
    "id": 13759,
+   "mal": 13759,
    "name": "The Pet Girl of Sakurasou",
    "romaji": "Sakurasou no Pet na Kanojo",
    "english": "The Pet Girl of Sakurasou",
@@ -3007,6 +3177,7 @@
   },
   {
    "id": 226,
+   "mal": 226,
    "name": "Elfen Lied",
    "romaji": "Elfen Lied",
    "english": "Elfen Lied",
@@ -3025,6 +3196,7 @@
   },
   {
    "id": 116742,
+   "mal": 41487,
    "name": "That Time I Got Reincarnated as a Slime Season 2 Part 2",
    "romaji": "Tensei Shitara Slime Datta Ken 2nd Season Part 2",
    "english": "That Time I Got Reincarnated as a Slime Season 2 Part 2",
@@ -3042,6 +3214,7 @@
   },
   {
    "id": 139630,
+   "mal": 49918,
    "name": "My Hero Academia Season 6",
    "romaji": "Boku no Hero Academia 6",
    "english": "My Hero Academia Season 6",
@@ -3060,6 +3233,7 @@
   },
   {
    "id": 172463,
+   "mal": 57658,
    "name": "JUJUTSU KAISEN Season 3: The Culling Game Part 1",
    "romaji": "Jujutsu Kaisen: Shimetsu Kaiyuu - Zenpen",
    "english": "JUJUTSU KAISEN Season 3: The Culling Game Part 1",
@@ -3078,6 +3252,7 @@
   },
   {
    "id": 146065,
+   "mal": 51179,
    "name": "Mushoku Tensei: Jobless Reincarnation Season 2",
    "romaji": "Mushoku Tensei II: Isekai Ittara Honki Dasu",
    "english": "Mushoku Tensei: Jobless Reincarnation Season 2",
@@ -3096,6 +3271,7 @@
   },
   {
    "id": 130003,
+   "mal": 47917,
    "name": "BOCCHI THE ROCK!",
    "romaji": "Bocchi the Rock!",
    "english": "BOCCHI THE ROCK!",
@@ -3113,6 +3289,7 @@
   },
   {
    "id": 112301,
+   "mal": 40496,
    "name": "The Misfit of Demon King Academy: History’s Strongest Demon King Reincarnates and Goes to School with His Descendants",
    "romaji": "Maou Gakuin no Futekigousha: Shijou Saikyou no Maou no Shiso, Tensei shite Shison-tachi no Gakkou e Kayou",
    "english": "The Misfit of Demon King Academy: History’s Strongest Demon King Reincarnates and Goes to School with His Descendants",
@@ -3131,6 +3308,7 @@
   },
   {
    "id": 18897,
+   "mal": 18897,
    "name": "Nisekoi",
    "romaji": "Nisekoi",
    "english": "Nisekoi",
@@ -3148,6 +3326,7 @@
   },
   {
    "id": 120697,
+   "mal": 42361,
    "name": "DON'T TOY WITH ME, MISS NAGATORO",
    "romaji": "Ijiranaide, Nagatoro-san",
    "english": "DON'T TOY WITH ME, MISS NAGATORO",
@@ -3166,6 +3345,7 @@
   },
   {
    "id": 98437,
+   "mal": 35073,
    "name": "Overlord II",
    "romaji": "Overlord II",
    "english": "Overlord II",
@@ -3183,6 +3363,7 @@
   },
   {
    "id": 140439,
+   "mal": 50172,
    "name": "Mob Psycho 100 III",
    "romaji": "Mob Psycho 100 III",
    "english": "Mob Psycho 100 III",
@@ -3198,6 +3379,7 @@
   },
   {
    "id": 17895,
+   "mal": 17895,
    "name": "Golden Time",
    "romaji": "Golden Time",
    "english": "Golden Time",
@@ -3213,6 +3395,7 @@
   },
   {
    "id": 121,
+   "mal": 121,
    "name": "Fullmetal Alchemist",
    "romaji": "Hagane no Renkinjutsushi",
    "english": "Fullmetal Alchemist",
@@ -3232,6 +3415,7 @@
   },
   {
    "id": 178025,
+   "mal": 59062,
    "name": "Gachiakuta",
    "romaji": "Gachiakuta",
    "english": "Gachiakuta",
@@ -3247,6 +3431,7 @@
   },
   {
    "id": 19603,
+   "mal": 22297,
    "name": "Fate/stay night: Unlimited Blade Works",
    "romaji": "Fate/stay night: Unlimited Blade Works",
    "english": "Fate/stay night: Unlimited Blade Works",
@@ -3264,6 +3449,7 @@
   },
   {
    "id": 145545,
+   "mal": 51096,
    "name": "Classroom of the Elite Season 2",
    "romaji": "Youkoso Jitsuryoku Shijou Shugi no Kyoushitsu e 2nd Season",
    "english": "Classroom of the Elite Season 2",
@@ -3283,6 +3469,7 @@
   },
   {
    "id": 14227,
+   "mal": 14227,
    "name": "My Little Monster",
    "romaji": "Tonari no Kaibutsu-kun",
    "english": "My Little Monster",
@@ -3302,6 +3489,7 @@
   },
   {
    "id": 104157,
+   "mal": 38329,
    "name": "Rascal Does Not Dream of a Dreaming Girl",
    "romaji": "Seishun Buta Yarou wa Yumemiru Shoujo no Yume wo Minai",
    "english": "Rascal Does Not Dream of a Dreaming Girl",
@@ -3319,6 +3507,7 @@
   },
   {
    "id": 4898,
+   "mal": 4898,
    "name": "Black Butler",
    "romaji": "Kuroshitsuji",
    "english": "Black Butler",
@@ -3337,6 +3526,7 @@
   },
   {
    "id": 813,
+   "mal": 813,
    "name": "Dragon Ball Z",
    "romaji": "Dragon Ball Z",
    "english": "Dragon Ball Z",
@@ -3356,6 +3546,7 @@
   },
   {
    "id": 20458,
+   "mal": 20785,
    "name": "The Irregular at Magic High School",
    "romaji": "Mahouka Koukou no Rettousei",
    "english": "The Irregular at Magic High School",
@@ -3371,6 +3562,7 @@
   },
   {
    "id": 20872,
+   "mal": 27775,
    "name": "Plastic Memories",
    "romaji": "Plastic Memories",
    "english": "Plastic Memories",
@@ -3388,6 +3580,7 @@
   },
   {
    "id": 21518,
+   "mal": 32282,
    "name": "Food Wars! The Second Plate",
    "romaji": "Shokugeki no Souma: Ni no Sara",
    "english": "Food Wars! The Second Plate",
@@ -3403,6 +3596,7 @@
   },
   {
    "id": 853,
+   "mal": 853,
    "name": "Ouran High School Host Club",
    "romaji": "Ouran Koukou Host Club",
    "english": "Ouran High School Host Club",
@@ -3422,6 +3616,7 @@
   },
   {
    "id": 107660,
+   "mal": 39195,
    "name": "BEASTARS",
    "romaji": "BEASTARS",
    "english": "BEASTARS",
@@ -3439,6 +3634,7 @@
   },
   {
    "id": 339,
+   "mal": 339,
    "name": "Serial Experiments Lain",
    "romaji": "serial experiments lain",
    "english": "Serial Experiments Lain",
@@ -3456,6 +3652,7 @@
   },
   {
    "id": 113538,
+   "mal": 40776,
    "name": "HAIKYU!! TO THE TOP Part 2",
    "romaji": "Haikyuu!! TO THE TOP 2",
    "english": "HAIKYU!! TO THE TOP Part 2",
@@ -3473,6 +3670,7 @@
   },
   {
    "id": 32,
+   "mal": 32,
    "name": "Neon Genesis Evangelion: The End of Evangelion",
    "romaji": "Shin Seiki Evangelion Movie: Air / Magokoro wo, Kimi ni",
    "english": "Neon Genesis Evangelion: The End of Evangelion",
@@ -3488,6 +3686,7 @@
   },
   {
    "id": 889,
+   "mal": 889,
    "name": "Black Lagoon",
    "romaji": "BLACK LAGOON",
    "english": "Black Lagoon",
@@ -3503,6 +3702,7 @@
   },
   {
    "id": 6045,
+   "mal": 6045,
    "name": "Kimi ni Todoke: From Me to You",
    "romaji": "Kimi ni Todoke",
    "english": "Kimi ni Todoke: From Me to You",
@@ -3522,6 +3722,7 @@
   },
   {
    "id": 171627,
+   "mal": 57555,
    "name": "Chainsaw Man – The Movie: Reze Arc",
    "romaji": "Chainsaw Man: Reze-hen",
    "english": "Chainsaw Man – The Movie: Reze Arc",
@@ -3540,6 +3741,7 @@
   },
   {
    "id": 1689,
+   "mal": 1689,
    "name": "5 Centimeters per Second",
    "romaji": "Byousoku 5 Centimeter",
    "english": "5 Centimeters per Second",
@@ -3560,6 +3762,7 @@
   },
   {
    "id": 6880,
+   "mal": 6880,
    "name": "Deadman Wonderland",
    "romaji": "Deadman Wonderland",
    "english": "Deadman Wonderland",
@@ -3575,6 +3778,7 @@
   },
   {
    "id": 20807,
+   "mal": 30240,
    "name": "Prison School",
    "romaji": "Prison School",
    "english": "Prison School",
@@ -3592,6 +3796,7 @@
   },
   {
    "id": 116267,
+   "mal": 41389,
    "name": "TONIKAWA: Over The Moon For You",
    "romaji": "Tonikaku Kawaii",
    "english": "TONIKAWA: Over The Moon For You",
@@ -3611,6 +3816,7 @@
   },
   {
    "id": 15583,
+   "mal": 15583,
    "name": "Date A Live",
    "romaji": "Date A Live",
    "english": "Date A Live",
@@ -3626,6 +3832,7 @@
   },
   {
    "id": 101474,
+   "mal": 37675,
    "name": "Overlord III",
    "romaji": "Overlord III",
    "english": "Overlord III",
@@ -3643,6 +3850,7 @@
   },
   {
    "id": 16782,
+   "mal": 16782,
    "name": "The Garden of Words",
    "romaji": "Kotonoha no Niwa",
    "english": "The Garden of Words",
@@ -3663,6 +3871,7 @@
   },
   {
    "id": 21092,
+   "mal": 30296,
    "name": "Chivalry of a Failed Knight",
    "romaji": "Rakudai Kishi no Cavalry",
    "english": "Chivalry of a Failed Knight",
@@ -3681,6 +3890,7 @@
   },
   {
    "id": 437,
+   "mal": 437,
    "name": "Perfect Blue",
    "romaji": "PERFECT BLUE",
    "english": "Perfect Blue",
@@ -3696,6 +3906,7 @@
   },
   {
    "id": 111321,
+   "mal": 40356,
    "name": "The Rising of the Shield Hero Season 2",
    "romaji": "Tate no Yuusha no Nariagari Season 2",
    "english": "The Rising of the Shield Hero Season 2",
@@ -3711,6 +3922,7 @@
   },
   {
    "id": 98436,
+   "mal": 35062,
    "name": "The Ancient Magus' Bride",
    "romaji": "Mahoutsukai no Yome",
    "english": "The Ancient Magus' Bride",
@@ -3729,6 +3941,7 @@
   },
   {
    "id": 21857,
+   "mal": 33487,
    "name": "Masamune-kun's Revenge",
    "romaji": "Masamune-kun no Revenge",
    "english": "Masamune-kun's Revenge",
@@ -3744,6 +3957,7 @@
   },
   {
    "id": 20596,
+   "mal": 21995,
    "name": "Blue Spring Ride",
    "romaji": "Ao Haru Ride",
    "english": "Blue Spring Ride",
@@ -3761,6 +3975,7 @@
   },
   {
    "id": 101167,
+   "mal": 37347,
    "name": "Is It Wrong to Try to Pick Up Girls in a Dungeon? II",
    "romaji": "Dungeon ni Deai wo Motomeru no wa Machigatteiru Darou ka II",
    "english": "Is It Wrong to Try to Pick Up Girls in a Dungeon? II",
@@ -3780,6 +3995,7 @@
   },
   {
    "id": 159831,
+   "mal": 54112,
    "name": "Zom 100: Bucket List of the Dead",
    "romaji": "Zom 100: Zombie ni Naru Made ni Shitai 100 no Koto",
    "english": "Zom 100: Bucket List of the Dead",
@@ -3799,6 +4015,7 @@
   },
   {
    "id": 102976,
+   "mal": 38040,
    "name": "KONOSUBA -God's blessing on this wonderful world!- Legend of Crimson",
    "romaji": "Kono Subarashii Sekai ni Shukufuku wo! Kurenai Densetsu",
    "english": "KONOSUBA -God's blessing on this wonderful world!- Legend of Crimson",
@@ -3816,6 +4033,7 @@
   },
   {
    "id": 11741,
+   "mal": 11741,
    "name": "Fate/Zero Season 2",
    "romaji": "Fate/Zero 2nd Season",
    "english": "Fate/Zero Season 2",
@@ -3833,6 +4051,7 @@
   },
   {
    "id": 158927,
+   "mal": 53887,
    "name": "SPY x FAMILY Season 2",
    "romaji": "SPY×FAMILY Season 2",
    "english": "SPY x FAMILY Season 2",
@@ -3850,6 +4069,7 @@
   },
   {
    "id": 10165,
+   "mal": 10165,
    "name": "Nichijou - My Ordinary Life",
    "romaji": "Nichijou",
    "english": "Nichijou - My Ordinary Life",
@@ -3867,6 +4087,7 @@
   },
   {
    "id": 10793,
+   "mal": 10793,
    "name": "Guilty Crown",
    "romaji": "Guilty Crown",
    "english": "Guilty Crown",
@@ -3882,6 +4103,7 @@
   },
   {
    "id": 108463,
+   "mal": 39534,
    "name": "Toilet-bound Hanako-kun",
    "romaji": "Jibaku Shounen Hanako-kun",
    "english": "Toilet-bound Hanako-kun",
@@ -3897,6 +4119,7 @@
   },
   {
    "id": 102351,
+   "mal": 37799,
    "name": "Tokyo Ghoul:re 2",
    "romaji": "Tokyo Ghoul:re 2",
    "english": "Tokyo Ghoul:re 2",
@@ -3912,6 +4135,7 @@
   },
   {
    "id": 21679,
+   "mal": 32867,
    "name": "Bungo Stray Dogs 2",
    "romaji": "Bungou Stray Dogs 2nd Season",
    "english": "Bungo Stray Dogs 2",
@@ -3930,6 +4154,7 @@
   },
   {
    "id": 17265,
+   "mal": 17265,
    "name": "Log Horizon",
    "romaji": "Log Horizon",
    "english": "Log Horizon",
@@ -3945,6 +4170,7 @@
   },
   {
    "id": 100922,
+   "mal": 37105,
    "name": "Grand Blue Dreaming",
    "romaji": "Grand Blue",
    "english": "Grand Blue Dreaming",
@@ -3960,6 +4186,7 @@
   },
   {
    "id": 100876,
+   "mal": 37086,
    "name": "Kakegurui xx",
    "romaji": "Kakegurui ××",
    "english": "Kakegurui xx",
@@ -3977,6 +4204,7 @@
   },
   {
    "id": 223,
+   "mal": 223,
    "name": "Dragon Ball",
    "romaji": "Dragon Ball",
    "english": "Dragon Ball",
@@ -3996,6 +4224,7 @@
   },
   {
    "id": 21647,
+   "mal": 32729,
    "name": "Orange",
    "romaji": "orange",
    "english": "Orange",
@@ -4011,6 +4240,7 @@
   },
   {
    "id": 109261,
+   "mal": 39783,
    "name": "The Quintessential Quintuplets 2",
    "romaji": "Go-toubun no Hanayome ∬",
    "english": "The Quintessential Quintuplets 2",
@@ -4029,6 +4259,7 @@
   },
   {
    "id": 182255,
+   "mal": 59978,
    "name": "Frieren: Beyond Journey’s End Season 2",
    "romaji": "Sousou no Frieren 2nd Season",
    "english": "Frieren: Beyond Journey’s End Season 2",
@@ -4044,6 +4275,7 @@
   },
   {
    "id": 124153,
+   "mal": 42923,
    "name": "SK8 the Infinity",
    "romaji": "SK∞",
    "english": "SK8 the Infinity",
@@ -4061,6 +4293,7 @@
   },
   {
    "id": 185660,
+   "mal": 60543,
    "name": "DAN DA DAN Season 2",
    "romaji": "Dandadan 2nd Season",
    "english": "DAN DA DAN Season 2",
@@ -4078,6 +4311,7 @@
   },
   {
    "id": 16592,
+   "mal": 16592,
    "name": "Danganronpa: The Animation",
    "romaji": "Danganronpa: Kibou no Gakuen to Zetsubou no Koukousei - The Animation",
    "english": "Danganronpa: The Animation",
@@ -4096,6 +4330,7 @@
   },
   {
    "id": 47,
+   "mal": 47,
    "name": "Akira",
    "romaji": "AKIRA",
    "english": "Akira",
@@ -4111,6 +4346,7 @@
   },
   {
    "id": 14513,
+   "mal": 14513,
    "name": "Magi: The Labyrinth of Magic",
    "romaji": "Magi: The labyrinth of magic",
    "english": "Magi: The Labyrinth of Magic",
@@ -4126,6 +4362,7 @@
   },
   {
    "id": 100668,
+   "mal": 36882,
    "name": "Arifureta: From Commonplace to World's Strongest",
    "romaji": "Arifureta Shokugyou de Sekai Saikyou",
    "english": "Arifureta: From Commonplace to World's Strongest",
@@ -4141,6 +4378,7 @@
   },
   {
    "id": 21709,
+   "mal": 32995,
    "name": "Yuri!!! on ICE",
    "romaji": "Yuuri!!! on ICE",
    "english": "Yuri!!! on ICE",
@@ -4156,6 +4394,7 @@
   },
   {
    "id": 153518,
+   "mal": 52701,
    "name": "Delicious in Dungeon",
    "romaji": "Dungeon Meshi",
    "english": "Delicious in Dungeon",
@@ -4176,6 +4415,7 @@
   },
   {
    "id": 20727,
+   "mal": 24439,
    "name": "Blood Blockade Battlefront",
    "romaji": "Kekkai Sensen",
    "english": "Blood Blockade Battlefront",
@@ -4191,6 +4431,7 @@
   },
   {
    "id": 21875,
+   "mal": 33674,
    "name": "No Game, No Life Zero",
    "romaji": "No Game No Life Zero",
    "english": "No Game, No Life Zero",
@@ -4210,6 +4451,7 @@
   },
   {
    "id": 129201,
+   "mal": 47194,
    "name": "Summer Time Rendering",
    "romaji": "Summer Time Render",
    "english": "Summer Time Rendering",
@@ -4230,6 +4472,7 @@
   },
   {
    "id": 99255,
+   "mal": 35788,
    "name": "Food Wars! The Third Plate",
    "romaji": "Shokugeki no Souma: San no Sara",
    "english": "Food Wars! The Third Plate",
@@ -4245,6 +4488,7 @@
   },
   {
    "id": 108489,
+   "mal": 39547,
    "name": "My Teen Romantic Comedy SNAFU Climax!",
    "romaji": "Yahari Ore no Seishun Love Come wa Machigatteiru. Kan",
    "english": "My Teen Romantic Comedy SNAFU Climax!",
@@ -4263,6 +4507,7 @@
   },
   {
    "id": 113717,
+   "mal": 40834,
    "name": "Ranking of Kings",
    "romaji": "Ousama Ranking",
    "english": "Ranking of Kings",
@@ -4280,6 +4525,7 @@
   },
   {
    "id": 97938,
+   "mal": 34566,
    "name": "Boruto: Naruto Next Generations",
    "romaji": "BORUTO: NARUTO NEXT GENERATIONS",
    "english": "Boruto: Naruto Next Generations",
@@ -4295,6 +4541,7 @@
   },
   {
    "id": 4181,
+   "mal": 4181,
    "name": "Clannad: After Story",
    "romaji": "CLANNAD: After Story",
    "english": "Clannad: After Story",
@@ -4310,6 +4557,7 @@
   },
   {
    "id": 103139,
+   "mal": 37982,
    "name": "Domestic Girlfriend",
    "romaji": "Domestic na Kanojo",
    "english": "Domestic Girlfriend",
@@ -4327,6 +4575,7 @@
   },
   {
    "id": 21127,
+   "mal": 30484,
    "name": "Steins;Gate 0",
    "romaji": "Steins;Gate 0",
    "english": "Steins;Gate 0",
@@ -4344,6 +4593,7 @@
   },
   {
    "id": 100723,
+   "mal": 36896,
    "name": "My Hero Academia: Two Heroes",
    "romaji": "Boku no Hero Academia THE MOVIE: Futari no Hero",
    "english": "My Hero Academia: Two Heroes",
@@ -4361,6 +4611,7 @@
   },
   {
    "id": 108759,
+   "mal": 39597,
    "name": "Sword Art Online: Alicization - War of Underworld",
    "romaji": "Sword Art Online: Alicization - War of Underworld",
    "english": "Sword Art Online: Alicization - War of Underworld",
@@ -4379,6 +4630,7 @@
   },
   {
    "id": 20668,
+   "mal": 23289,
    "name": "Monthly Girls' Nozaki-kun",
    "romaji": "Gekkan Shoujo Nozaki-kun",
    "english": "Monthly Girls' Nozaki-kun",
@@ -4396,6 +4648,7 @@
   },
   {
    "id": 21175,
+   "mal": 30694,
    "name": "Dragon Ball Super",
    "romaji": "Dragon Ball Super",
    "english": "Dragon Ball Super",
@@ -4414,6 +4667,7 @@
   },
   {
    "id": 181444,
+   "mal": 59845,
    "name": "The Fragrant Flower Blooms With Dignity",
    "romaji": "Kaoru Hana wa Rin to Saku",
    "english": "The Fragrant Flower Blooms With Dignity",
@@ -4433,6 +4687,7 @@
   },
   {
    "id": 127911,
+   "mal": 45613,
    "name": "Shikimori's Not Just a Cutie",
    "romaji": "Kawaii dake ja Nai Shikimori-san",
    "english": "Shikimori's Not Just a Cutie",
@@ -4451,6 +4706,7 @@
   },
   {
    "id": 20770,
+   "mal": 25013,
    "name": "Yona of the Dawn",
    "romaji": "Akatsuki no Yona",
    "english": "Yona of the Dawn",
@@ -4469,6 +4725,7 @@
   },
   {
    "id": 99629,
+   "mal": 35994,
    "name": "Angels of Death",
    "romaji": "Satsuriku no Tenshi",
    "english": "Angels of Death",
@@ -4487,6 +4744,7 @@
   },
   {
    "id": 166873,
+   "mal": 55888,
    "name": "Mushoku Tensei: Jobless Reincarnation Season 2 Part 2",
    "romaji": "Mushoku Tensei II: Isekai Ittara Honki Dasu Part 2",
    "english": "Mushoku Tensei: Jobless Reincarnation Season 2 Part 2",
@@ -4506,6 +4764,7 @@
   },
   {
    "id": 176301,
+   "mal": 58514,
    "name": "The Apothecary Diaries Season 2",
    "romaji": "Kusuriya no Hitorigoto 2nd Season",
    "english": "The Apothecary Diaries Season 2",
@@ -4524,6 +4783,7 @@
   },
   {
    "id": 155783,
+   "mal": 53393,
    "name": "Tengoku Daimakyo",
    "romaji": "Tengoku Daimakyou",
    "english": "Tengoku Daimakyo",
@@ -4541,6 +4801,7 @@
   },
   {
    "id": 21366,
+   "mal": 31646,
    "name": "March comes in like a lion",
    "romaji": "3-gatsu no Lion",
    "english": "March comes in like a lion",
@@ -4559,6 +4820,7 @@
   },
   {
    "id": 116674,
+   "mal": 41467,
    "name": "BLEACH: Thousand-Year Blood War",
    "romaji": "BLEACH: Sennen Kessen-hen",
    "english": "BLEACH: Thousand-Year Blood War",
@@ -4577,6 +4839,7 @@
   },
   {
    "id": 143270,
+   "mal": 50709,
    "name": "Lycoris Recoil",
    "romaji": "Lycoris Recoil",
    "english": "Lycoris Recoil",
@@ -4594,6 +4857,7 @@
   },
   {
    "id": 162804,
+   "mal": 54744,
    "name": "Alya Sometimes Hides Her Feelings in Russian",
    "romaji": "Tokidoki Bosotto Rossiya-go de Dereru Tonari no Alya-san",
    "english": "Alya Sometimes Hides Her Feelings in Russian",
@@ -4611,6 +4875,7 @@
   },
   {
    "id": 131646,
+   "mal": 48580,
    "name": "The Case Study of Vanitas",
    "romaji": "Vanitas no Carte",
    "english": "The Case Study of Vanitas",
@@ -4628,6 +4893,7 @@
   },
   {
    "id": 108430,
+   "mal": 39533,
    "name": "given",
    "romaji": "Given",
    "english": "given",
@@ -4643,6 +4909,7 @@
   },
   {
    "id": 154965,
+   "mal": 53126,
    "name": "My Love Story with Yamada-kun at Lv999",
    "romaji": "Yamada-kun to Lv999 no Koi wo Suru",
    "english": "My Love Story with Yamada-kun at Lv999",
@@ -4661,6 +4928,7 @@
   },
   {
    "id": 877,
+   "mal": 877,
    "name": "NANA",
    "romaji": "NANA",
    "english": "NANA",
@@ -4676,6 +4944,7 @@
   },
   {
    "id": 20910,
+   "mal": 29786,
    "name": "SHIMONETA: A Boring World Where the Concept of Dirty Jokes Doesn’t Exist",
    "romaji": "Shimoneta to Iu Gainen ga Sonzai Shinai Taikutsu na Sekai",
    "english": "SHIMONETA: A Boring World Where the Concept of Dirty Jokes Doesn’t Exist",
@@ -4693,6 +4962,7 @@
   },
   {
    "id": 101004,
+   "mal": 37210,
    "name": "How NOT to Summon a Demon Lord",
    "romaji": "Isekai Maou to Shoukan Shoujo no Dorei Majutsu",
    "english": "How NOT to Summon a Demon Lord",
@@ -4710,6 +4980,7 @@
   },
   {
    "id": 129898,
+   "mal": 47790,
    "name": "The World's Finest Assassin Gets Reincarnated in Another World as an Aristocrat",
    "romaji": "Sekai Saikou no Ansatsusha, Isekai Kizoku ni Tensei suru",
    "english": "The World's Finest Assassin Gets Reincarnated in Another World as an Aristocrat",
@@ -4728,6 +4999,7 @@
   },
   {
    "id": 178788,
+   "mal": 59192,
    "name": "Demon Slayer: Kimetsu no Yaiba Infinity Castle",
    "romaji": "Kimetsu no Yaiba: Mugenjou-hen Movie 1 - Akaza Sairai",
    "english": "Demon Slayer: Kimetsu no Yaiba Infinity Castle",
@@ -4746,6 +5018,7 @@
   },
   {
    "id": 1210,
+   "mal": 1210,
    "name": "Welcome to the N-H-K",
    "romaji": "NHK ni Youkoso!",
    "english": "Welcome to the N-H-K",
@@ -4765,6 +5038,7 @@
   },
   {
    "id": 142770,
+   "mal": 50594,
    "name": "Suzume",
    "romaji": "Suzume no Tojimari",
    "english": "Suzume",
@@ -4780,6 +5054,7 @@
   },
   {
    "id": 20792,
+   "mal": 28701,
    "name": "Fate/stay night: Unlimited Blade Works 2nd Season",
    "romaji": "Fate/stay night: Unlimited Blade Works 2nd Season",
    "english": "Fate/stay night: Unlimited Blade Works 2nd Season",
@@ -4795,6 +5070,7 @@
   },
   {
    "id": 131518,
+   "mal": 48549,
    "name": "Dr. STONE New World",
    "romaji": "Dr. STONE: NEW WORLD",
    "english": "Dr. STONE New World",
@@ -4812,6 +5088,7 @@
   },
   {
    "id": 578,
+   "mal": 578,
    "name": "Grave of the Fireflies",
    "romaji": "Hotaru no Haka",
    "english": "Grave of the Fireflies",
@@ -4831,6 +5108,7 @@
   },
   {
    "id": 163134,
+   "mal": 54857,
    "name": "Re:ZERO -Starting Life in Another World- Season 3",
    "romaji": "Re:Zero kara Hajimeru Isekai Seikatsu 3rd Season",
    "english": "Re:ZERO -Starting Life in Another World- Season 3",
@@ -4846,6 +5124,7 @@
   },
   {
    "id": 108928,
+   "mal": 39701,
    "name": "The Seven Deadly Sins: Imperial Wrath of the Gods",
    "romaji": "Nanatsu no Taizai: Kamigami no Gekirin",
    "english": "The Seven Deadly Sins: Imperial Wrath of the Gods",
@@ -4863,6 +5142,7 @@
   },
   {
    "id": 21421,
+   "mal": 31798,
    "name": "Kiznaiver",
    "romaji": "Kiznaiver",
    "english": "Kiznaiver",
@@ -4878,6 +5158,7 @@
   },
   {
    "id": 103047,
+   "mal": 37987,
    "name": "Violet Evergarden: the Movie",
    "romaji": "Violet Evergarden Movie",
    "english": "Violet Evergarden: the Movie",
@@ -4895,6 +5176,7 @@
   },
   {
    "id": 21700,
+   "mal": 32951,
    "name": "Akashic Records of Bastard Magic Instructor",
    "romaji": "Rokudenashi Majutsu Koushi to Akashic Records",
    "english": "Akashic Records of Bastard Magic Instructor",
@@ -4912,6 +5194,7 @@
   },
   {
    "id": 105156,
+   "mal": 38659,
    "name": "Cautious Hero: The Hero Is Overpowered but Overly Cautious",
    "romaji": "Shinchou Yuusha: Kono Yuusha ga Ore TUEEE Kuse ni Shinchou Sugiru",
    "english": "Cautious Hero: The Hero Is Overpowered but Overly Cautious",
@@ -4930,6 +5213,7 @@
   },
   {
    "id": 849,
+   "mal": 849,
    "name": "The Melancholy of Haruhi Suzumiya",
    "romaji": "Suzumiya Haruhi no Yuuutsu",
    "english": "The Melancholy of Haruhi Suzumiya",
@@ -4948,6 +5232,7 @@
   },
   {
    "id": 100977,
+   "mal": 37141,
    "name": "Cells at Work!",
    "romaji": "Hataraku Saibou",
    "english": "Cells at Work!",
@@ -4966,6 +5251,7 @@
   },
   {
    "id": 112124,
+   "mal": 40454,
    "name": "Is It Wrong to Try to Pick Up Girls in a Dungeon? III",
    "romaji": "Dungeon ni Deai wo Motomeru no wa Machigatteiru Darou ka III",
    "english": "Is It Wrong to Try to Pick Up Girls in a Dungeon? III",
@@ -4984,6 +5270,7 @@
   },
   {
    "id": 131586,
+   "mal": 48569,
    "name": "86 EIGHTY-SIX Part 2",
    "romaji": "86: Eighty Six Part 2",
    "english": "86 EIGHTY-SIX Part 2",
@@ -4999,6 +5286,7 @@
   },
   {
    "id": 161964,
+   "mal": 54595,
    "name": "The Eminence in Shadow Season 2",
    "romaji": "Kage no Jitsuryokusha ni Naritakute! 2nd season",
    "english": "The Eminence in Shadow Season 2",
@@ -5017,6 +5305,7 @@
   },
   {
    "id": 154768,
+   "mal": 53065,
    "name": "My Dress-Up Darling Season 2",
    "romaji": "Sono Bisque Doll wa Koi wo Suru Season 2",
    "english": "My Dress-Up Darling Season 2",
@@ -5036,6 +5325,7 @@
   },
   {
    "id": 21711,
+   "mal": 32998,
    "name": "91 Days",
    "romaji": "91Days",
    "english": "91 Days",
@@ -5051,6 +5341,7 @@
   },
   {
    "id": 20994,
+   "mal": 28907,
    "name": "Gate",
    "romaji": "GATE: Jieitai Kanochi nite, Kaku Tatakaeri",
    "english": "Gate",
@@ -5066,6 +5357,7 @@
   },
   {
    "id": 20631,
+   "mal": 25157,
    "name": "TRINITY SEVEN",
    "romaji": "Trinity Seven",
    "english": "TRINITY SEVEN",
@@ -5084,6 +5376,7 @@
   },
   {
    "id": 20993,
+   "mal": 28927,
    "name": "Seraph of the End: Battle in Nagoya",
    "romaji": "Owari no Seraph: Nagoya Kessen-hen",
    "english": "Seraph of the End: Battle in Nagoya",
@@ -5102,6 +5395,7 @@
   },
   {
    "id": 21196,
+   "mal": 28623,
    "name": "Kabaneri of the Iron Fortress",
    "romaji": "Koutetsujou no Kabaneri",
    "english": "Kabaneri of the Iron Fortress",
@@ -5119,6 +5413,7 @@
   },
   {
    "id": 15451,
+   "mal": 15451,
    "name": "High School DxD NEW",
    "romaji": "High School DxD NEW",
    "english": "High School DxD NEW",
@@ -5137,6 +5432,7 @@
   },
   {
    "id": 103223,
+   "mal": 38003,
    "name": "Bungo Stray Dogs 3",
    "romaji": "Bungou Stray Dogs 3rd Season",
    "english": "Bungo Stray Dogs 3",
@@ -5156,6 +5452,7 @@
   },
   {
    "id": 114308,
+   "mal": 40540,
    "name": "Sword Art Online: Alicization - War of Underworld Part 2",
    "romaji": "Sword Art Online: Alicization - War of Underworld Part 2",
    "english": "Sword Art Online: Alicization - War of Underworld Part 2",
@@ -5175,6 +5472,7 @@
   },
   {
    "id": 20457,
+   "mal": 20787,
    "name": "Black Bullet",
    "romaji": "Black Bullet",
    "english": "Black Bullet",
@@ -5190,6 +5488,7 @@
   },
   {
    "id": 151970,
+   "mal": 52347,
    "name": "Shangri-La Frontier",
    "romaji": "Shangri-La Frontier",
    "english": "Shangri-La Frontier",
@@ -5208,6 +5507,7 @@
   },
   {
    "id": 21403,
+   "mal": 31765,
    "name": "Sword Art Online the Movie: Ordinal Scale",
    "romaji": "Sword Art Online: Ordinal Scale",
    "english": "Sword Art Online the Movie: Ordinal Scale",
@@ -5225,6 +5525,7 @@
   },
   {
    "id": 163270,
+   "mal": 54900,
    "name": "WIND BREAKER",
    "romaji": "WIND BREAKER",
    "english": "WIND BREAKER",
@@ -5243,6 +5544,7 @@
   },
   {
    "id": 457,
+   "mal": 457,
    "name": "MUSHI-SHI",
    "romaji": "Mushishi",
    "english": "MUSHI-SHI",
@@ -5258,6 +5560,7 @@
   },
   {
    "id": 10408,
+   "mal": 10408,
    "name": "Into the Forest of Fireflies' Light",
    "romaji": "Hotarubi no Mori e",
    "english": "Into the Forest of Fireflies' Light",
@@ -5275,6 +5578,7 @@
   },
   {
    "id": 11843,
+   "mal": 11843,
    "name": "Daily Lives of High School Boys",
    "romaji": "Danshi Koukousei no Nichijou",
    "english": "Daily Lives of High School Boys",
@@ -5292,6 +5596,7 @@
   },
   {
    "id": 12355,
+   "mal": 12355,
    "name": "Wolf Children",
    "romaji": "Ookami Kodomo no Ame to Yuki",
    "english": "Wolf Children",
@@ -5312,6 +5617,7 @@
   },
   {
    "id": 156822,
+   "mal": 53580,
    "name": "That Time I Got Reincarnated as a Slime Season 3",
    "romaji": "Tensei Shitara Slime Datta Ken 3rd Season",
    "english": "That Time I Got Reincarnated as a Slime Season 3",
@@ -5329,6 +5635,7 @@
   },
   {
    "id": 146066,
+   "mal": 51180,
    "name": "Classroom of the Elite Season 3",
    "romaji": "Youkoso Jitsuryoku Shijou Shugi no Kyoushitsu e 3rd Season",
    "english": "Classroom of the Elite Season 3",
@@ -5349,6 +5656,7 @@
   },
   {
    "id": 114963,
+   "mal": 41168,
    "name": "A Whisker Away",
    "romaji": "Nakitai Watashi wa Neko wo Kaburu",
    "english": "A Whisker Away",
@@ -5369,6 +5677,7 @@
   },
   {
    "id": 105228,
+   "mal": 38668,
    "name": "Dorohedoro",
    "romaji": "Dorohedoro",
    "english": "Dorohedoro",
@@ -5384,6 +5693,7 @@
   },
   {
    "id": 4654,
+   "mal": 4654,
    "name": "A Certain Magical Index",
    "romaji": "Toaru Majutsu no Index",
    "english": "A Certain Magical Index",
@@ -5401,6 +5711,7 @@
   },
   {
    "id": 21595,
+   "mal": 32542,
    "name": "Haven't You Heard? I'm Sakamoto",
    "romaji": "Sakamoto desu ga?",
    "english": "Haven't You Heard? I'm Sakamoto",
@@ -5419,6 +5730,7 @@
   },
   {
    "id": 11887,
+   "mal": 11887,
    "name": "Kokoro Connect",
    "romaji": "Kokoro Connect",
    "english": "Kokoro Connect",
@@ -5436,6 +5748,7 @@
   },
   {
    "id": 20966,
+   "mal": 28677,
    "name": "Yamada and the Seven Witches",
    "romaji": "Yamada-kun to 7-nin no Majo",
    "english": "Yamada and the Seven Witches",
@@ -5454,6 +5767,7 @@
   },
   {
    "id": 98034,
+   "mal": 34612,
    "name": "The Disastrous Life of Saiki K. Season 2",
    "romaji": "Saiki Kusuo no Ψ-nan 2",
    "english": "The Disastrous Life of Saiki K. Season 2",
@@ -5471,6 +5785,7 @@
   },
   {
    "id": 163139,
+   "mal": 54789,
    "name": "My Hero Academia Season 7",
    "romaji": "Boku no Hero Academia 7",
    "english": "My Hero Academia Season 7",
@@ -5489,6 +5804,7 @@
   },
   {
    "id": 2251,
+   "mal": 2251,
    "name": "Baccano!",
    "romaji": "Baccano!",
    "english": "Baccano!",
@@ -5504,6 +5820,7 @@
   },
   {
    "id": 356,
+   "mal": 356,
    "name": "Fate/stay night",
    "romaji": "Fate/stay night",
    "english": "Fate/stay night",
@@ -5519,6 +5836,7 @@
   },
   {
    "id": 2890,
+   "mal": 2890,
    "name": "Ponyo",
    "romaji": "Gake no Ue no Ponyo",
    "english": "Ponyo",
@@ -5539,6 +5857,7 @@
   },
   {
    "id": 113596,
+   "mal": 40787,
    "name": "Josee, the Tiger and the Fish",
    "romaji": "Josee to Tora to Sakanatachi",
    "english": "Josee, the Tiger and the Fish",
@@ -5559,6 +5878,7 @@
   },
   {
    "id": 33,
+   "mal": 33,
    "name": "Berserk",
    "romaji": "Kenpuu Denki Berserk",
    "english": "Berserk",
@@ -5578,6 +5898,7 @@
   },
   {
    "id": 114232,
+   "mal": 40938,
    "name": "Higehiro: After Being Rejected, I Shaved and Took in a High School Runaway",
    "romaji": "Hige wo Soru. Soshite Joshikousei wo Hirou.",
    "english": "Higehiro: After Being Rejected, I Shaved and Took in a High School Runaway",
@@ -5597,6 +5918,7 @@
   },
   {
    "id": 512,
+   "mal": 512,
    "name": "Kiki's Delivery Service",
    "romaji": "Majo no Takkyuubin",
    "english": "Kiki's Delivery Service",
@@ -5617,6 +5939,7 @@
   },
   {
    "id": 166610,
+   "mal": 55813,
    "name": "MASHLE: MAGIC AND MUSCLES Season 2",
    "romaji": "MASHLE: Kami Shinkakusha Kouho Senbatsu Shiken-hen",
    "english": "MASHLE: MAGIC AND MUSCLES Season 2",
@@ -5635,6 +5958,7 @@
   },
   {
    "id": 100112,
+   "mal": 36407,
    "name": "Wise Man’s Grandchild",
    "romaji": "Kenja no Mago",
    "english": "Wise Man’s Grandchild",
@@ -5655,6 +5979,7 @@
   },
   {
    "id": 111762,
+   "mal": 40417,
    "name": "Fruits Basket Season 2",
    "romaji": "Fruits Basket: 2nd Season",
    "english": "Fruits Basket Season 2",
@@ -5674,6 +5999,7 @@
   },
   {
    "id": 21685,
+   "mal": 32901,
    "name": "Eromanga Sensei",
    "romaji": "Eromanga Sensei",
    "english": "Eromanga Sensei",
@@ -5691,6 +6017,7 @@
   },
   {
    "id": 20626,
+   "mal": 22043,
    "name": "Fairy Tail Series 2",
    "romaji": "FAIRY TAIL (2014)",
    "english": "Fairy Tail Series 2",
@@ -5709,6 +6036,7 @@
   },
   {
    "id": 11597,
+   "mal": 11597,
    "name": "Nisemonogatari",
    "romaji": "Nisemonogatari",
    "english": "Nisemonogatari",
@@ -5726,6 +6054,7 @@
   },
   {
    "id": 21428,
+   "mal": 31859,
    "name": "Grimgar of Fantasy and Ash",
    "romaji": "Hai to Gensou no Grimgar",
    "english": "Grimgar of Fantasy and Ash",
@@ -5744,6 +6073,7 @@
   },
   {
    "id": 106479,
+   "mal": 38790,
    "name": "BOFURI: I Don't Want to Get Hurt, so I'll Max Out My Defense.",
    "romaji": "Itai no wa Iya nano de Bougyoryoku ni Kyokufuri Shitai to Omoimasu.",
    "english": "BOFURI: I Don't Want to Get Hurt, so I'll Max Out My Defense.",
@@ -5762,6 +6092,7 @@
   },
   {
    "id": 18671,
+   "mal": 18671,
    "name": "Love, Chunibyo & Other Delusions - Heart Throb -",
    "romaji": "Chuunibyou demo Koi ga Shitai! Ren",
    "english": "Love, Chunibyo & Other Delusions - Heart Throb -",
@@ -5779,6 +6110,7 @@
   },
   {
    "id": 16894,
+   "mal": 16894,
    "name": "Kuroko's Basketball 2",
    "romaji": "Kuroko no Basket 2nd SEASON",
    "english": "Kuroko's Basketball 2",
@@ -5796,6 +6128,7 @@
   },
   {
    "id": 136804,
+   "mal": 49458,
    "name": "KONOSUBA -God's blessing on this wonderful world! 3",
    "romaji": "Kono Subarashii Sekai ni Shukufuku wo! 3",
    "english": "KONOSUBA -God's blessing on this wonderful world! 3",
@@ -5814,6 +6147,7 @@
   },
   {
    "id": 21058,
+   "mal": 30123,
    "name": "Snow White with the Red Hair",
    "romaji": "Akagami no Shirayuki-hime",
    "english": "Snow White with the Red Hair",
@@ -5833,6 +6167,7 @@
   },
   {
    "id": 18507,
+   "mal": 18507,
    "name": "Free! -Iwatobi Swim Club-",
    "romaji": "Free!",
    "english": "Free! -Iwatobi Swim Club-",
@@ -5848,6 +6183,7 @@
   },
   {
    "id": 174576,
+   "mal": 58059,
    "name": "Wistoria: Wand and Sword",
    "romaji": "Tsue to Tsurugi no Wistoria",
    "english": "Wistoria: Wand and Sword",
@@ -5865,6 +6201,7 @@
   },
   {
    "id": 21701,
+   "mal": 32949,
    "name": "Scum's Wish",
    "romaji": "Kuzu no Honkai",
    "english": "Scum's Wish",
@@ -5883,6 +6220,7 @@
   },
   {
    "id": 2966,
+   "mal": 2966,
    "name": "Spice and Wolf",
    "romaji": "Ookami to Koushinryou",
    "english": "Spice and Wolf",
@@ -5898,6 +6236,7 @@
   },
   {
    "id": 166531,
+   "mal": 55791,
    "name": "OSHI NO KO Season 2",
    "romaji": "[Oshi no Ko] 2nd Season",
    "english": "OSHI NO KO Season 2",
@@ -5915,6 +6254,7 @@
   },
   {
    "id": 128546,
+   "mal": 46095,
    "name": "Vivy -Fluorite Eye's Song-",
    "romaji": "Vivy: Fluorite Eye’s Song",
    "english": "Vivy -Fluorite Eye's Song-",
@@ -5930,6 +6270,7 @@
   },
   {
    "id": 133844,
+   "mal": 48895,
    "name": "Overlord IV",
    "romaji": "Overlord IV",
    "english": "Overlord IV",
@@ -5947,6 +6288,7 @@
   },
   {
    "id": 97994,
+   "mal": 34618,
    "name": "BLEND-S",
    "romaji": "Blend S",
    "english": "BLEND-S",
@@ -5962,6 +6304,7 @@
   },
   {
    "id": 166613,
+   "mal": 55825,
    "name": "Hell’s Paradise Season 2",
    "romaji": "Jigokuraku 2nd Season",
    "english": "Hell’s Paradise Season 2",
@@ -5977,6 +6320,7 @@
   },
   {
    "id": 151806,
+   "mal": 52305,
    "name": "Tomo-chan Is a Girl!",
    "romaji": "Tomo-chan wa Onnanoko!",
    "english": "Tomo-chan Is a Girl!",
@@ -5994,6 +6338,7 @@
   },
   {
    "id": 143338,
+   "mal": 50739,
    "name": "The Angel Next Door Spoils Me Rotten",
    "romaji": "Otonari no Tenshi-sama ni Itsunomanika Dame Ningen ni Sareteita Ken",
    "english": "The Angel Next Door Spoils Me Rotten",
@@ -6012,6 +6357,7 @@
   },
   {
    "id": 20657,
+   "mal": 23277,
    "name": "Saekano: How to Raise a Boring Girlfriend",
    "romaji": "Saenai Heroine no Sodatekata",
    "english": "Saekano: How to Raise a Boring Girlfriend",
@@ -6029,6 +6375,7 @@
   },
   {
    "id": 13125,
+   "mal": 13125,
    "name": "From the New World",
    "romaji": "Shinsekai yori",
    "english": "From the New World",
@@ -6047,6 +6394,7 @@
   },
   {
    "id": 43,
+   "mal": 43,
    "name": "Ghost in the Shell",
    "romaji": "GHOST IN THE SHELL: Koukaku Kidoutai",
    "english": "Ghost in the Shell",
@@ -6066,6 +6414,7 @@
   },
   {
    "id": 21861,
+   "mal": 33506,
    "name": "Blue Exorcist: Kyoto Saga",
    "romaji": "Ao no Exorcist: Kyoto Fujouou-hen",
    "english": "Blue Exorcist: Kyoto Saga",
@@ -6084,6 +6433,7 @@
   },
   {
    "id": 934,
+   "mal": 934,
    "name": "When They Cry",
    "romaji": "Higurashi no Naku Koro ni",
    "english": "When They Cry",
@@ -6104,6 +6454,7 @@
   },
   {
    "id": 20745,
+   "mal": 24703,
    "name": "High School DxD BorN",
    "romaji": "High School DxD BorN",
    "english": "High School DxD BorN",
@@ -6122,6 +6473,7 @@
   },
   {
    "id": 2025,
+   "mal": 2025,
    "name": "Darker than Black",
    "romaji": "DARKER THAN BLACK: Kuro no Keiyakusha",
    "english": "Darker than Black",
@@ -6139,6 +6491,7 @@
   },
   {
    "id": 125206,
+   "mal": 43523,
    "name": "TSUKIMICHI -Moonlit Fantasy-",
    "romaji": "Tsuki ga Michibiku Isekai Douchuu",
    "english": "TSUKIMICHI -Moonlit Fantasy-",
@@ -6156,6 +6509,7 @@
   },
   {
    "id": 124194,
+   "mal": 42938,
    "name": "Fruits Basket The Final Season",
    "romaji": "Fruits Basket: The Final",
    "english": "Fruits Basket The Final Season",
@@ -6175,6 +6529,7 @@
   },
   {
    "id": 178789,
+   "mal": 59193,
    "name": "Mushoku Tensei: Jobless Reincarnation Season 3",
    "romaji": "Mushoku Tensei III: Isekai Ittara Honki Dasu",
    "english": "Mushoku Tensei: Jobless Reincarnation Season 3",
@@ -6192,6 +6547,7 @@
   },
   {
    "id": 245,
+   "mal": 245,
    "name": "GTO: Great Teacher Onizuka",
    "romaji": "GTO",
    "english": "GTO: Great Teacher Onizuka",
@@ -6209,6 +6565,7 @@
   },
   {
    "id": 109963,
+   "mal": 39940,
    "name": "Food Wars! The Fourth Plate",
    "romaji": "Shokugeki no Souma: Shin no Sara",
    "english": "Food Wars! The Fourth Plate",
@@ -6224,6 +6581,7 @@
   },
   {
    "id": 108553,
+   "mal": 39565,
    "name": "My Hero Academia: Heroes Rising",
    "romaji": "Boku no Hero Academia THE MOVIE: Heroes:Rising",
    "english": "My Hero Academia: Heroes Rising",
@@ -6241,6 +6599,7 @@
   },
   {
    "id": 97766,
+   "mal": 34280,
    "name": "GAMERS!",
    "romaji": "Gamers!",
    "english": "GAMERS!",
@@ -6259,6 +6618,7 @@
   },
   {
    "id": 2236,
+   "mal": 2236,
    "name": "The Girl Who Leapt Through Time",
    "romaji": "Toki wo Kakeru Shoujo",
    "english": "The Girl Who Leapt Through Time",
@@ -6279,6 +6639,7 @@
   },
   {
    "id": 97922,
+   "mal": 34542,
    "name": "INUYASHIKI LAST HERO",
    "romaji": "Inuyashiki",
    "english": "INUYASHIKI LAST HERO",
@@ -6294,6 +6655,7 @@
   },
   {
    "id": 105190,
+   "mal": 38656,
    "name": "Darwin's Game",
    "romaji": "Darwin's Game",
    "english": "Darwin's Game",
@@ -6309,6 +6671,7 @@
   },
   {
    "id": 249,
+   "mal": 249,
    "name": "InuYasha",
    "romaji": "Inuyasha",
    "english": "InuYasha",
@@ -6326,6 +6689,7 @@
   },
   {
    "id": 14467,
+   "mal": 14467,
    "name": "K",
    "romaji": "K",
    "english": "K",
@@ -6343,6 +6707,7 @@
   },
   {
    "id": 20987,
+   "mal": 28825,
    "name": "Himouto! Umaru-chan",
    "romaji": "Himouto! Umaru-chan",
    "english": "Himouto! Umaru-chan",
@@ -6358,6 +6723,7 @@
   },
   {
    "id": 21385,
+   "mal": 31722,
    "name": "The Seven Deadly Sins: Signs of A Holy War",
    "romaji": "Nanatsu no Taizai: Seisen no Shirushi",
    "english": "The Seven Deadly Sins: Signs of A Holy War",
@@ -6376,6 +6742,7 @@
   },
   {
    "id": 14713,
+   "mal": 14713,
    "name": "Kamisama Kiss",
    "romaji": "Kamisama Hajimemashita",
    "english": "Kamisama Kiss",
@@ -6395,6 +6762,7 @@
   },
   {
    "id": 100773,
+   "mal": 36949,
    "name": "Food Wars! The Third Plate: Totsuki Train Arc",
    "romaji": "Shokugeki no Souma: San no Sara - Tootsuki Ressha-hen",
    "english": "Food Wars! The Third Plate: Totsuki Train Arc",
@@ -6410,6 +6778,7 @@
   },
   {
    "id": 141949,
+   "mal": 50425,
    "name": "More than a Married Couple, but Not Lovers.",
    "romaji": "Fuufu Ijou, Koibito Miman.",
    "english": "More than a Married Couple, but Not Lovers.",
@@ -6428,6 +6797,7 @@
   },
   {
    "id": 21093,
+   "mal": 30307,
    "name": "Monster Musume: Everyday Life With Monster Girls",
    "romaji": "Monster Musume no Iru Nichijou",
    "english": "Monster Musume: Everyday Life With Monster Girls",
@@ -6445,6 +6815,7 @@
   },
   {
    "id": 17074,
+   "mal": 17074,
    "name": "Monogatari Series Second Season",
    "romaji": "Monogatari Series: Second Season",
    "english": "Monogatari Series Second Season",
@@ -6465,6 +6836,7 @@
   },
   {
    "id": 6,
+   "mal": 6,
    "name": "Trigun",
    "romaji": "TRIGUN",
    "english": "Trigun",
@@ -6480,6 +6852,7 @@
   },
   {
    "id": 107693,
+   "mal": 39196,
    "name": "Welcome to Demon School! Iruma-kun",
    "romaji": "Mairimashita! Iruma-kun",
    "english": "Welcome to Demon School! Iruma-kun",
@@ -6497,6 +6870,7 @@
   },
   {
    "id": 99468,
+   "mal": 35860,
    "name": "Teasing Master Takagi-san",
    "romaji": "Karakai Jouzu no Takagi-san",
    "english": "Teasing Master Takagi-san",
@@ -6516,6 +6890,7 @@
   },
   {
    "id": 131565,
+   "mal": 48556,
    "name": "takt op.Destiny",
    "romaji": "takt op.Destiny",
    "english": "takt op.Destiny",
@@ -6531,6 +6906,7 @@
   },
   {
    "id": 142984,
+   "mal": 50631,
    "name": "Komi Can't Communicate Part 2",
    "romaji": "Komi-san wa, Komyushou desu. 2",
    "english": "Komi Can't Communicate Part 2",
@@ -6548,6 +6924,7 @@
   },
   {
    "id": 18115,
+   "mal": 18115,
    "name": "Magi: The Kingdom of Magic",
    "romaji": "Magi: The kingdom of magic",
    "english": "Magi: The Kingdom of Magic",
@@ -6565,6 +6942,7 @@
   },
   {
    "id": 163132,
+   "mal": 54856,
    "name": "Horimiya: The Missing Pieces",
    "romaji": "Horimiya: piece",
    "english": "Horimiya: The Missing Pieces",
@@ -6580,6 +6958,7 @@
   },
   {
    "id": 167152,
+   "mal": 56009,
    "name": "Sentenced to Be a Hero",
    "romaji": "Yuusha Kei ni Shosu: Choubatsu Yuusha 9004-tai Keimu Kiroku",
    "english": "Sentenced to Be a Hero",
@@ -6595,6 +6974,7 @@
   },
   {
    "id": 7791,
+   "mal": 7791,
    "name": "K-ON! Season 2",
    "romaji": "K-ON!!",
    "english": "K-ON! Season 2",
@@ -6614,6 +6994,7 @@
   },
   {
    "id": 99426,
+   "mal": 35839,
    "name": "A Place Further Than the Universe",
    "romaji": "Sora yori mo Tooi Basho",
    "english": "A Place Further Than the Universe",
@@ -6634,6 +7015,7 @@
   },
   {
    "id": 100183,
+   "mal": 36475,
    "name": "Sword Art Online Alternative: Gun Gale Online",
    "romaji": "Sword Art Online Alternative: Gun Gale Online",
    "english": "Sword Art Online Alternative: Gun Gale Online",
@@ -6652,6 +7034,7 @@
   },
   {
    "id": 9260,
+   "mal": 9260,
    "name": "Kizumonogatari Part 1: Tekketsu",
    "romaji": "Kizumonogatari I: Tekketsu-hen",
    "english": "Kizumonogatari Part 1: Tekketsu",
@@ -6669,6 +7052,7 @@
   },
   {
    "id": 21858,
+   "mal": 33489,
    "name": "Little Witch Academia (TV)",
    "romaji": "Little Witch Academia (TV)",
    "english": "Little Witch Academia (TV)",
@@ -6687,6 +7071,7 @@
   },
   {
    "id": 10719,
+   "mal": 10719,
    "name": "Haganai",
    "romaji": "Boku wa Tomodachi ga Sukunai",
    "english": "Haganai",
@@ -6705,6 +7090,7 @@
   },
   {
    "id": 98444,
+   "mal": 34798,
    "name": "Laid-Back Camp",
    "romaji": "Yuru Camp△",
    "english": "Laid-Back Camp",
@@ -6722,6 +7108,7 @@
   },
   {
    "id": 20876,
+   "mal": 27787,
    "name": "Nisekoi:",
    "romaji": "Nisekoi:",
    "english": "Nisekoi:",
@@ -6739,6 +7126,7 @@
   },
   {
    "id": 107717,
+   "mal": 39247,
    "name": "Miss Kobayashi's Dragon Maid S",
    "romaji": "Kobayashi-san Chi no Maidragon S",
    "english": "Miss Kobayashi's Dragon Maid S",
@@ -6756,6 +7144,7 @@
   },
   {
    "id": 20602,
+   "mal": 22147,
    "name": "Amagi Brilliant Park",
    "romaji": "Amagi Brilliant Park",
    "english": "Amagi Brilliant Park",
@@ -6774,6 +7163,7 @@
   },
   {
    "id": 153152,
+   "mal": 52578,
    "name": "The Dangers in My Heart",
    "romaji": "Boku no Kokoro no Yabai Yatsu",
    "english": "The Dangers in My Heart",
@@ -6792,6 +7182,7 @@
   },
   {
    "id": 116566,
+   "mal": 41433,
    "name": "Akudama Drive",
    "romaji": "Akudama Drive",
    "english": "Akudama Drive",
@@ -6807,6 +7198,7 @@
   },
   {
    "id": 14345,
+   "mal": 14345,
    "name": "BTOOOM!",
    "romaji": "BTOOOM!",
    "english": "BTOOOM!",
@@ -6822,6 +7214,7 @@
   },
   {
    "id": 100643,
+   "mal": 36862,
    "name": "Made in Abyss: Dawn of the Deep Soul",
    "romaji": "Made in Abyss: Fukaki Tamashii no Reimei",
    "english": "Made in Abyss: Dawn of the Deep Soul",
@@ -6839,6 +7232,7 @@
   },
   {
    "id": 20725,
+   "mal": 24415,
    "name": "Kuroko's Basketball 3",
    "romaji": "Kuroko no Basket 3rd SEASON",
    "english": "Kuroko's Basketball 3",
@@ -6856,6 +7250,7 @@
   },
   {
    "id": 131083,
+   "mal": 48483,
    "name": "Mieruko-chan",
    "romaji": "Mieruko-chan",
    "english": "Mieruko-chan",
@@ -6874,6 +7269,7 @@
   },
   {
    "id": 20678,
+   "mal": 23233,
    "name": "The Testament of Sister New Devil",
    "romaji": "Shinmai Maou no Testament",
    "english": "The Testament of Sister New Devil",
@@ -6891,6 +7287,7 @@
   },
   {
    "id": 114888,
+   "mal": 41120,
    "name": "The Millionaire Detective - Balance: UNLIMITED",
    "romaji": "Fugou Keiji: Balance:UNLIMITED",
    "english": "The Millionaire Detective - Balance: UNLIMITED",
@@ -6906,6 +7303,7 @@
   },
   {
    "id": 107201,
+   "mal": 39017,
    "name": "In/Spectre",
    "romaji": "Kyokou Suiri",
    "english": "In/Spectre",
@@ -6921,6 +7319,7 @@
   },
   {
    "id": 98707,
+   "mal": 35557,
    "name": "Land of the Lustrous",
    "romaji": "Houseki no Kuni",
    "english": "Land of the Lustrous",
@@ -6938,6 +7337,7 @@
   },
   {
    "id": 392,
+   "mal": 392,
    "name": "Yu Yu Hakusho: Ghostfiles",
    "romaji": "Yuu☆Yuu☆Hakusho",
    "english": "Yu Yu Hakusho: Ghostfiles",

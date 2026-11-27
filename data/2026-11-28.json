@@ -1,400 +1,454 @@
 {
  "date": "2026-11-28",
- "generated": "2026-11-27T20:56:22.062Z",
+ "generated": "2026-11-27T21:45:18.135Z",
  "model": "claude-sonnet-5-5",
  "prompts": [
   {
-   "q": "Name an anime character who can use fire-based powers",
+   "q": "Name an anime character who can use lightning or electricity-based powers",
    "a": [
     [
-     "Natsu Dragneel|Natsu",
+     "Pikachu",
      10
     ],
     [
-     "Roy Mustang|Mustang",
+     "Killua Zoldyck|Killua",
      10
     ],
     [
-     "Portgas D. Ace|Ace|Fire Fist Ace",
+     "Zenitsu Agatsuma|Zenitsu",
      10
-    ],
-    [
-     "Endeavor|Enji Todoroki",
-     30
-    ],
-    [
-     "Shoto Todoroki|Shouto Todoroki|Todoroki",
-     30
     ],
     [
      "Sasuke Uchiha|Sasuke",
      30
     ],
     [
-     "Itachi Uchiha|Itachi",
+     "Kakashi Hatake|Kakashi",
      30
     ],
     [
-     "Hiei",
+     "Mikoto Misaka|Misaka Mikoto|Misaka",
      30
     ],
     [
-     "Sanji",
+     "Denki Kaminari|Kaminari",
      30
     ],
     [
-     "Shinra Kusakabe|Shinra",
-     60
-    ],
-    [
-     "Escanor",
-     60
-    ],
-    [
-     "Sabo",
-     60
-    ],
-    [
-     "Madara Uchiha|Madara",
-     60
-    ],
-    [
-     "Genryusai Yamamoto|Yamamoto|Yamamoto Genryusai",
-     60
-    ],
-    [
-     "Ryomen Sukuna|Sukuna",
-     60
-    ]
-   ]
-  },
-  {
-   "q": "Name an anime detective or detective character",
-   "a": [
-    [
-     "Conan Edogawa|Edogawa Conan|Conan",
-     10
-    ],
-    [
-     "L|L Lawliet",
-     10
-    ],
-    [
-     "Shinichi Kudo|Jimmy Kudo|Kudo Shinichi",
-     10
-    ],
-    [
-     "Heiji Hattori|Hattori Heiji",
+     "Enel",
      30
     ],
     [
-     "Kogoro Mouri|Richard Moore|Mouri Kogoro",
+     "Laxus Dreyar|Laxus",
      30
     ],
     [
-     "Hajime Kindaichi|Kindaichi Hajime|Kindaichi",
-     30
-    ],
-    [
-     "Sherlock Holmes",
-     30
-    ],
-    [
-     "Osamu Dazai|Dazai",
-     30
-    ],
-    [
-     "Ranpo Edogawa|Edogawa Ranpo",
+     "Raikage A|A|Fourth Raikage",
      60
     ],
     [
-     "Shinya Kogami|Kogami",
+     "Lum|Lum Invader",
      60
     ],
     [
-     "Saguru Hakuba|Hakuba Saguru",
+     "Rimuru Tempest|Rimuru",
      60
     ],
     [
-     "Doppo Kunikida|Kunikida",
-     60
-    ],
-    [
-     "Ayumi Yoshida",
+     "Mitsuki",
      100
     ],
     [
-     "Genta Kojima",
-     100
-    ],
-    [
-     "Mitsuhiko Tsuburaya",
+     "Sarada Uchiha|Sarada",
      100
     ]
    ]
   },
   {
-   "q": "Name an anime opening theme song",
+   "q": "Name an anime character who wears glasses",
    "a": [
     [
-     "The Cruel Angel's Thesis|Cruel Angel's Thesis|Zankoku na Tenshi no Te-ze",
+     "Conan Edogawa|Conan",
      10
     ],
     [
-     "Gurenge",
+     "Tenya Iida|Iida",
      10
     ],
     [
-     "Guren no Yumiya|Crimson Bow and Arrow",
+     "Hange Zoë|Hange Zoe|Hange",
      10
     ],
     [
-     "We Are!",
-     10
-    ],
-    [
-     "Tank!",
+     "Uryu Ishida|Uryuu Ishida|Uryu",
      30
     ],
     [
-     "Unravel",
+     "Gendo Ikari|Gendo",
      30
     ],
     [
-     "Blue Bird",
+     "Kyoya Ootori|Kyoya Otori|Kyoya",
      30
     ],
     [
-     "Silhouette",
+     "Nobita Nobi|Nobita",
      30
     ],
     [
-     "Kaikai Kitan",
+     "Kei Tsukishima|Tsukishima",
      30
     ],
     [
-     "Peace Sign",
+     "Kabuto Yakushi|Kabuto",
      30
     ],
     [
-     "Again",
-     30
-    ],
-    [
-     "Cha-La Head-Cha-La",
-     30
-    ],
-    [
-     "Departure!|Departure",
+     "Shino Aburame|Shino",
      60
     ],
     [
-     "Crossing Field",
+     "Yukio Okumura",
      60
     ],
     [
-     "Rewrite",
+     "Rei Ryugazaki|Rei",
      60
     ],
     [
-     "Haruka Kanata",
-     60
-    ],
-    [
-     "Butter-Fly",
-     60
-    ],
-    [
-     "Inner Universe",
+     "Ittetsu Takeda|Takeda",
      100
     ]
    ]
   },
   {
-   "q": "Name a sports anime",
+   "q": "Name an anime about music or musicians",
    "a": [
     [
-     "Haikyu!!|Haikyuu|Haikyuu!!",
+     "K-On!|K-On",
      10
     ],
     [
-     "Slam Dunk",
+     "Your Lie in April|Shigatsu wa Kimi no Uso",
      10
     ],
     [
-     "Kuroko's Basketball|Kuroko no Basuke",
+     "Bocchi the Rock!|Bocchi the Rock",
      10
     ],
     [
-     "Blue Lock",
-     10
-    ],
-    [
-     "Yuri!!! on Ice|Yuri on Ice",
+     "Nana",
      30
     ],
     [
-     "Hajime no Ippo|Fighting Spirit",
+     "Love Live!|Love Live",
      30
     ],
     [
-     "The Prince of Tennis|Prince of Tennis",
+     "Given",
      30
     ],
     [
-     "Captain Tsubasa",
+     "Sound! Euphonium|Hibike! Euphonium|Hibike Euphonium",
      30
     ],
     [
-     "Free!|Free! Iwatobi Swim Club",
+     "Nodame Cantabile",
      30
     ],
     [
-     "Ace of Diamond|Diamond no Ace",
+     "Beck|Beck: Mongolian Chop Squad",
      30
     ],
     [
-     "Eyeshield 21",
+     "Carole & Tuesday|Carole and Tuesday",
      30
     ],
     [
-     "Inazuma Eleven",
-     30
-    ],
-    [
-     "Ping Pong the Animation|Ping Pong",
+     "Zombie Land Saga|Zombieland Saga",
      60
     ],
     [
-     "Major",
+     "BanG Dream!|BanG Dream",
      60
     ],
     [
-     "Baby Steps",
+     "Kids on the Slope|Sakamichi no Apollon",
      60
     ],
     [
-     "Yowamushi Pedal",
+     "Macross Frontier",
      60
     ],
     [
-     "Big Windup!|Ookiku Furikabutte",
+     "The iDOLM@STER|Idolmaster|The Idolmaster",
      60
     ],
     [
-     "Ahiru no Sora|Sora in the Sky",
+     "Detroit Metal City",
+     100
+    ],
+    [
+     "Piano Forest|Piano no Mori",
+     100
+    ],
+    [
+     "Show By Rock!!|Show By Rock",
      100
     ]
    ]
   },
   {
-   "q": "Name an anime studio",
+   "q": "Name an anime basketball player",
    "a": [
     [
-     "Studio Ghibli|Ghibli",
+     "Hanamichi Sakuragi|Sakuragi",
      10
     ],
     [
-     "MAPPA",
+     "Tetsuya Kuroko|Kuroko",
      10
     ],
     [
-     "Madhouse",
+     "Taiga Kagami|Kagami",
      10
     ],
     [
-     "Kyoto Animation|KyoAni",
+     "Kaede Rukawa|Rukawa",
      10
     ],
     [
-     "Toei Animation|Toei",
-     10
-    ],
-    [
-     "Bones|Studio Bones",
+     "Daiki Aomine|Aomine",
      30
     ],
     [
-     "Ufotable",
+     "Seijuro Akashi|Akashi",
      30
     ],
     [
-     "Wit Studio|WIT",
+     "Shintaro Midorima|Midorima",
      30
     ],
     [
-     "Sunrise",
+     "Ryota Kise|Kise",
      30
     ],
     [
-     "A-1 Pictures|A1 Pictures",
+     "Atsushi Murasakibara|Murasakibara",
      30
     ],
     [
-     "Trigger|Studio Trigger",
+     "Hisashi Mitsui|Mitsui",
      30
     ],
     [
-     "Production I.G|Production IG",
-     30
-    ],
-    [
-     "CloverWorks",
-     30
-    ],
-    [
-     "Pierrot|Studio Pierrot",
-     30
-    ],
-    [
-     "Gainax",
-     30
-    ],
-    [
-     "J.C.Staff|JC Staff",
+     "Takenori Akagi|Akagi",
      60
     ],
     [
-     "Shaft",
+     "Ryota Miyagi|Miyagi",
      60
     ],
     [
-     "Studio Deen|Deen",
+     "Akira Sendoh|Sendoh",
      60
     ],
     [
-     "Brain's Base",
+     "Kazunari Takao|Takao",
      60
     ],
     [
-     "Lerche",
+     "Teppei Kiyoshi|Kiyoshi",
      60
     ],
     [
-     "TMS Entertainment|TMS",
-     60
-    ],
-    [
-     "P.A. Works|PA Works",
-     60
-    ],
-    [
-     "Silver Link",
-     60
-    ],
-    [
-     "David Production",
-     60
-    ],
-    [
-     "Doga Kobo",
+     "Eiji Sawakita|Sawakita",
      100
     ],
     [
-     "Studio 4°C|Studio 4C",
+     "Tatsuya Himuro|Himuro",
+     100
+    ],
+    [
+     "Shoichi Imayoshi|Imayoshi",
      100
     ]
    ]
+  },
+  {
+   "q": "Name a famous anime director",
+   "a": [
+    [
+     "Hayao Miyazaki|Miyazaki",
+     10
+    ],
+    [
+     "Makoto Shinkai|Shinkai",
+     10
+    ],
+    [
+     "Satoshi Kon|Kon",
+     30
+    ],
+    [
+     "Mamoru Hosoda|Hosoda",
+     30
+    ],
+    [
+     "Hideaki Anno|Anno",
+     30
+    ],
+    [
+     "Isao Takahata|Takahata",
+     30
+    ],
+    [
+     "Shinichiro Watanabe|Watanabe",
+     30
+    ],
+    [
+     "Katsuhiro Otomo|Otomo",
+     30
+    ],
+    [
+     "Masaaki Yuasa|Yuasa",
+     60
+    ],
+    [
+     "Naoko Yamada|Yamada",
+     60
+    ],
+    [
+     "Mamoru Oshii|Oshii",
+     60
+    ],
+    [
+     "Yoshiyuki Tomino|Tomino",
+     60
+    ],
+    [
+     "Kunihiko Ikuhara|Ikuhara",
+     60
+    ],
+    [
+     "Hiroyuki Imaishi|Imaishi",
+     60
+    ],
+    [
+     "Tetsuro Araki|Araki",
+     60
+    ],
+    [
+     "Yoshiaki Kawajiri|Kawajiri",
+     100
+    ],
+    [
+     "Osamu Dezaki|Dezaki",
+     100
+    ],
+    [
+     "Kenji Kamiyama|Kamiyama",
+     100
+    ]
+   ]
+  }
+ ],
+ "songs": [
+  {
+   "aid": 115230,
+   "a": "Tower of God",
+   "alt": [
+    "Kami no Tou: Tower of God",
+    "Sinui Tap",
+    "Kami no Tou",
+    "TOG"
+   ],
+   "t": "TOP (Japanese Ver.)",
+   "by": "Stray Kids",
+   "type": "OP",
+   "y": 2020,
+   "st": "Telecom Animation Film",
+   "ge": "Action / Adventure",
+   "audio": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/8a/43/94/8a439423-26ad-785b-e2dd-40763c30109c/mzaf_3617421636717103635.plus.aac.p.m4a",
+   "video": "",
+   "s": 0,
+   "e": 20
+  },
+  {
+   "aid": 98444,
+   "a": "Laid-Back Camp",
+   "alt": [
+    "Yuru Camp△",
+    "Yurucamp"
+   ],
+   "t": "Shiny Days",
+   "by": "Asaka",
+   "type": "OP",
+   "y": 2018,
+   "st": "C-Station",
+   "ge": "Comedy / Slice of Life",
+   "audio": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/8d/06/88/8d068845-0a12-419a-fa53-39772bf03297/mzaf_8075303306559999935.plus.aac.p.m4a",
+   "video": "",
+   "s": 0,
+   "e": 20
+  },
+  {
+   "aid": 153518,
+   "a": "Delicious in Dungeon",
+   "alt": [
+    "Dungeon Meshi",
+    "Dungeon Food",
+    "Dungeon Meal",
+    "Tragones y Mazmorras",
+    "Gloutons et Dragons"
+   ],
+   "t": "Sleep Walking Orchestra",
+   "by": "BUMP OF CHICKEN",
+   "type": "OP",
+   "y": 2024,
+   "st": "TRIGGER",
+   "ge": "Adventure / Comedy",
+   "audio": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/9a/a4/f8/9aa4f872-1c4c-d476-bf4c-e0e62bbdb614/mzaf_6114943936238369164.plus.aac.p.m4a",
+   "video": "",
+   "s": 0,
+   "e": 20
+  },
+  {
+   "aid": 142770,
+   "a": "Suzume",
+   "alt": [
+    "Suzume no Tojimari"
+   ],
+   "t": "Suzume (feat. Toaka)",
+   "by": "RADWIMPS",
+   "type": "OP",
+   "y": 2022,
+   "st": "CoMix Wave",
+   "ge": "Adventure / Fantasy",
+   "audio": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/1b/91/c6/1b91c682-1f1d-f678-6fb6-e16bffc22beb/mzaf_8572139935794413888.plus.aac.p.m4a",
+   "video": "",
+   "s": 0,
+   "e": 20
+  },
+  {
+   "aid": 7791,
+   "a": "K-ON! Season 2",
+   "alt": [
+    "K-ON!!",
+    "Keion 2",
+    "K-On!! 2nd Season",
+    "K on 2"
+   ],
+   "t": "Go! Go! Maniacs",
+   "by": "Houkago Tea Time",
+   "type": "OP",
+   "y": 2010,
+   "st": "Kyoto Animation",
+   "ge": "Comedy / Music",
+   "audio": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/b2/18/c9/b218c9f0-bbfe-4279-17af-edc8543a8f33/mzaf_64163119980499326.plus.aac.p.m4a",
+   "video": "",
+   "s": 0,
+   "e": 20
   }
  ]
 }
