@@ -41,9 +41,9 @@ async function fetchJSON(url, init = {}, tries = 4) {
   let err;
   for (let i = 0; i < tries; i++) {
     try {
-      const res = await fetch(url, { ...init, signal: AbortSignal.timeout(url.includes('anthropic.com') ? 180000 : 30000) });
+      const res = await fetch(url, { ...init, headers: { 'user-agent': 'RuneDaily/1.0 (daily anime game; github.com/emrezeynep0746-web/rune-daily)', accept: 'application/json', ...(init.headers || {}) }, signal: AbortSignal.timeout(url.includes('anthropic.com') ? 180000 : 30000) });
       if (res.ok) return await res.json();
-      let body = ''; try { body = (await res.text()).slice(0, 300); } catch {}
+      let body = ''; try { body = (await res.text()).replace(/\s+/g, ' ').slice(0, 120); } catch {}
       err = new Error(`HTTP ${res.status} for ${url.slice(0, 90)} ${body}`);
       if (res.status !== 429 && res.status < 500) break; // do not retry client errors
     } catch (e) { err = e; }
@@ -213,13 +213,14 @@ async function buildDay(date, pool, hist) {
   const prompts = await genPrompts(hist.qs, r);
 
   const order = shuffle(pool.filter((a) => !hist.aids.has(a.id)), r);
+  let themeFails = 0;
   const songs = [], used = new Set();
   let clip = null;
   for (const item of order) {
     if (songs.length >= 5 && clip) break;
     if (used.has(item.id)) continue;
     let themes;
-    try { themes = await findThemes(item); } catch (e) { log('AnimeThemes failed for', item.name, '-', e.message); continue; }
+    try { themes = await findThemes(item); themeFails = 0; } catch (e) { log('AnimeThemes failed for', item.name, '-', e.message); if (++themeFails >= 3) { log('AnimeThemes unreachable, skipping songs and clip for today'); break; } continue; }
     if (!themes?.length) continue;
     await sleep(MOCK ? 0 : 600);
     if (songs.length < 5) {
@@ -238,10 +239,14 @@ async function buildDay(date, pool, hist) {
       } catch (e) { log('clues failed for', item.name, '-', e.message); }
     }
   }
-  if (songs.length < 5) throw new Error(`only ${songs.length}/5 songs found`);
-  if (!clip) throw new Error('no clip found');
-  for (const s of songs) hist.aids.add(s.aid); hist.aids.add(clip.aid); prompts.forEach((p) => hist.qs.unshift(p.q));
-  return { date, generated: new Date().toISOString(), model: MOCK ? 'mock' : MODEL, prompts, songs, clip };
+  const okSongs = songs.length >= 5;
+  if (!okSongs) log(`WARNING: only ${songs.length}/5 songs found - writing day without songs (site uses its built-in list)`);
+  if (!clip) log('WARNING: no clip found - writing day without clip (site uses its built-in list)');
+  if (okSongs) for (const s of songs) hist.aids.add(s.aid); if (clip) hist.aids.add(clip.aid); prompts.forEach((p) => hist.qs.unshift(p.q));
+  const out = { date, generated: new Date().toISOString(), model: MOCK ? 'mock' : MODEL, prompts };
+  if (okSongs) out.songs = songs;
+  if (clip) out.clip = clip;
+  return out;
 }
 
 /* ---------- main ---------- */

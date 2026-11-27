@@ -439,7 +439,7 @@ async function loadDay(day){
   if(day in DAYDATA)return DAYDATA[day];
   const iso=new Date(day*DAY_MS).toISOString().slice(0,10);
   try{const r=await fetch('data/'+iso+'.json',{cache:'no-cache'});const j=r.ok?await r.json():null;
-    DAYDATA[day]=j&&Array.isArray(j.prompts)&&Array.isArray(j.songs)&&j.clip?j:null}catch(e){DAYDATA[day]=null}
+    DAYDATA[day]=j&&(Array.isArray(j.prompts)||Array.isArray(j.songs)||j.clip)?j:null}catch(e){DAYDATA[day]=null}
   return DAYDATA[day];
 }
 async function loadAnime(){
@@ -740,7 +740,7 @@ const TIERS={10:['COMMON','🟦'],30:['UNCOMMON','🟩'],60:['RARE','🟪'],100:
 const SECS=25;
 const nn=s=>norm(s).replace(/^the /,'');
 function promptItems(day){
-  const dd=DAYDATA[day],gen=dd&&dd.prompts.length>=5?dd.prompts:null;
+  const dd=DAYDATA[day],gen=dd&&dd.prompts&&dd.prompts.length>=5?dd.prompts:null;
   return [0,1,2,3,4].map(i=>{
     const q=gen?gen[i]:pick(DATA.prompts,5,day,i,101);
     return {q:q.q,ans:q.a.map(([n,p])=>({names:n.split('|').map(nn),label:n.split('|')[0],p}))};
@@ -904,7 +904,7 @@ function guessBox(used,onGuess){
 const MAX=5;
 function riddleItems(g,day){
   const dd=DAYDATA[day];
-  if(g==='songs'&&dd&&dd.songs.length>=5)return dd.songs.slice(0,5).map(s=>({a:s.a,alt:s.alt||[],label:s.type,song:s,yt:s.yt||'',audio:s.audio||'',video:s.video||'',s:s.s,e:s.e,
+  if(g==='songs'&&dd&&dd.songs&&dd.songs.length>=5)return dd.songs.slice(0,5).map(s=>({a:s.a,alt:s.alt||[],label:s.type,song:s,yt:s.yt||'',audio:s.audio||'',video:s.video||'',s:s.s,e:s.e,
       clues:['Genre: '+s.ge,'Year: '+s.y,'Studio: '+s.st,'Artist: '+s.by]}));
   if(g==='clip'&&dd&&dd.clip){const c=dd.clip;return [{a:c.a,alt:c.alt||[],label:'Clip',yt:c.yt||'',video:c.video||'',s:c.s,e:c.e,clues:c.clues,clip:true}]}
   if(g==='songs')return [0,1,2,3,4].map(i=>{
