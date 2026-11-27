@@ -276,6 +276,7 @@ h1 .dot{color:var(--accent)}
 .planet.p1{width:clamp(150px,30vw,300px);right:-5%;top:84px}
 .planet.p2{width:clamp(56px,10vw,110px);left:2%;top:46%;animation-delay:-3s}
 .planet.p3{width:clamp(48px,8vw,90px);right:9%;bottom:10%;animation-delay:-5s}
+@media(max-width:600px){.planet.p1{width:96px;top:auto;bottom:4%;right:-6%;opacity:.45}}
 @keyframes float{50%{transform:translateY(-12px) rotate(2deg)}}
 .cloud{position:absolute;left:0;fill:var(--cloudfill);opacity:var(--cloudo2);animation:drift linear infinite}
 @keyframes drift{from{transform:translateX(-45vw)}to{transform:translateX(115vw)}}
