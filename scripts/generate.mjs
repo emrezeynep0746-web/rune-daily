@@ -137,6 +137,19 @@ function extractJSON(txt) {
   return JSON.parse(txt.slice(a, b + 1));
 }
 
+// Plain-text format (robust against quotes): "### question" then lines "<points> | Answer|alias".
+function parsePromptText(txt) {
+  const prompts = []; let cur = null;
+  for (const raw of txt.split(/\r?\n/)) {
+    const line = raw.trim();
+    if (line.startsWith('###')) { cur = { q: line.replace(/^#+\s*/, '').trim(), a: [] }; prompts.push(cur); continue; }
+    const m = cur && line.match(/^[-*\s]*(\d{2,3})\s*[|:]\s*(.+)$/);
+    if (m) cur.a.push([m[2].trim(), Number(m[1])]);
+  }
+  return { prompts };
+}
+const promptsToText = (list) => list.map((p) => `### ${p.q}\n${p.a.map(([n, pts]) => `${pts} | ${n}`).join('\n')}`).join('\n\n');
+
 const TIER = new Set([10, 30, 60, 100]);
 function validatePrompts(obj) {
   const out = [];
@@ -166,15 +179,19 @@ Rules:
 - Give 12 to 18 answers per prompt, spread over rarity tiers: 10 = very common answers people type first, 30 = known, 60 = rare, 100 = very obscure but still correct. Use at least 3 tiers.
 - Use "|" inside a single string for accepted spellings/aliases, e.g. "Goku|Son Goku". Do not repeat the same answer.
 - Do not reuse these recent prompts or close variations: ${recent.slice(0, 80).map((q) => JSON.stringify(q)).join(', ') || 'none'}
-Reply with JSON only: {"prompts":[{"q":"...","a":[["Answer|alias",10],["Other",30]]}]}`;
+Reply in plain text only (no JSON). For each prompt write one line "### <the prompt>", then one line per answer as "<points> | <answer>" where points is 10, 30, 60 or 100. Example:
+### Name an anime character with blue hair
+10 | Rem
+30 | Kaito Kid|Kid
+100 | Mizore Shirayuki`;
   let best = [];
   for (let i = 0; i < 3 && best.length < 5; i++) {
     try {
-      const gen = validatePrompts(extractJSON(await claude(base, 6000)));
+      const gen = validatePrompts(parsePromptText(await claude(base, 6000)));
       if (gen.length < 5) { best = gen.length > best.length ? gen : best; continue; }
       // second pass: fact check
-      const check = await claude(`You are a strict fact checker for an anime trivia game. For each prompt below, delete every answer that does NOT clearly satisfy the prompt, and fix a rarity tier only if it is obviously wrong (10 common, 30 known, 60 rare, 100 obscure). Do not add new answers. Keep the exact JSON shape and the same prompts.\n${JSON.stringify({ prompts: gen })}\nReply with JSON only.`, 6000);
-      const fixed = validatePrompts(extractJSON(check));
+      const check = await claude(`You are a strict fact checker for an anime trivia game. For each prompt below, delete every answer that does NOT clearly satisfy the prompt, and fix a rarity tier only if it is obviously wrong (10 common, 30 known, 60 rare, 100 obscure). Do not add new answers. Keep exactly the same plain-text format (a ### prompt line, then one "<points> | <answer>" line per answer) and the same prompts.\n\n${promptsToText(gen)}\n\nReply with that plain text only.`, 6000);
+      const fixed = validatePrompts(parsePromptText(check));
       best = fixed.length >= 5 ? fixed.slice(0, 5) : (fixed.length > best.length ? fixed : best);
     } catch (e) { log('prompt attempt failed:', e.message); }
   }
