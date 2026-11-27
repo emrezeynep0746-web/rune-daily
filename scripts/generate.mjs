@@ -255,7 +255,10 @@ Reply in plain text only (no JSON). For each prompt write one line "### <the pro
   let best = [];
   for (let i = 0; i < 3 && best.length < 5; i++) {
     try {
-      const gen = validatePrompts(parsePromptText(await claude(base, 6000)));
+      const raw = await claude(base, 6000);
+      const parsed = parsePromptText(raw);
+      const gen = validatePrompts(parsed);
+      if (gen.length < 5) log(`parsed ${parsed.prompts.length} prompts from ${raw.length} chars; shape: ${parsed.prompts.map((p) => p.q.length + 'ch/' + p.a.length + 'a/' + new Set(p.a.map((x) => x[1])).size + 't').join(' ')}; start: ${JSON.stringify(raw.slice(0, 160))}`);
       log(`prompts attempt ${i + 1}: ${gen.length} valid before fact check`);
       if (gen.length < 5) { continue; }
       // second pass: fact check
