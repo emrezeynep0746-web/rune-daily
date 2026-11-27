@@ -1,0 +1,512 @@
+{
+ "date": "2026-11-27",
+ "generated": "2026-11-27T21:57:26.190Z",
+ "model": "claude-sonnet-5-5",
+ "prompts": [
+  {
+   "q": "Name an anime studio",
+   "a": [
+    [
+     "MAPPA",
+     10
+    ],
+    [
+     "Studio Ghibli|Ghibli",
+     10
+    ],
+    [
+     "Toei Animation|Toei",
+     10
+    ],
+    [
+     "Madhouse",
+     10
+    ],
+    [
+     "Ufotable",
+     10
+    ],
+    [
+     "Kyoto Animation|KyoAni",
+     10
+    ],
+    [
+     "Bones|Studio Bones",
+     30
+    ],
+    [
+     "Wit Studio|Wit",
+     30
+    ],
+    [
+     "A-1 Pictures|A1 Pictures",
+     30
+    ],
+    [
+     "Trigger|Studio Trigger",
+     30
+    ],
+    [
+     "Sunrise",
+     30
+    ],
+    [
+     "Production I.G|Production IG",
+     30
+    ],
+    [
+     "CloverWorks",
+     30
+    ],
+    [
+     "Pierrot|Studio Pierrot",
+     30
+    ],
+    [
+     "Gainax",
+     30
+    ],
+    [
+     "Shaft",
+     30
+    ],
+    [
+     "J.C.Staff|JC Staff",
+     60
+    ],
+    [
+     "Studio Deen|Deen",
+     60
+    ],
+    [
+     "Brain's Base",
+     60
+    ],
+    [
+     "Silver Link",
+     60
+    ],
+    [
+     "Lerche",
+     60
+    ],
+    [
+     "P.A. Works|PA Works",
+     60
+    ],
+    [
+     "David Production",
+     60
+    ],
+    [
+     "Science SARU",
+     60
+    ],
+    [
+     "Tatsunoko Production|Tatsunoko",
+     100
+    ],
+    [
+     "Doga Kobo",
+     100
+    ],
+    [
+     "Studio 4°C|Studio 4C",
+     100
+    ],
+    [
+     "Manglobe",
+     100
+    ]
+   ]
+  },
+  {
+   "q": "Name an isekai anime",
+   "a": [
+    [
+     "Sword Art Online|SAO",
+     10
+    ],
+    [
+     "Re:Zero|Re:Zero - Starting Life in Another World|Re Zero",
+     10
+    ],
+    [
+     "Konosuba|KonoSuba: God's Blessing on This Wonderful World",
+     10
+    ],
+    [
+     "That Time I Got Reincarnated as a Slime|Tensura",
+     10
+    ],
+    [
+     "Overlord",
+     30
+    ],
+    [
+     "Mushoku Tensei|Mushoku Tensei: Jobless Reincarnation",
+     30
+    ],
+    [
+     "The Rising of the Shield Hero|Shield Hero",
+     30
+    ],
+    [
+     "No Game No Life",
+     30
+    ],
+    [
+     "Log Horizon",
+     30
+    ],
+    [
+     "The Eminence in Shadow",
+     30
+    ],
+    [
+     "Isekai Quartet",
+     30
+    ],
+    [
+     "Grimgar of Fantasy and Ash|Grimgar",
+     60
+    ],
+    [
+     "How Not to Summon a Demon Lord",
+     60
+    ],
+    [
+     "The Vision of Escaflowne|Escaflowne",
+     60
+    ],
+    [
+     "Fushigi Yugi",
+     60
+    ],
+    [
+     "Magic Knight Rayearth|Rayearth",
+     60
+    ],
+    [
+     "Death March to the Parallel World Rhapsody|Death March",
+     100
+    ],
+    [
+     "Didn't I Say to Make My Abilities Average in the Next Life?!|Didn't I Say to Make My Abilities Average",
+     100
+    ]
+   ]
+  },
+  {
+   "q": "Name an anime character who can use fire-based powers",
+   "a": [
+    [
+     "Natsu Dragneel|Natsu",
+     10
+    ],
+    [
+     "Roy Mustang|Mustang",
+     10
+    ],
+    [
+     "Portgas D. Ace|Ace",
+     10
+    ],
+    [
+     "Endeavor|Enji Todoroki",
+     10
+    ],
+    [
+     "Kyojuro Rengoku|Rengoku",
+     30
+    ],
+    [
+     "Shoto Todoroki|Todoroki",
+     30
+    ],
+    [
+     "Itachi Uchiha|Itachi",
+     30
+    ],
+    [
+     "Sasuke Uchiha|Sasuke",
+     30
+    ],
+    [
+     "Hiei",
+     30
+    ],
+    [
+     "Rin Okumura",
+     30
+    ],
+    [
+     "Escanor",
+     30
+    ],
+    [
+     "Sabo",
+     30
+    ],
+    [
+     "Shinra Kusakabe|Shinra",
+     60
+    ],
+    [
+     "Shana",
+     60
+    ],
+    [
+     "Madara Uchiha|Madara",
+     60
+    ],
+    [
+     "Arthur Boyle",
+     100
+    ]
+   ]
+  },
+  {
+   "q": "Name an anime character with red hair",
+   "a": [
+    [
+     "Shanks",
+     10
+    ],
+    [
+     "Erza Scarlet|Erza",
+     10
+    ],
+    [
+     "Gaara",
+     10
+    ],
+    [
+     "Kenshin Himura|Himura Kenshin|Kenshin",
+     10
+    ],
+    [
+     "Renji Abarai|Renji",
+     30
+    ],
+    [
+     "Kushina Uzumaki|Kushina",
+     30
+    ],
+    [
+     "Rias Gremory|Rias",
+     30
+    ],
+    [
+     "Hisoka|Hisoka Morow",
+     30
+    ],
+    [
+     "Kurama|Shuichi Minamino|Suichi Minamino",
+     30
+    ],
+    [
+     "Seijuro Akashi|Akashi",
+     30
+    ],
+    [
+     "Maki Nishikino|Maki",
+     30
+    ],
+    [
+     "Grell Sutcliff|Grell",
+     60
+    ],
+    [
+     "Eustass Kid|Kid",
+     60
+    ],
+    [
+     "Kyoko Sakura",
+     60
+    ],
+    [
+     "Sakuragi Hanamichi|Hanamichi Sakuragi",
+     60
+    ]
+   ]
+  },
+  {
+   "q": "Name a mecha anime",
+   "a": [
+    [
+     "Neon Genesis Evangelion|Evangelion",
+     10
+    ],
+    [
+     "Gundam|Mobile Suit Gundam",
+     10
+    ],
+    [
+     "Code Geass",
+     10
+    ],
+    [
+     "Gurren Lagann|Tengen Toppa Gurren Lagann",
+     10
+    ],
+    [
+     "Macross|Super Dimension Fortress Macross",
+     30
+    ],
+    [
+     "Mazinger Z",
+     30
+    ],
+    [
+     "Darling in the Franxx|Darling in the FranXX",
+     30
+    ],
+    [
+     "Full Metal Panic!|Full Metal Panic",
+     30
+    ],
+    [
+     "Eureka Seven",
+     30
+    ],
+    [
+     "Aldnoah.Zero|Aldnoah Zero",
+     30
+    ],
+    [
+     "Gundam Wing|Mobile Suit Gundam Wing",
+     30
+    ],
+    [
+     "Patlabor|Mobile Police Patlabor",
+     60
+    ],
+    [
+     "Getter Robo",
+     60
+    ],
+    [
+     "Zoids",
+     60
+    ],
+    [
+     "Gunbuster|Top wo Nerae!",
+     60
+    ],
+    [
+     "SSSS.Gridman|Gridman",
+     60
+    ],
+    [
+     "Knights of Sidonia|Sidonia no Kishi",
+     60
+    ],
+    [
+     "Bokurano",
+     100
+    ],
+    [
+     "RahXephon",
+     100
+    ]
+   ]
+  }
+ ],
+ "songs": [
+  {
+   "aid": 392,
+   "a": "Yu Yu Hakusho: Ghostfiles",
+   "alt": [
+    "Yuu☆Yuu☆Hakusho",
+    "Yu Yu Hakusho",
+    "Ghost Fighter",
+    "Poltergeist Report",
+    "YYH"
+   ],
+   "t": "Hohoemi no Bakudan",
+   "by": "Matsuko Mawatari",
+   "type": "OP",
+   "y": 1992,
+   "st": "Studio Pierrot",
+   "ge": "Action / Adventure",
+   "audio": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/6f/9f/18/6f9f186a-1622-25d2-06f5-c3129d641695/mzaf_12439410174575308723.plus.aac.p.m4a",
+   "video": "",
+   "s": 0,
+   "e": 20
+  },
+  {
+   "aid": 127230,
+   "a": "Chainsaw Man",
+   "alt": [
+    "CSM"
+   ],
+   "t": "KICK BACK",
+   "by": "Kenshi Yonezu",
+   "type": "OP",
+   "y": 2022,
+   "st": "MAPPA",
+   "ge": "Action / Drama",
+   "audio": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/86/2d/45/862d4572-805c-3a72-49a4-905a8c327888/mzaf_14805576631717868964.plus.aac.p.m4a",
+   "video": "",
+   "s": 0,
+   "e": 20
+  },
+  {
+   "aid": 21679,
+   "a": "Bungo Stray Dogs 2",
+   "alt": [
+    "Bungou Stray Dogs 2nd Season",
+    "Bungou Stray Dogs (2016)",
+    "BSD 2"
+   ],
+   "t": "Reason Living",
+   "by": "SCREEN mode",
+   "type": "OP",
+   "y": 2016,
+   "st": "bones",
+   "ge": "Action / Comedy",
+   "audio": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview71/v4/d9/d6/0b/d9d60b89-53cc-025d-976e-e5d7cdb80edc/mzaf_5202719661726598094.plus.aac.p.m4a",
+   "video": "",
+   "s": 0,
+   "e": 20
+  },
+  {
+   "aid": 21366,
+   "a": "March comes in like a lion",
+   "alt": [
+    "3-gatsu no Lion",
+    "Sangatsu no Lion",
+    "Un marzo da leoni"
+   ],
+   "t": "Answer",
+   "by": "BUMP OF CHICKEN",
+   "type": "OP",
+   "y": 2016,
+   "st": "Shaft",
+   "ge": "Drama / Slice of Life",
+   "audio": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview125/v4/1d/c1/dc/1dc1dcba-4f5c-f8c2-94f5-253d72b1a27d/mzaf_15243866314390745994.plus.aac.p.m4a",
+   "video": "",
+   "s": 0,
+   "e": 20
+  },
+  {
+   "aid": 11061,
+   "a": "Hunter x Hunter (2011)",
+   "alt": [
+    "HUNTER×HUNTER (2011)",
+    "HxH"
+   ],
+   "t": "Departure!",
+   "by": "Masatoshi Ono",
+   "type": "OP",
+   "y": 2011,
+   "st": "MADHOUSE",
+   "ge": "Action / Adventure",
+   "audio": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/56/e5/97/56e5974a-21f7-efdc-dd50-b46269ac9738/mzaf_16570227010377914572.plus.aac.p.m4a",
+   "video": "",
+   "s": 0,
+   "e": 20
+  }
+ ]
+}
