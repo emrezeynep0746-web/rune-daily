@@ -29,12 +29,25 @@ jobs:
       - name: Check secrets
         id: sec
         run: |
-          if [ -z "$CLOUDFLARE_API_TOKEN" ] || [ -z "$CLOUDFLARE_ACCOUNT_ID" ]; then
+          T=$(printf %s "$CLOUDFLARE_API_TOKEN" | tr -d '[:space:]')
+          A=$(printf %s "$CLOUDFLARE_ACCOUNT_ID" | tr -d '[:space:]')
+          if [ -z "$T" ] || [ -z "$A" ]; then
             echo "::warning::Skipping: add repository secrets CLOUDFLARE_API_TOKEN and CLOUDFLARE_ACCOUNT_ID, then run this workflow again."
-            echo "ok=false" >> "$GITHUB_OUTPUT"
-          else
-            echo "ok=true" >> "$GITHUB_OUTPUT"
+            echo "ok=false" >> "$GITHUB_OUTPUT"; exit 0
           fi
+          echo "::add-mask::$T"
+          echo "CLOUDFLARE_API_TOKEN=$T" >> "$GITHUB_ENV"
+          echo "CLOUDFLARE_ACCOUNT_ID=$A" >> "$GITHUB_ENV"
+          echo "token length: ${#T}, account id length: ${#A}"
+          echo "ok=true" >> "$GITHUB_OUTPUT"
+
+      - name: Diagnose Cloudflare access
+        if: steps.sec.outputs.ok == 'true'
+        run: |
+          H="Authorization: Bearer $CLOUDFLARE_API_TOKEN"
+          echo "--- token verify"; curl -s -H "$H" https://api.cloudflare.com/client/v4/user/tokens/verify | node -e 'let s="";process.stdin.on("data",d=>s+=d).on("end",()=>{try{const j=JSON.parse(s);console.log("success:",j.success,"status:",j.result&&j.result.status,"errors:",JSON.stringify(j.errors))}catch{console.log("unreadable reply")}})'
+          echo "--- account lookup"; curl -s -H "$H" "https://api.cloudflare.com/client/v4/accounts/$CLOUDFLARE_ACCOUNT_ID" | node -e 'let s="";process.stdin.on("data",d=>s+=d).on("end",()=>{try{const j=JSON.parse(s);console.log("success:",j.success,"errors:",JSON.stringify(j.errors))}catch{console.log("unreadable reply")}})'
+          echo "--- accounts this token can see"; curl -s -H "$H" https://api.cloudflare.com/client/v4/accounts | node -e 'let s="";process.stdin.on("data",d=>s+=d).on("end",()=>{try{const j=JSON.parse(s);console.log((j.result||[]).map(a=>a.id.slice(0,6)+"… "+a.name).join(" | ")||JSON.stringify(j.errors))}catch{console.log("unreadable reply")}})'
 
       - name: Make sure the account has a workers.dev subdomain
         if: steps.sec.outputs.ok == 'true'
