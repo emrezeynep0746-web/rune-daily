@@ -41,7 +41,7 @@ async function fetchJSON(url, init = {}, tries = 4) {
   let err;
   for (let i = 0; i < tries; i++) {
     try {
-      const res = await fetch(url, { ...init, signal: AbortSignal.timeout(30000) });
+      const res = await fetch(url, { ...init, signal: AbortSignal.timeout(url.includes('anthropic.com') ? 180000 : 30000) });
       if (res.ok) return await res.json();
       let body = ''; try { body = (await res.text()).slice(0, 300); } catch {}
       err = new Error(`HTTP ${res.status} for ${url.slice(0, 90)} ${body}`);
