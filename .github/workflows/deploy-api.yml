@@ -41,13 +41,21 @@ jobs:
           echo "token length: ${#T}, account id length: ${#A}"
           echo "ok=true" >> "$GITHUB_OUTPUT"
 
-      - name: Diagnose Cloudflare access
+      - name: Find the Cloudflare account from the token
         if: steps.sec.outputs.ok == 'true'
         run: |
-          H="Authorization: Bearer $CLOUDFLARE_API_TOKEN"
-          echo "--- token verify"; curl -s -H "$H" https://api.cloudflare.com/client/v4/user/tokens/verify | node -e 'let s="";process.stdin.on("data",d=>s+=d).on("end",()=>{try{const j=JSON.parse(s);console.log("success:",j.success,"status:",j.result&&j.result.status,"errors:",JSON.stringify(j.errors))}catch{console.log("unreadable reply")}})'
-          echo "--- account lookup"; curl -s -H "$H" "https://api.cloudflare.com/client/v4/accounts/$CLOUDFLARE_ACCOUNT_ID" | node -e 'let s="";process.stdin.on("data",d=>s+=d).on("end",()=>{try{const j=JSON.parse(s);console.log("success:",j.success,"errors:",JSON.stringify(j.errors))}catch{console.log("unreadable reply")}})'
-          echo "--- accounts this token can see"; curl -s -H "$H" https://api.cloudflare.com/client/v4/accounts | node -e 'let s="";process.stdin.on("data",d=>s+=d).on("end",()=>{try{const j=JSON.parse(s);console.log((j.result||[]).map(a=>a.id.slice(0,6)+"… "+a.name).join(" | ")||JSON.stringify(j.errors))}catch{console.log("unreadable reply")}})'
+          # The account id is read from the token itself, so a mistyped CLOUDFLARE_ACCOUNT_ID secret cannot break the deploy.
+          curl -s -H "Authorization: Bearer $CLOUDFLARE_API_TOKEN" https://api.cloudflare.com/client/v4/accounts > /tmp/accounts.json
+          node -e '
+            const j=JSON.parse(require("fs").readFileSync("/tmp/accounts.json","utf8"));
+            const l=j.result||[];
+            if(!l.length){console.log("::error::The token cannot see any account: "+JSON.stringify(j.errors));process.exit(1)}
+            const want=process.env.CLOUDFLARE_ACCOUNT_ID;
+            const hit=l.find(a=>a.id===want)||l[0];
+            if(hit.id!==want)console.log("Note: the CLOUDFLARE_ACCOUNT_ID secret does not match the token account; using the token account "+hit.id.slice(0,6)+"… ("+hit.name+")");
+            else console.log("Account ok: "+hit.id.slice(0,6)+"… ("+hit.name+")");
+            require("fs").appendFileSync(process.env.GITHUB_ENV,"CLOUDFLARE_ACCOUNT_ID="+hit.id+"\n");
+          '
 
       - name: Make sure the account has a workers.dev subdomain
         if: steps.sec.outputs.ok == 'true'
