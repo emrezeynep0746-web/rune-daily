@@ -1,0 +1,57 @@
+name: Daily content
+
+# Generates the content for the NEXT UTC day, so it is ready before midnight.
+# GitHub may delay scheduled runs by several minutes; 20:30 UTC leaves plenty of room.
+on:
+  schedule:
+    - cron: '30 20 * * *'
+  workflow_dispatch:
+    inputs:
+      date:
+        description: 'Day to generate (YYYY-MM-DD). Empty = tomorrow (UTC).'
+        required: false
+      days:
+        description: 'How many days to generate in a row'
+        required: false
+        default: '1'
+      force:
+        description: 'Overwrite existing files? (true/false)'
+        required: false
+        default: 'false'
+
+permissions:
+  contents: write
+
+concurrency:
+  group: daily-content
+  cancel-in-progress: false
+
+jobs:
+  generate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Generate content
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          IN_DATE: ${{ github.event.inputs.date }}
+          IN_DAYS: ${{ github.event.inputs.days }}
+          IN_FORCE: ${{ github.event.inputs.force }}
+        run: |
+          ARGS="--days ${IN_DAYS:-1}"
+          if [ -n "$IN_DATE" ]; then ARGS="$ARGS --date $IN_DATE"; fi
+          if [ "$IN_FORCE" = "true" ]; then ARGS="$ARGS --force"; fi
+          node scripts/generate.mjs $ARGS
+      - name: Commit new files
+        run: |
+          git config user.name "rune-daily-bot"
+          git config user.email "actions@users.noreply.github.com"
+          git add data
+          if git diff --cached --quiet; then echo "nothing to commit"; else
+            git commit -m "content: daily update $(date -u +%F)"
+            git push
+          fi

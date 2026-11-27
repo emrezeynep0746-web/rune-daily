@@ -1,0 +1,280 @@
+#!/usr/bin/env node
+/**
+ * Rune Daily - daily content generator.
+ *
+ * Writes data/YYYY-MM-DD.json (5 prompts, 5 songs, 1 clip), data/anime.json (autocomplete list)
+ * and data/index.json (list of available days).
+ *
+ *   node scripts/generate.mjs                     -> generates tomorrow (UTC)
+ *   node scripts/generate.mjs --date 2026-12-01   -> generates a specific day
+ *   node scripts/generate.mjs --days 3            -> generates tomorrow and the next 2 days
+ *   node scripts/generate.mjs --force             -> overwrite an existing day
+ *   node scripts/generate.mjs --mock              -> no network, canned data (for testing the pipeline)
+ *
+ * Needs: Node 20+, env ANTHROPIC_API_KEY (not needed with --mock). No npm packages.
+ * Optional env: CLAUDE_MODEL (default claude-sonnet-5-5).
+ */
+import fs from 'node:fs/promises';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+
+const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
+const DATA = path.join(ROOT, 'data');
+const MODEL = process.env.CLAUDE_MODEL || 'claude-sonnet-5-5';
+const args = process.argv.slice(2);
+const flag = (n) => args.includes('--' + n);
+const opt = (n, d) => { const i = args.indexOf('--' + n); return i >= 0 && args[i + 1] ? args[i + 1] : d; };
+const MOCK = flag('mock');
+const FORCE = flag('force');
+const log = (...a) => console.log('[generate]', ...a);
+
+/* ---------- small utils ---------- */
+function hash(s) { let h = 2166136261; for (const c of s) { h ^= c.charCodeAt(0); h = Math.imul(h, 16777619); } return h >>> 0; }
+function rngFrom(seed) { let a = typeof seed === 'string' ? hash(seed) : seed >>> 0; return () => { a += 0x6D2B79F5; let t = a; t = Math.imul(t ^ t >>> 15, t | 1); t ^= t + Math.imul(t ^ t >>> 7, t | 61); return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
+function shuffle(arr, r) { const a = arr.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(r() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; }
+const norm = (s) => String(s).toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[^a-z0-9]+/g, ' ').trim();
+const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+const isoDay = (d) => d.toISOString().slice(0, 10);
+const addDays = (iso, n) => isoDay(new Date(Date.parse(iso + 'T00:00:00Z') + n * 864e5));
+
+async function fetchJSON(url, init = {}, tries = 4) {
+  let err;
+  for (let i = 0; i < tries; i++) {
+    try {
+      const res = await fetch(url, { ...init, signal: AbortSignal.timeout(30000) });
+      if (res.ok) return await res.json();
+      err = new Error(`HTTP ${res.status} for ${url.slice(0, 90)}`);
+      if (res.status !== 429 && res.status < 500) break; // do not retry client errors
+    } catch (e) { err = e; }
+    await sleep(1500 * 2 ** i);
+  }
+  throw err;
+}
+
+async function readJSON(file, fallback) { try { return JSON.parse(await fs.readFile(file, 'utf8')); } catch { return fallback; } }
+async function writeJSON(file, obj) { await fs.mkdir(path.dirname(file), { recursive: true }); await fs.writeFile(file, JSON.stringify(obj, null, 1) + '\n'); }
+
+/* ---------- AniList (anime pool, titles, genres, studios) ---------- */
+const ANILIST = 'https://graphql.anilist.co';
+const POOL_QUERY = `query($page:Int){Page(page:$page,perPage:50){media(type:ANIME,sort:POPULARITY_DESC,format_in:[TV,MOVIE]){
+  id title{romaji english} synonyms seasonYear genres format description(asHtml:false) studios(isMain:true){nodes{name}}}}}`;
+
+async function loadPool() {
+  if (MOCK) return MOCK_POOL;
+  const cache = path.join(DATA, 'pool.json');
+  const cached = await readJSON(cache, null);
+  if (cached && Date.now() - cached.at < 14 * 864e5 && cached.items?.length > 200) return cached.items;
+  const items = [];
+  for (let page = 1; page <= 8; page++) {
+    const j = await fetchJSON(ANILIST, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ query: POOL_QUERY, variables: { page } }) });
+    for (const m of j.data.Page.media) {
+      const name = m.title.english || m.title.romaji;
+      if (!name) continue;
+      items.push({
+        id: m.id, name, romaji: m.title.romaji || name, english: m.title.english || '',
+        syn: (m.synonyms || []).filter((s) => /^[\x20-\x7e]+$/.test(s)).slice(0, 4),
+        year: m.seasonYear || 0, genres: (m.genres || []).slice(0, 2), format: m.format,
+        studio: m.studios?.nodes?.[0]?.name || '', desc: (m.description || '').replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim().slice(0, 700),
+      });
+    }
+    await sleep(700);
+  }
+  await writeJSON(cache, { at: Date.now(), items });
+  return items;
+}
+
+/* ---------- AnimeThemes (OP/ED songs + files) ---------- */
+const THEMES = 'https://api.animethemes.moe/api/anime';
+const INCLUDE = 'resources,animethemes.song.artists,animethemes.animethemeentries.videos.audio';
+
+function pickVideo(theme) {
+  const vids = [];
+  for (const e of theme.animethemeentries || []) { if (e.nsfw || e.spoiler) continue; for (const v of e.videos || []) if (v.link) vids.push(v); }
+  if (!vids.length) return null;
+  vids.sort((a, b) => (b.nc ? 1 : 0) - (a.nc ? 1 : 0) || Math.abs((a.resolution || 720) - 720) - Math.abs((b.resolution || 720) - 720));
+  return vids[0];
+}
+
+async function findThemes(item) {
+  if (MOCK) return mockThemes(item);
+  const url = `${THEMES}?q=${encodeURIComponent(item.romaji)}&include=${INCLUDE}&page[size]=6`;
+  const j = await fetchJSON(url);
+  const list = j.anime || j.data || [];
+  const hit = list.find((a) => (a.resources || []).some((r) => String(r.site).toLowerCase() === 'anilist' && String(r.external_id) === String(item.id)));
+  if (!hit) return null;
+  return hit.animethemes || [];
+}
+
+function toSong(item, theme, r) {
+  const video = pickVideo(theme);
+  if (!video || !theme.song?.title) return null;
+  const audio = video.audio?.link || '';
+  if (!audio && !video.link) return null;
+  const s = Math.floor(22 + r() * 22);
+  return {
+    aid: item.id, a: item.name, alt: [...new Set([item.romaji, item.english, ...item.syn].filter((x) => x && x !== item.name))],
+    t: theme.song.title, by: (theme.song.artists || []).map((x) => x.name).join(', ') || 'Unknown artist',
+    type: theme.type === 'ED' ? 'ED' : theme.type === 'OP' ? 'OP' : 'Insert',
+    y: item.year, st: item.studio || 'Unknown studio', ge: item.genres.join(' / ') || 'Anime',
+    audio, video: video.link, s, e: s + 20,
+  };
+}
+
+/* ---------- Claude API (prompts + clip clues) ---------- */
+async function claude(text, maxTokens = 4000) {
+  if (!process.env.ANTHROPIC_API_KEY) throw new Error('ANTHROPIC_API_KEY is not set');
+  const j = await fetchJSON('https://api.anthropic.com/v1/messages', {
+    method: 'POST',
+    headers: { 'content-type': 'application/json', 'x-api-key': process.env.ANTHROPIC_API_KEY, 'anthropic-version': '2023-06-01' },
+    body: JSON.stringify({ model: MODEL, max_tokens: maxTokens, messages: [{ role: 'user', content: text }] }),
+  }, 3);
+  return (j.content || []).map((c) => c.text || '').join('');
+}
+function extractJSON(txt) {
+  const a = txt.indexOf('{'), b = txt.lastIndexOf('}');
+  if (a < 0 || b < 0) throw new Error('no JSON in model reply');
+  return JSON.parse(txt.slice(a, b + 1));
+}
+
+const TIER = new Set([10, 30, 60, 100]);
+function validatePrompts(obj) {
+  const out = [];
+  for (const p of obj.prompts || []) {
+    if (typeof p.q !== 'string' || p.q.length < 12 || p.q.length > 120) continue;
+    const seen = new Set(), a = [];
+    for (const [name, pts] of p.a || []) {
+      if (typeof name !== 'string' || !TIER.has(pts)) continue;
+      const key = norm(name.split('|')[0]);
+      if (!key || seen.has(key)) continue;
+      seen.add(key); a.push([name.trim(), pts]);
+    }
+    const tiers = new Set(a.map((x) => x[1]));
+    if (a.length >= 8 && tiers.size >= 3) out.push({ q: p.q.trim(), a });
+  }
+  return out;
+}
+
+async function genPrompts(recent, r) {
+  if (MOCK) return MOCK_PROMPTS;
+  const topics = shuffle(['characters', 'villains', 'anime series by genre', 'anime movies', 'abilities and powers', 'studios and creators', 'food and places in anime', 'sports anime', 'mecha and sci-fi', 'fantasy and isekai', 'school life and romance', 'animals and mascots', 'theme songs and music', 'iconic catchphrases or objects'], r).slice(0, 5);
+  const base = `You write the daily open-ended prompts for an anime guessing game similar to Krillion. Players type any valid answer and score by how rare it is.
+Write exactly 5 NEW prompts, one for each of these themes: ${topics.join('; ')}.
+Rules:
+- Each prompt is a short English instruction such as "Name an anime character with blue hair" or "Name an anime set in space". Many valid answers must exist.
+- Every listed answer MUST be clearly and verifiably correct for the prompt. Prefer well-known anime. If unsure, leave the answer out.
+- Give 12 to 18 answers per prompt, spread over rarity tiers: 10 = very common answers people type first, 30 = known, 60 = rare, 100 = very obscure but still correct. Use at least 3 tiers.
+- Use "|" inside a single string for accepted spellings/aliases, e.g. "Goku|Son Goku". Do not repeat the same answer.
+- Do not reuse these recent prompts or close variations: ${recent.slice(0, 80).map((q) => JSON.stringify(q)).join(', ') || 'none'}
+Reply with JSON only: {"prompts":[{"q":"...","a":[["Answer|alias",10],["Other",30]]}]}`;
+  let best = [];
+  for (let i = 0; i < 3 && best.length < 5; i++) {
+    try {
+      const gen = validatePrompts(extractJSON(await claude(base, 6000)));
+      if (gen.length < 5) { best = gen.length > best.length ? gen : best; continue; }
+      // second pass: fact check
+      const check = await claude(`You are a strict fact checker for an anime trivia game. For each prompt below, delete every answer that does NOT clearly satisfy the prompt, and fix a rarity tier only if it is obviously wrong (10 common, 30 known, 60 rare, 100 obscure). Do not add new answers. Keep the exact JSON shape and the same prompts.\n${JSON.stringify({ prompts: gen })}\nReply with JSON only.`, 6000);
+      const fixed = validatePrompts(extractJSON(check));
+      best = fixed.length >= 5 ? fixed.slice(0, 5) : (fixed.length > best.length ? fixed : best);
+    } catch (e) { log('prompt attempt failed:', e.message); }
+  }
+  if (best.length < 5) throw new Error(`could only build ${best.length}/5 valid prompts`);
+  return best.slice(0, 5);
+}
+
+async function genClues(item) {
+  if (MOCK) return MOCK_CLUES;
+  const title = norm(item.name), alts = [item.romaji, ...item.syn].map(norm);
+  const txt = await claude(`Write 5 clues for a daily "guess the anime" game. The anime is "${item.name}" (${item.year}, ${item.studio}). Synopsis for reference: ${item.desc}
+Clues go from vague to obvious. Each is one short English sentence. Clues 1-4 must not contain the title, character names or other direct giveaways; clue 5 may name a main character. Only state facts you are sure about.
+Reply JSON only: {"clues":["...","...","...","...","..."]}`, 800);
+  const clues = (extractJSON(txt).clues || []).map(String);
+  if (clues.length !== 5) throw new Error('need 5 clues');
+  for (const c of clues.slice(0, 4)) { const n = norm(c); if ([title, ...alts].some((t) => t.length > 3 && n.includes(t))) throw new Error('clue leaks the title'); }
+  return clues;
+}
+
+/* ---------- history ---------- */
+async function history() {
+  const files = (await fs.readdir(DATA).catch(() => [])).filter((f) => /^\d{4}-\d{2}-\d{2}\.json$/.test(f)).sort().slice(-60);
+  const qs = [], aids = new Set();
+  for (const f of files) {
+    const d = await readJSON(path.join(DATA, f), null); if (!d) continue;
+    (d.prompts || []).forEach((p) => qs.push(p.q));
+    (d.songs || []).forEach((s) => s.aid && aids.add(s.aid));
+    if (d.clip?.aid) aids.add(d.clip.aid);
+  }
+  return { qs: qs.reverse(), aids };
+}
+
+/* ---------- one day ---------- */
+async function buildDay(date, pool, hist) {
+  const r = rngFrom('rune:' + date);
+  const prompts = await genPrompts(hist.qs, r);
+
+  const order = shuffle(pool.filter((a) => !hist.aids.has(a.id)), r);
+  const songs = [], used = new Set();
+  let clip = null;
+  for (const item of order) {
+    if (songs.length >= 5 && clip) break;
+    if (used.has(item.id)) continue;
+    let themes;
+    try { themes = await findThemes(item); } catch (e) { log('AnimeThemes failed for', item.name, '-', e.message); continue; }
+    if (!themes?.length) continue;
+    await sleep(MOCK ? 0 : 600);
+    if (songs.length < 5) {
+      const t = shuffle(themes.filter((x) => x.type === 'OP' || x.type === 'ED'), r)[0];
+      const s = t && toSong(item, t, r);
+      if (s?.audio) { songs.push(s); used.add(item.id); log('song:', item.name, '-', s.t); continue; }
+    } else if (!clip) {
+      const t = shuffle(themes.filter((x) => x.type === 'OP'), r)[0] || themes[0];
+      const v = t && pickVideo(t);
+      if (!v) continue;
+      try {
+        const clues = await genClues(item);
+        const s = Math.floor(8 + r() * 60);
+        clip = { aid: item.id, a: item.name, alt: [...new Set([item.romaji, item.english, ...item.syn].filter((x) => x && x !== item.name))], video: v.link, s, e: s + 14, clues };
+        used.add(item.id); log('clip:', item.name);
+      } catch (e) { log('clues failed for', item.name, '-', e.message); }
+    }
+  }
+  if (songs.length < 5) throw new Error(`only ${songs.length}/5 songs found`);
+  if (!clip) throw new Error('no clip found');
+  for (const s of songs) hist.aids.add(s.aid); hist.aids.add(clip.aid); prompts.forEach((p) => hist.qs.unshift(p.q));
+  return { date, generated: new Date().toISOString(), model: MOCK ? 'mock' : MODEL, prompts, songs, clip };
+}
+
+/* ---------- main ---------- */
+async function main() {
+  await fs.mkdir(DATA, { recursive: true });
+  const first = opt('date', addDays(isoDay(new Date()), 1));
+  const count = Number(opt('days', 1));
+  const pool = await loadPool();
+  log('anime pool:', pool.length);
+  // autocomplete list: english + romaji + synonyms, de-duplicated
+  const names = new Map();
+  for (const a of pool) for (const n of [a.name, a.romaji, a.english, ...a.syn]) if (n && !names.has(norm(n))) names.set(norm(n), n);
+  await writeJSON(path.join(DATA, 'anime.json'), { names: [...names.values()].sort((x, y) => x.localeCompare(y)) });
+
+  const hist = await history();
+  let ok = 0, failed = [];
+  for (let i = 0; i < count; i++) {
+    const date = addDays(first, i), file = path.join(DATA, date + '.json');
+    if (!FORCE && (await readJSON(file, null))) { log(date, 'exists, skipping (use --force)'); continue; }
+    try { await writeJSON(file, await buildDay(date, pool, hist)); log('wrote', date); ok++; }
+    catch (e) { log('FAILED', date, '-', e.message); failed.push(date); }
+  }
+  const days = (await fs.readdir(DATA)).filter((f) => /^\d{4}-\d{2}-\d{2}\.json$/.test(f)).map((f) => f.slice(0, 10)).sort();
+  await writeJSON(path.join(DATA, 'index.json'), { days });
+  log(`done: ${ok} written, ${failed.length} failed`);
+  if (failed.length) process.exit(1);
+}
+
+/* ---------- mock data for --mock ---------- */
+const MOCK_POOL = Array.from({ length: 40 }, (_, i) => ({ id: 1000 + i, name: 'Mock Anime ' + (i + 1), romaji: 'Mokku Anime ' + (i + 1), english: 'Mock Anime ' + (i + 1), syn: [], year: 2000 + (i % 24), genres: ['Action', 'Fantasy'], format: 'TV', studio: 'Mock Studio', desc: 'A mock series used for testing.' }));
+function mockThemes(item) {
+  return [{ type: 'OP', slug: 'OP1', song: { title: 'Mock Song ' + item.id, artists: [{ name: 'Mock Artist' }] }, animethemeentries: [{ videos: [{ link: `https://v.animethemes.moe/mock-${item.id}-OP1.webm`, resolution: 720, nc: true, audio: { link: `https://a.animethemes.moe/mock-${item.id}-OP1.ogg` } }] }] }];
+}
+const MOCK_PROMPTS = Array.from({ length: 5 }, (_, i) => ({ q: 'Name a mock thing number ' + (i + 1), a: Array.from({ length: 10 }, (_, k) => ['Answer ' + k, [10, 10, 30, 30, 60, 100][k % 6]]) }));
+const MOCK_CLUES = ['Clue one is very vague.', 'Clue two adds a little.', 'Clue three adds more.', 'Clue four is quite helpful.', 'Clue five almost gives it away.'];
+
+main().catch((e) => { console.error('[generate] fatal:', e.message); process.exit(1); });
