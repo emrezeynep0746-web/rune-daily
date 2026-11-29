@@ -1,19 +1,20 @@
 name: Daily content
 
-# Generates the content for the NEXT UTC day, so it is ready before midnight.
-# GitHub may delay scheduled runs by several minutes; 20:30 UTC leaves plenty of room.
+# Fills today (UTC) and the next 2 days, skipping days that already exist.
+# GitHub can delay scheduled runs by hours, so this runs twice a day and always covers today first.
 on:
   schedule:
     - cron: '30 20 * * *'
+    - cron: '15 3 * * *'
   workflow_dispatch:
     inputs:
       date:
-        description: 'Day to generate (YYYY-MM-DD). Empty = tomorrow (UTC).'
+        description: 'Day to generate (YYYY-MM-DD). Empty = today (UTC).'
         required: false
       days:
         description: 'How many days to generate in a row'
         required: false
-        default: '1'
+        default: '3'
       force:
         description: 'Overwrite existing files? (true/false)'
         required: false
@@ -42,8 +43,7 @@ jobs:
           IN_DAYS: ${{ github.event.inputs.days }}
           IN_FORCE: ${{ github.event.inputs.force }}
         run: |
-          ARGS="--days ${IN_DAYS:-1}"
-          if [ -n "$IN_DATE" ]; then ARGS="$ARGS --date $IN_DATE"; fi
+          ARGS="--days ${IN_DAYS:-3} --date ${IN_DATE:-$(date -u +%F)}"
           if [ "$IN_FORCE" = "true" ]; then ARGS="$ARGS --force"; fi
           node scripts/generate.mjs $ARGS
       - name: Commit new files
