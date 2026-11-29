@@ -1,0 +1,499 @@
+{
+ "date": "2026-11-29",
+ "generated": "2026-11-29T03:06:22.894Z",
+ "model": "claude-sonnet-5-5",
+ "prompts": [
+  {
+   "q": "Name a sports anime",
+   "a": [
+    [
+     "Haikyuu!!|Haikyuu",
+     10
+    ],
+    [
+     "Blue Lock",
+     10
+    ],
+    [
+     "Yuri!!! on Ice|Yuri on Ice",
+     10
+    ],
+    [
+     "Hajime no Ippo|Fighting Spirit",
+     30
+    ],
+    [
+     "Captain Tsubasa",
+     30
+    ],
+    [
+     "Prince of Tennis|The Prince of Tennis",
+     30
+    ],
+    [
+     "Free!|Free! Iwatobi Swim Club",
+     30
+    ],
+    [
+     "Eyeshield 21",
+     30
+    ],
+    [
+     "Yowamushi Pedal|Yowamushi Pedal Grande Road",
+     30
+    ],
+    [
+     "Major",
+     60
+    ],
+    [
+     "Diamond no Ace|Ace of Diamond",
+     60
+    ],
+    [
+     "Ping Pong the Animation|Ping Pong",
+     60
+    ],
+    [
+     "Baby Steps",
+     60
+    ],
+    [
+     "Megalo Box",
+     60
+    ],
+    [
+     "Welcome to the Ballroom",
+     100
+    ],
+    [
+     "Hanebado!|Hanebado",
+     100
+    ],
+    [
+     "Giant Killing",
+     100
+    ]
+   ]
+  },
+  {
+   "q": "Name an anime movie",
+   "a": [
+    [
+     "Spirited Away",
+     10
+    ],
+    [
+     "Your Name|Kimi no Na wa",
+     10
+    ],
+    [
+     "My Neighbor Totoro|Totoro",
+     10
+    ],
+    [
+     "Princess Mononoke",
+     10
+    ],
+    [
+     "Howl's Moving Castle",
+     30
+    ],
+    [
+     "Akira",
+     30
+    ],
+    [
+     "Grave of the Fireflies",
+     30
+    ],
+    [
+     "Weathering With You|Tenki no Ko",
+     30
+    ],
+    [
+     "A Silent Voice|Koe no Katachi",
+     30
+    ],
+    [
+     "Demon Slayer: Mugen Train|Mugen Train",
+     30
+    ],
+    [
+     "Ghost in the Shell",
+     30
+    ],
+    [
+     "Kiki's Delivery Service",
+     30
+    ],
+    [
+     "Ponyo",
+     30
+    ],
+    [
+     "Perfect Blue",
+     60
+    ],
+    [
+     "Paprika",
+     60
+    ],
+    [
+     "The Girl Who Leapt Through Time",
+     60
+    ],
+    [
+     "Wolf Children",
+     60
+    ],
+    [
+     "Summer Wars",
+     60
+    ],
+    [
+     "Whisper of the Heart",
+     60
+    ],
+    [
+     "Millennium Actress",
+     100
+    ],
+    [
+     "Tokyo Godfathers",
+     100
+    ]
+   ]
+  },
+  {
+   "q": "Name an anime villain",
+   "a": [
+    [
+     "Frieza|Freeza",
+     10
+    ],
+    [
+     "Muzan Kibutsuji|Muzan",
+     10
+    ],
+    [
+     "Madara Uchiha|Madara",
+     10
+    ],
+    [
+     "Sukuna|Ryomen Sukuna",
+     10
+    ],
+    [
+     "Dio Brando|DIO|Dio",
+     30
+    ],
+    [
+     "Sosuke Aizen|Aizen",
+     30
+    ],
+    [
+     "Orochimaru",
+     30
+    ],
+    [
+     "Cell",
+     30
+    ],
+    [
+     "All For One",
+     30
+    ],
+    [
+     "Griffith",
+     30
+    ],
+    [
+     "Donquixote Doflamingo|Doflamingo",
+     30
+    ],
+    [
+     "Johan Liebert|Johan",
+     60
+    ],
+    [
+     "Meruem",
+     60
+    ],
+    [
+     "Makoto Shishio|Shishio Makoto|Shishio",
+     60
+    ],
+    [
+     "Yoshikage Kira|Kira Yoshikage",
+     60
+    ],
+    [
+     "Kyubey|Kyuubey|Incubator",
+     60
+    ],
+    [
+     "Dr. Gero|Doctor Gero|Gero",
+     60
+    ],
+    [
+     "Father|Homunculus",
+     60
+    ]
+   ]
+  },
+  {
+   "q": "Name an iconic object or item from anime",
+   "a": [
+    [
+     "Dragon Balls|Dragon Ball|Dragonballs",
+     10
+    ],
+    [
+     "Death Note",
+     10
+    ],
+    [
+     "Poke Ball|Pokeball|Pokémon Ball",
+     10
+    ],
+    [
+     "Straw Hat|Luffy's Straw Hat",
+     30
+    ],
+    [
+     "Nichirin Sword|Nichirin Blade",
+     30
+    ],
+    [
+     "ODM Gear|3D Maneuver Gear|Three-Dimensional Maneuver Gear",
+     30
+    ],
+    [
+     "Devil Fruit",
+     30
+    ],
+    [
+     "Philosopher's Stone",
+     30
+    ],
+    [
+     "Zanpakuto|Zanpakutō",
+     30
+    ],
+    [
+     "Anywhere Door|Dokodemo Door",
+     30
+    ],
+    [
+     "Soul Gem",
+     60
+    ],
+    [
+     "Tessaiga|Tetsusaiga",
+     60
+    ],
+    [
+     "Shikon Jewel|Shikon no Tama|Jewel of Four Souls",
+     60
+    ],
+    [
+     "Flying Nimbus|Nimbus Cloud|Nimbus",
+     60
+    ],
+    [
+     "Samehada",
+     60
+    ],
+    [
+     "Take-copter|Bamboo Copter|Takecopter",
+     60
+    ],
+    [
+     "Dragon Radar",
+     100
+    ],
+    [
+     "Hiraikotsu",
+     100
+    ]
+   ]
+  },
+  {
+   "q": "Name a school romance anime",
+   "a": [
+    [
+     "Toradora!|Toradora",
+     10
+    ],
+    [
+     "Kaguya-sama: Love Is War|Kaguya-sama",
+     10
+    ],
+    [
+     "Horimiya",
+     10
+    ],
+    [
+     "Ouran High School Host Club|Ouran",
+     30
+    ],
+    [
+     "Fruits Basket",
+     30
+    ],
+    [
+     "Kimi ni Todoke|From Me to You",
+     30
+    ],
+    [
+     "Nisekoi",
+     30
+    ],
+    [
+     "Maid Sama!|Kaichou wa Maid-sama|Maid Sama",
+     30
+    ],
+    [
+     "Clannad",
+     30
+    ],
+    [
+     "Teasing Master Takagi-san|Takagi-san",
+     30
+    ],
+    [
+     "Rascal Does Not Dream of Bunny Girl Senpai|Bunny Girl Senpai",
+     30
+    ],
+    [
+     "Lovely Complex",
+     60
+    ],
+    [
+     "Ao Haru Ride",
+     60
+    ],
+    [
+     "Orange",
+     60
+    ],
+    [
+     "Bloom Into You",
+     60
+    ],
+    [
+     "My Love Story!!|Ore Monogatari",
+     60
+    ],
+    [
+     "Skip and Loafer",
+     60
+    ],
+    [
+     "Say \"I Love You\"|Sukitte Ii na yo",
+     60
+    ],
+    [
+     "Tsurezure Children",
+     100
+    ]
+   ]
+  }
+ ],
+ "songs": [
+  {
+   "aid": 2025,
+   "a": "Darker than Black",
+   "alt": [
+    "DARKER THAN BLACK: Kuro no Keiyakusha",
+    "DARKER THAN BLACK -Black Contractor-"
+   ],
+   "t": "Howling",
+   "by": "Abingdon Boys School",
+   "type": "OP",
+   "y": 2007,
+   "st": "bones",
+   "ge": "Action / Mystery",
+   "audio": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/11/cb/b9/11cbb93e-5f16-e7d3-79c1-36d098d4f503/mzaf_4551999751960091593.plus.aac.p.m4a",
+   "video": "",
+   "s": 0,
+   "e": 20
+  },
+  {
+   "aid": 223,
+   "a": "Dragon Ball",
+   "alt": [
+    "Dragonball",
+    "Bola de Drac",
+    "DB"
+   ],
+   "t": "Makafushigi Adventure!",
+   "by": "Hiroki Takahashi",
+   "type": "OP",
+   "y": 1986,
+   "st": "Toei Animation",
+   "ge": "Action / Adventure",
+   "audio": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/e3/3b/68/e33b68e7-24a2-e585-ee82-cd1f40dcb0fe/mzaf_16263592191354414954.plus.aac.p.m4a",
+   "video": "",
+   "s": 0,
+   "e": 20
+  },
+  {
+   "aid": 108759,
+   "a": "Sword Art Online: Alicization - War of Underworld",
+   "alt": [
+    "SAOIV",
+    "SAO4"
+   ],
+   "t": "Resister",
+   "by": "ASCA",
+   "type": "OP",
+   "y": 2019,
+   "st": "A-1 Pictures",
+   "ge": "Action / Adventure",
+   "audio": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/ef/fb/2f/effb2f9e-87f2-bd8c-0b6d-80ed33a32842/mzaf_5428758372815617793.plus.aac.p.m4a",
+   "video": "",
+   "s": 0,
+   "e": 20
+  },
+  {
+   "aid": 9919,
+   "a": "Blue Exorcist",
+   "alt": [
+    "Ao no Exorcist",
+    "Ao no Futsumashi"
+   ],
+   "t": "Core Pride",
+   "by": "UVERworld",
+   "type": "OP",
+   "y": 2011,
+   "st": "A-1 Pictures",
+   "ge": "Action / Fantasy",
+   "audio": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/bd/58/1b/bd581b03-ef2f-5f39-2287-6d3de8f7ade8/mzaf_16525972208922007918.plus.aac.p.m4a",
+   "video": "",
+   "s": 0,
+   "e": 20
+  },
+  {
+   "aid": 102883,
+   "a": "JoJo's Bizarre Adventure: Golden Wind",
+   "alt": [
+    "JoJo no Kimyou na Bouken: Ougon no Kaze",
+    "JoJo's Bizarre Adventure Part 5",
+    "JoJo's Bizarre Adventure: Vento Aureo",
+    "Le Bizzarre Avventure Di GioGio: Vento Aureo"
+   ],
+   "t": "Fighting Gold",
+   "by": "Coda",
+   "type": "OP",
+   "y": 2018,
+   "st": "david production",
+   "ge": "Action / Adventure",
+   "audio": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview125/v4/6e/db/29/6edb2944-e453-bc79-1448-5080edc95767/mzaf_16672735142164959532.plus.aac.p.m4a",
+   "video": "",
+   "s": 0,
+   "e": 20
+  }
+ ]
+}

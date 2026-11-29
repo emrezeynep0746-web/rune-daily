@@ -1,0 +1,422 @@
+{
+ "date": "2026-12-01",
+ "generated": "2026-11-29T03:11:28.790Z",
+ "model": "claude-sonnet-5-5",
+ "prompts": [
+  {
+   "q": "Name an anime centered on food or cooking",
+   "a": [
+    [
+     "Food Wars!|Shokugeki no Soma|Food Wars",
+     10
+    ],
+    [
+     "Toriko",
+     10
+    ],
+    [
+     "Delicious in Dungeon|Dungeon Meshi",
+     10
+    ],
+    [
+     "Yakitate!! Japan|Yakitate Japan",
+     30
+    ],
+    [
+     "Restaurant to Another World|Isekai Shokudo",
+     30
+    ],
+    [
+     "Sweetness and Lightning|Amaama to Inazuma",
+     30
+    ],
+    [
+     "Cooking Master Boy|Chuka Ichiban",
+     30
+    ],
+    [
+     "Gourmet Girl Graffiti",
+     60
+    ],
+    [
+     "Ramen Daisuki Koizumi-san|Ms. Koizumi Loves Ramen Noodles",
+     60
+    ],
+    [
+     "Kitchen Princess",
+     60
+    ],
+    [
+     "Isekai Izakaya Nobu|Isekai Izakaya",
+     60
+    ],
+    [
+     "Today's Menu for the Emiya Family|Emiya-san Chi no Kyou no Gohan",
+     60
+    ],
+    [
+     "Oishinbo",
+     100
+    ],
+    [
+     "Mr. Ajikko|Ajikko",
+     100
+    ]
+   ]
+  },
+  {
+   "q": "Name a cat or cat-like character from anime",
+   "a": [
+    [
+     "Luna",
+     10
+    ],
+    [
+     "Meowth",
+     10
+    ],
+    [
+     "Jiji",
+     10
+    ],
+    [
+     "Happy",
+     10
+    ],
+    [
+     "Doraemon",
+     10
+    ],
+    [
+     "Nyanko Sensei|Madara|Nyanko-sensei",
+     30
+    ],
+    [
+     "Artemis",
+     30
+    ],
+    [
+     "Kirara",
+     30
+    ],
+    [
+     "Catbus|Cat Bus",
+     30
+    ],
+    [
+     "Yoruichi Shihoin|Yoruichi",
+     30
+    ],
+    [
+     "Kyo Sohma|Kyo",
+     30
+    ],
+    [
+     "Chi|Chi's Sweet Home",
+     60
+    ],
+    [
+     "Jibanyan",
+     60
+    ],
+    [
+     "Blair",
+     60
+    ],
+    [
+     "Morgana|Mona",
+     60
+    ],
+    [
+     "Kuro",
+     60
+    ],
+    [
+     "Nekomamushi",
+     100
+    ]
+   ]
+  },
+  {
+   "q": "Name an anime character with superhuman strength",
+   "a": [
+    [
+     "Saitama",
+     10
+    ],
+    [
+     "Goku|Son Goku",
+     10
+    ],
+    [
+     "All Might",
+     10
+    ],
+    [
+     "Tsunade",
+     30
+    ],
+    [
+     "Sakura Haruno|Sakura",
+     30
+    ],
+    [
+     "Escanor",
+     30
+    ],
+    [
+     "Yujiro Hanma",
+     30
+    ],
+    [
+     "Guts",
+     30
+    ],
+    [
+     "Broly",
+     30
+    ],
+    [
+     "Baki Hanma|Baki",
+     60
+    ],
+    [
+     "Monkey D. Garp|Garp",
+     60
+    ],
+    [
+     "Kaido",
+     60
+    ],
+    [
+     "Gyomei Himejima|Gyomei",
+     60
+    ]
+   ]
+  },
+  {
+   "q": "Name an anime character who plays volleyball",
+   "a": [
+    [
+     "Shoyo Hinata|Hinata Shoyo|Hinata",
+     10
+    ],
+    [
+     "Tobio Kageyama|Kageyama Tobio|Kageyama",
+     10
+    ],
+    [
+     "Kei Tsukishima|Tsukishima",
+     30
+    ],
+    [
+     "Koutarou Bokuto|Kotaro Bokuto|Bokuto",
+     30
+    ],
+    [
+     "Kenma Kozume|Kenma",
+     30
+    ],
+    [
+     "Tetsuro Kuroo|Kuroo",
+     30
+    ],
+    [
+     "Tooru Oikawa|Oikawa",
+     30
+    ],
+    [
+     "Yu Nishinoya|Nishinoya",
+     30
+    ],
+    [
+     "Daichi Sawamura|Daichi",
+     60
+    ],
+    [
+     "Koshi Sugawara|Sugawara",
+     60
+    ],
+    [
+     "Asahi Azumane|Asahi",
+     60
+    ],
+    [
+     "Ryunosuke Tanaka|Tanaka",
+     60
+    ],
+    [
+     "Tadashi Yamaguchi|Yamaguchi",
+     60
+    ],
+    [
+     "Wakatoshi Ushijima|Ushijima",
+     60
+    ],
+    [
+     "Atsumu Miya",
+     60
+    ],
+    [
+     "Keiji Akaashi|Akaashi",
+     60
+    ],
+    [
+     "Osamu Miya",
+     100
+    ],
+    [
+     "Kiyoomi Sakusa|Sakusa",
+     100
+    ]
+   ]
+  },
+  {
+   "q": "Name an anime character famous for a signature catchphrase",
+   "a": [
+    [
+     "Naruto Uzumaki|Naruto",
+     10
+    ],
+    [
+     "Monkey D. Luffy|Luffy",
+     10
+    ],
+    [
+     "Rintaro Okabe|Okabe Rintaro|Okabe",
+     30
+    ],
+    [
+     "Megumin",
+     30
+    ],
+    [
+     "Jotaro Kujo|Jotaro",
+     30
+    ],
+    [
+     "Dio Brando|DIO",
+     30
+    ],
+    [
+     "Kamina",
+     30
+    ],
+    [
+     "Usagi Tsukino|Sailor Moon",
+     30
+    ],
+    [
+     "Anya Forger|Anya",
+     30
+    ],
+    [
+     "Spike Spiegel|Spike",
+     60
+    ],
+    [
+     "Kenshin Himura|Kenshin",
+     60
+    ],
+    [
+     "Shinji Ikari|Shinji",
+     60
+    ]
+   ]
+  }
+ ],
+ "songs": [
+  {
+   "aid": 6,
+   "a": "Trigun",
+   "alt": [
+    "TRIGUN"
+   ],
+   "t": "H.T.",
+   "by": "Tsuneo Imahori",
+   "type": "OP",
+   "y": 1998,
+   "st": "MADHOUSE",
+   "ge": "Action / Adventure",
+   "audio": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/da/e9/7b/dae97b82-9269-5fd1-b831-382ca7f3b582/mzaf_14939695371880560649.plus.aac.p.m4a",
+   "video": "",
+   "s": 0,
+   "e": 20
+  },
+  {
+   "aid": 9756,
+   "a": "Puella Magi Madoka Magica",
+   "alt": [
+    "Mahou Shoujo Madoka☆Magica",
+    "Mahou Shoujo Madoka Magika",
+    "Magical Girl Madoka Magica",
+    "PMMM",
+    "MSMM"
+   ],
+   "t": "Connect",
+   "by": "ClariS",
+   "type": "OP",
+   "y": 2011,
+   "st": "Shaft",
+   "ge": "Action / Drama",
+   "audio": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/b8/11/b6/b811b648-fc0c-4b10-b780-ee1078171876/mzaf_16453316697048220973.plus.aac.p.m4a",
+   "video": "",
+   "s": 0,
+   "e": 20
+  },
+  {
+   "aid": 150672,
+   "a": "OSHI NO KO",
+   "alt": [
+    "[Oshi no Ko]",
+    "Favorite Girl",
+    "My Idol's Child",
+    "[Mein*Star]",
+    "Anak Idola"
+   ],
+   "t": "IDOL",
+   "by": "YOASOBI",
+   "type": "OP",
+   "y": 2023,
+   "st": "Doga Kobo",
+   "ge": "Drama / Mystery",
+   "audio": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/f0/db/16/f0db16be-457e-f10f-98b6-f30b11de34e4/mzaf_5189430943078523093.plus.aac.p.m4a",
+   "video": "",
+   "s": 0,
+   "e": 20
+  },
+  {
+   "aid": 142838,
+   "a": "SPY x FAMILY Cour 2",
+   "alt": [
+    "SPY×FAMILY Part 2",
+    "SxF"
+   ],
+   "t": "Souvenir",
+   "by": "BUMP OF CHICKEN",
+   "type": "OP",
+   "y": 2022,
+   "st": "WIT STUDIO",
+   "ge": "Action / Comedy",
+   "audio": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/46/e6/7e/46e67e9e-62dd-f1ae-a6ed-8f022e81a26d/mzaf_3591599974972982260.plus.aac.p.m4a",
+   "video": "",
+   "s": 0,
+   "e": 20
+  },
+  {
+   "aid": 20997,
+   "a": "Charlotte",
+   "alt": [],
+   "t": "Bravely You",
+   "by": "Lia",
+   "type": "OP",
+   "y": 2015,
+   "st": "P.A.WORKS",
+   "ge": "Comedy / Drama",
+   "audio": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/fa/80/08/fa8008d7-cbeb-94c5-6cdc-769ee56580c5/mzaf_9295217837961612563.plus.aac.p.m4a",
+   "video": "",
+   "s": 0,
+   "e": 20
+  }
+ ]
+}
