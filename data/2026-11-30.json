@@ -1,0 +1,435 @@
+{
+ "date": "2026-11-30",
+ "generated": "2026-11-29T01:33:21.680Z",
+ "model": "claude-sonnet-5-5",
+ "prompts": [
+  {
+   "q": "Name an anime character who is a ninja",
+   "a": [
+    [
+     "Naruto Uzumaki|Naruto",
+     10
+    ],
+    [
+     "Kakashi Hatake|Kakashi",
+     10
+    ],
+    [
+     "Sasuke Uchiha|Sasuke",
+     10
+    ],
+    [
+     "Itachi Uchiha|Itachi",
+     30
+    ],
+    [
+     "Jiraiya",
+     30
+    ],
+    [
+     "Sakura Haruno|Sakura",
+     30
+    ],
+    [
+     "Gaara",
+     30
+    ],
+    [
+     "Rock Lee|Lee",
+     30
+    ],
+    [
+     "Hinata Hyuga|Hinata",
+     30
+    ],
+    [
+     "Shikamaru Nara|Shikamaru",
+     30
+    ],
+    [
+     "Deidara",
+     30
+    ],
+    [
+     "Zabuza Momochi|Zabuza",
+     60
+    ],
+    [
+     "Might Guy|Maito Guy|Guy",
+     60
+    ],
+    [
+     "Orochimaru",
+     60
+    ],
+    [
+     "Neji Hyuga|Neji",
+     60
+    ],
+    [
+     "Asuma Sarutobi|Asuma",
+     60
+    ],
+    [
+     "Hattori Kanzo|Kanzo Hattori|Ninja Hattori",
+     100
+    ]
+   ]
+  },
+  {
+   "q": "Name an anime set in space",
+   "a": [
+    [
+     "Cowboy Bebop",
+     10
+    ],
+    [
+     "Space Battleship Yamato|Star Blazers|Yamato",
+     30
+    ],
+    [
+     "Legend of the Galactic Heroes|Ginga Eiyuu Densetsu",
+     30
+    ],
+    [
+     "Space Dandy",
+     30
+    ],
+    [
+     "Mobile Suit Gundam|Gundam",
+     30
+    ],
+    [
+     "Macross|Super Dimension Fortress Macross",
+     30
+    ],
+    [
+     "Planetes",
+     30
+    ],
+    [
+     "Galaxy Express 999",
+     30
+    ],
+    [
+     "Outlaw Star",
+     60
+    ],
+    [
+     "Space Pirate Captain Harlock|Captain Harlock",
+     60
+    ],
+    [
+     "Irresponsible Captain Tylor|The Irresponsible Captain Tylor",
+     60
+    ],
+    [
+     "Dirty Pair",
+     60
+    ],
+    [
+     "Crest of the Stars|Seikai no Monshou",
+     100
+    ]
+   ]
+  },
+  {
+   "q": "Name an anime character who can use ice or cold-based powers",
+   "a": [
+    [
+     "Shoto Todoroki|Todoroki",
+     10
+    ],
+    [
+     "Gray Fullbuster|Gray",
+     10
+    ],
+    [
+     "Toshiro Hitsugaya|Hitsugaya",
+     30
+    ],
+    [
+     "Esdeath",
+     30
+    ],
+    [
+     "Aokiji|Kuzan",
+     30
+    ],
+    [
+     "Rukia Kuchiki|Rukia",
+     30
+    ],
+    [
+     "Haku",
+     30
+    ],
+    [
+     "Emilia",
+     30
+    ],
+    [
+     "Lyon Vastia|Lyon",
+     60
+    ],
+    [
+     "Ur",
+     60
+    ],
+    [
+     "Mizore Shirayuki|Mizore",
+     60
+    ],
+    [
+     "Tsurara Oikawa|Tsurara",
+     100
+    ]
+   ]
+  },
+  {
+   "q": "Name an anime opening theme song",
+   "a": [
+    [
+     "Gurenge",
+     10
+    ],
+    [
+     "Guren no Yumiya|Crimson Bow and Arrow",
+     10
+    ],
+    [
+     "A Cruel Angel's Thesis|Cruel Angel's Thesis|Zankoku na Tenshi no Thesis",
+     10
+    ],
+    [
+     "We Are!",
+     10
+    ],
+    [
+     "Tank!",
+     30
+    ],
+    [
+     "Unravel",
+     30
+    ],
+    [
+     "Blue Bird",
+     30
+    ],
+    [
+     "Cha-La Head-Cha-La|Cha La Head Cha La",
+     30
+    ],
+    [
+     "Kaikai Kitan",
+     30
+    ],
+    [
+     "Kick Back",
+     30
+    ],
+    [
+     "Moonlight Densetsu|Moonlight Legend",
+     30
+    ],
+    [
+     "Peace Sign",
+     30
+    ],
+    [
+     "Crossing Field",
+     30
+    ],
+    [
+     "Again",
+     60
+    ],
+    [
+     "Silhouette",
+     60
+    ],
+    [
+     "Departure!|Departure",
+     60
+    ],
+    [
+     "Idol",
+     60
+    ],
+    [
+     "Butter-Fly",
+     60
+    ],
+    [
+     "Shinzou wo Sasageyo|Shinzo wo Sasageyo",
+     60
+    ],
+    [
+     "Hikaru Nara",
+     100
+    ],
+    [
+     "Seishun Complex",
+     100
+    ]
+   ]
+  },
+  {
+   "q": "Name an animal companion or pet from anime",
+   "a": [
+    [
+     "Pikachu",
+     10
+    ],
+    [
+     "Happy",
+     10
+    ],
+    [
+     "Luna",
+     30
+    ],
+    [
+     "Akamaru",
+     30
+    ],
+    [
+     "Jiji",
+     30
+    ],
+    [
+     "Ein",
+     30
+    ],
+    [
+     "Meowth",
+     30
+    ],
+    [
+     "Artemis",
+     60
+    ],
+    [
+     "Kero|Kero-chan|Keroberos",
+     60
+    ],
+    [
+     "Puar",
+     60
+    ],
+    [
+     "Pakkun",
+     60
+    ],
+    [
+     "Mokona",
+     60
+    ],
+    [
+     "Nyanko-sensei|Nyanko Sensei|Madara",
+     60
+    ],
+    [
+     "Plue",
+     100
+    ]
+   ]
+  }
+ ],
+ "songs": [
+  {
+   "aid": 105334,
+   "a": "Fruits Basket (2019)",
+   "alt": [
+    "Fruits Basket: 1st Season",
+    "Fruits Basket (Zenpen)",
+    "Furuba",
+    "Fruba"
+   ],
+   "t": "Again",
+   "by": "Beverly",
+   "type": "OP",
+   "y": 2019,
+   "st": "TMS Entertainment",
+   "ge": "Comedy / Drama",
+   "audio": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/43/f4/9a/43f49a3b-ba8d-2e69-c487-af00dd80bc23/mzaf_16626778654036500465.plus.aac.p.m4a",
+   "video": "",
+   "s": 0,
+   "e": 20
+  },
+  {
+   "aid": 140960,
+   "a": "SPY x FAMILY",
+   "alt": [
+    "SPY×FAMILY",
+    "SxF"
+   ],
+   "t": "Mixed Nuts",
+   "by": "Official HIGE DANdism",
+   "type": "OP",
+   "y": 2022,
+   "st": "CloverWorks",
+   "ge": "Action / Comedy",
+   "audio": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/35/38/dc/3538dccf-fb77-6a1a-af9f-198aef790aba/mzaf_4391440222308549528.plus.aac.p.m4a",
+   "video": "",
+   "s": 0,
+   "e": 20
+  },
+  {
+   "aid": 1,
+   "a": "Cowboy Bebop",
+   "alt": [
+    "Kowboj Bebop"
+   ],
+   "t": "Tank!",
+   "by": "The Seatbelts",
+   "type": "OP",
+   "y": 1998,
+   "st": "Sunrise",
+   "ge": "Action / Adventure",
+   "audio": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/f9/01/63/f90163e7-8220-c6cf-1a54-48592fdeee0f/mzaf_921096260466095431.plus.aac.p.m4a",
+   "video": "",
+   "s": 0,
+   "e": 20
+  },
+  {
+   "aid": 20605,
+   "a": "Tokyo Ghoul",
+   "alt": [
+    "Tokyo Kushu"
+   ],
+   "t": "Unravel",
+   "by": "TK from Ling tosite sigure",
+   "type": "OP",
+   "y": 2014,
+   "st": "Studio Pierrot",
+   "ge": "Action / Drama",
+   "audio": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/3e/6b/f2/3e6bf2a5-f547-f33f-615f-7b8a37d5bbed/mzaf_13110023540909055333.plus.aac.p.m4a",
+   "video": "",
+   "s": 0,
+   "e": 20
+  },
+  {
+   "aid": 101280,
+   "a": "That Time I Got Reincarnated as a Slime",
+   "alt": [
+    "Tensei Shitara Slime Datta Ken",
+    "TenSura",
+    "Vita da Slime",
+    "Meine Wiedergeburt als Schleim in einer anderen Welt",
+    "TTIGRAAS"
+   ],
+   "t": "Nameless Story",
+   "by": "Takuma Terashima",
+   "type": "OP",
+   "y": 2018,
+   "st": "8-bit",
+   "ge": "Action / Adventure",
+   "audio": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/ab/52/68/ab526853-1b12-a914-4eb7-47e522d20e3e/mzaf_8131211232003687786.plus.aac.p.m4a",
+   "video": "",
+   "s": 0,
+   "e": 20
+  }
+ ]
+}
