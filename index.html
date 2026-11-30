@@ -965,8 +965,8 @@ function viewRiddle(g){
     if(it.yt){
       frame=h('iframe',{src:ytSrc(it),title:it.clip?'Clip':'Song audio',allow:'autoplay; encrypted-media',loading:'lazy'});
       const blur=done?0:[26,18,11,5,0][Math.min(wrong,4)];
-      if(it.clip)frame.style.filter=blur?'blur('+blur+'px) saturate(.8)':'none';
-      const box=h('div',{class:'ytbox'+((!it.clip&&!done)?' hidden':'')},frame);
+      frame.style.filter=blur?'blur('+blur+'px) saturate(.8)':'none';
+      const box=h('div',{class:'ytbox'},frame);
       media.append(box);
     }
     let aud=null;

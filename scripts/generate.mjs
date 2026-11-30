@@ -163,6 +163,20 @@ async function itunesPreview(title, artist) {
   return hit ? { audio: hit.r.previewUrl, t: hit.r.trackName } : null;
 }
 
+
+// YouTube (optional): finds an embeddable video for a song so the Song Riddle can show the opening itself.
+async function youtubeVideo(item, t) {
+  const key = process.env.YOUTUBE_API_KEY;
+  if (!key) return null;
+  const q = `${item.name} ${t.type === 'ED' ? 'ending' : 'opening'} ${t.title} ${t.artist || ''} creditless`;
+  let j;
+  try { j = await fetchJSON(`https://www.googleapis.com/youtube/v3/search?part=snippet&type=video&videoEmbeddable=true&videoSyndicated=true&maxResults=6&q=${encodeURIComponent(q)}&key=${key}`, {}, 2); }
+  catch (e) { log('YouTube search failed -', e.message); return null; }
+  const want = norm(item.name).split(' ').filter((w) => w.length > 2);
+  const hit = (j.items || []).find((v) => { const n = norm(v.snippet.title + ' ' + v.snippet.channelTitle); return want.some((w) => n.includes(w)) && !/reaction|cover|lyrics?|full ver|1 hour|loop/i.test(v.snippet.title); });
+  return hit ? hit.id.videoId : null;
+}
+
 async function fallbackSongs(order, r, used, songs, need) {
   log('AnimeThemes unavailable: using Jikan + iTunes previews for songs');
   let tried = 0;
@@ -184,7 +198,8 @@ async function fallbackSongs(order, r, used, songs, need) {
         t: t.title, by: t.artist, type: t.type, y: item.year, st: item.studio || 'Unknown studio', ge: item.genres.join(' / ') || 'Anime',
         audio: pv.audio, video: '', s: 0, e: 20,
       });
-      used.add(item.id); log('song (preview):', item.name, '-', t.title);
+      const yt = await youtubeVideo(item, t); if (yt) { songs[songs.length - 1].yt = yt; songs[songs.length - 1].s = 25; songs[songs.length - 1].e = 45; }
+      used.add(item.id); log('song (preview' + (yt ? ' + YouTube' : '') + '):', item.name, '-', t.title);
       break;
     }
   }
