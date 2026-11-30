@@ -385,6 +385,16 @@ async function main() {
   for (let i = 0; i < count; i++) {
     const date = addDays(first, i), file = path.join(DATA, date + '.json');
     const have = !FORCE && (await readJSON(file, null));
+    if (have && process.env.YOUTUBE_API_KEY && !MOCK && (have.songs || []).some((x) => !x.yt && !x.video)) { // existing day: add YouTube videos to its songs
+      let n = 0;
+      for (const sg of have.songs) {
+        if (sg.yt || sg.video) continue;
+        const yt = await youtubeVideo({ name: sg.a }, { type: sg.type, title: sg.t, artist: sg.by });
+        if (yt) { sg.yt = yt; sg.s = 25; sg.e = 45; n++; }
+        await sleep(300);
+      }
+      if (n) { await writeJSON(file, have); log(date, 'added YouTube video to', n, 'songs'); }
+    }
     if (have && !have.clip && !MOCK) { // existing day without a clip: add only a text-clue clip, keep everything else
       const usedIds = new Set([...(have.songs || []).map((x) => x.aid)]);
       for (const item of shuffle(pool.filter((a) => !hist.aids.has(a.id) && !usedIds.has(a.id)), rngFrom("clip:" + date)).slice(0, 8)) {
