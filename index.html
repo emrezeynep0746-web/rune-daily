@@ -980,7 +980,7 @@ function viewRiddle(g){
       const box=h('div',{class:'ytbox'},frame);
       media.append(box);
     }
-    let aud=null,on=false,ytp=null,ytFailed=false,ytPlaying=false,ytBox=null,startAud=()=>{},ytFail=()=>{};
+    let aud=null,on=false,ytp=null,ytFailed=false,ytPlaying=false,ytBox=null,ytWhy='',ytState=-9,startAud=()=>{},ytFail=()=>{};
     if(!it.yt&&it.clip&&it.video){
       const blur=done?0:[26,18,11,5,0][Math.min(wrong,4)];
       const vid=h('video',{src:it.video,playsinline:true,loop:true,preload:'auto','aria-label':'Clip'});
@@ -997,8 +997,8 @@ function viewRiddle(g){
       const mount=h('div',{style:'position:absolute;inset:0'});
       const wrap=h('div',{style:'position:absolute;inset:0;transition:filter .5s;filter:'+(blur?'blur('+blur+'px) saturate(.8)':'none')},mount);
       ytBox=h('div',{class:'ytbox'},wrap);media.append(ytBox);
-      ytFail=()=>{ytFailed=true;if(ytBox)ytBox.classList.add('hidden');if(on&&aud)startAud()};
-      loadYT().then(()=>{ytp=new YT.Player(mount,{videoId:it.yt,playerVars:{controls:0,disablekb:1,modestbranding:1,rel:0,playsinline:1,iv_load_policy:3,fs:0,start:it.s||0,end:it.e||undefined,origin:location.origin},events:{onError:()=>ytFail(),onStateChange:e=>{ytPlaying=e.data===1}}})}).catch(()=>ytFail());
+      ytFail=why=>{ytFailed=true;try{console.warn('YouTube fallback:',why)}catch(e){}ytWhy=why||'';if(ytBox)ytBox.classList.add('hidden');if(on&&aud)startAud()};
+      loadYT().then(()=>{ytp=new YT.Player(mount,{videoId:it.yt,playerVars:{controls:0,disablekb:1,modestbranding:1,rel:0,playsinline:1,iv_load_policy:3,fs:0,start:it.s||0,end:it.e||undefined,origin:location.origin},events:{onError:e=>ytFail('error '+e.data),onStateChange:e=>{ytState=e.data;ytPlaying=e.data===1}}})}).catch(e=>ytFail(String(e&&e.message||e)));
     }
     if(!it.clip){
       const play=h('button',{class:'play','aria-label':'Play snippet',disabled:!(it.yt||aud)},'▶');
@@ -1007,11 +1007,11 @@ function viewRiddle(g){
       const note=row.querySelector('.note');
       const setUI=v=>{on=v;play.textContent=v?'❚❚':'▶';row.classList.toggle('playing',v)};
       const stopA=()=>{if(aud){try{aud.pause()}catch(e){}}setUI(false)};
-      startAud=()=>{stopMedia();curAudio=aud;try{aud.currentTime=0}catch(e){}aud.play().then(()=>setUI(true)).catch(()=>{note.textContent='Could not load the audio. Try again.';setUI(false)})};
+      startAud=()=>{if(ytWhy)note.textContent='Video unavailable ('+ytWhy+'), playing audio only.';stopMedia();curAudio=aud;try{aud.currentTime=0}catch(e){}aud.play().then(()=>setUI(true)).catch(()=>{note.textContent='Could not load the audio. Try again.';setUI(false)})};
       if(aud){aud.addEventListener('timeupdate',()=>{if(aud.currentTime>=25)stopA()});aud.addEventListener('ended',stopA)}
       play.onclick=()=>{
         if(on){if(ytp&&!ytFailed&&ytp.pauseVideo)ytp.pauseVideo();stopA();return}
-        if(ytp&&!ytFailed&&ytp.playVideo){setUI(true);ytp.seekTo(it.s||0,true);ytp.playVideo();setTimeout(()=>{if(on&&!ytPlaying&&!ytFailed)ytFail()},3500)}
+        if(ytp&&!ytFailed&&ytp.playVideo){setUI(true);ytp.seekTo(it.s||0,true);ytp.playVideo();setTimeout(()=>{if(on&&!ytPlaying&&!ytFailed)ytFail('no start, state '+ytState)},5000)}
         else if(aud)startAud();
       };
       media.prepend(row);
