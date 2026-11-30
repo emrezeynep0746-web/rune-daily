@@ -473,5 +473,117 @@
    "A high school girl's soul keeps slipping out of her body after she is hit by a bus.",
    "Yato, a minor god who dreams of having his own shrine, teams up with Hiyori and the weapon spirit Yukine."
   ]
- }
+ },
+ "chars": [
+  {
+   "id": 37832,
+   "n": "Madoka Kaname",
+   "names": [
+    "Madoka Kaname",
+    "Madoka",
+    "Kaname"
+   ],
+   "img": "https://s4.anilist.co/file/anilistcdn/character/large/b37832-lzVj5IkUciLd.jpg",
+   "aid": 9756,
+   "a": "Puella Magi Madoka Magica",
+   "altA": [
+    "Mahou Shoujo Madoka☆Magica",
+    "Mahou Shoujo Madoka Magika",
+    "Magical Girl Madoka Magica",
+    "PMMM",
+    "MSMM",
+    "הנערה הקסומה מאדוקה מאגיקה",
+    "Девочка-волшебница Мадока☆Волшебство",
+    "Μάντοκα, το Μαγικό Κορίτσι",
+    "สาวน้อยเวทมนตร์ มาโดกะ",
+    "魔法少女小圓"
+   ],
+   "y": 2011
+  },
+  {
+   "id": 121724,
+   "n": "Ray",
+   "names": [
+    "Ray",
+    "Sleepy Cyclops"
+   ],
+   "img": "https://s4.anilist.co/file/anilistcdn/character/large/b121724-SJTdODjeO7e6.jpg",
+   "aid": 101759,
+   "a": "The Promised Neverland",
+   "altA": [
+    "Yakusoku no Neverland",
+    "YakuNeba",
+    "TPN",
+    "نيفرلاند الموعودة",
+    "约定的梦幻岛",
+    "พันธสัญญาเนเวอร์แลนด์",
+    "約定的夢幻島"
+   ],
+   "y": 2019
+  },
+  {
+   "id": 83797,
+   "n": "Ryuuko Matoi",
+   "names": [
+    "Ryuuko Matoi",
+    "Ryuuko",
+    "Matoi",
+    "Ryuko Matoi"
+   ],
+   "img": "https://s4.anilist.co/file/anilistcdn/character/large/b83797-ix0Cl5OMfV22.png",
+   "aid": 18679,
+   "a": "Kill la Kill",
+   "altA": [
+    "Kiru Ra Kiru",
+    "KLK"
+   ],
+   "y": 2013
+  },
+  {
+   "id": 24312,
+   "n": "Hinata Kawamoto",
+   "names": [
+    "Hinata Kawamoto",
+    "Hinata",
+    "Kawamoto",
+    "Hina"
+   ],
+   "img": "https://s4.anilist.co/file/anilistcdn/character/large/b24312-A39sjFFj3Zrg.png",
+   "aid": 21366,
+   "a": "March comes in like a lion",
+   "altA": [
+    "3-gatsu no Lion",
+    "Sangatsu no Lion",
+    "Un marzo da leoni",
+    "מרץ מגיע כאריה",
+    "أسد آذار"
+   ],
+   "y": 2016
+  },
+  {
+   "id": 601,
+   "n": "Alucard",
+   "names": [
+    "Alucard",
+    "The Count",
+    "No-Life King",
+    "Monster",
+    "Vlad Tepes",
+    "Vlad III Dracula",
+    "The Bird of Hermes",
+    "Dracula",
+    "Arucard"
+   ],
+   "img": "https://s4.anilist.co/file/anilistcdn/character/large/n601-CVySkaFQgsPW.jpg",
+   "aid": 777,
+   "a": "Hellsing Ultimate",
+   "altA": [
+    "HELLSING OVA",
+    "ヘルシング OVA",
+    "הלסינג אוליטמטיבי",
+    "Хеллсинг"
+   ],
+   "y": 2006
+  }
+ ]
 }

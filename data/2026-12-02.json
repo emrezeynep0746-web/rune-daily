@@ -507,5 +507,122 @@
    "Studio Pierrot made it, and its final episode later got a director's cut with about five extra minutes.",
    "A civilian girl known as Ordinary Person gets pulled in with criminals like Cutthroat and Brawler."
   ]
- }
+ },
+ "chars": [
+  {
+   "id": 13701,
+   "n": "Mikoto Misaka",
+   "names": [
+    "Mikoto Misaka",
+    "Mikoto",
+    "Misaka",
+    "Railgun",
+    "Number Three",
+    "Tokiwadai's Ace",
+    "Strongest Electromaster",
+    "Electric Princess",
+    "Biri-Biri (ビリビリ)"
+   ],
+   "img": "https://s4.anilist.co/file/anilistcdn/character/large/b13701-aFJLRPGAWAae.png",
+   "aid": 4654,
+   "a": "A Certain Magical Index",
+   "altA": [
+    "Toaru Majutsu no Index",
+    "Toaru Majutsu no Kinsho Mokuroku",
+    "אינדקס הקסומה",
+    "魔法禁书目录",
+    "فهرس السحر",
+    "อินเดกซ์คัมภีร์คาถาต้องห้าม",
+    "Cấm thư ma thuật Index",
+    "Μία Κάποια Μαγική Καλόγρια"
+   ],
+   "y": 2008
+  },
+  {
+   "id": 88727,
+   "n": "Iroha Isshiki",
+   "names": [
+    "Iroha Isshiki",
+    "Iroha",
+    "Isshiki",
+    "Irohasu"
+   ],
+   "img": "https://s4.anilist.co/file/anilistcdn/character/large/b88727-K9H1teOxoSLP.png",
+   "aid": 20698,
+   "a": "My Teen Romantic Comedy SNAFU TOO!",
+   "altA": [
+    "Yahari Ore no Seishun Love Come wa Machigatteiru. Zoku",
+    "Oregairu Zoku",
+    "Oregairu 2",
+    "俺ガイル2",
+    "我的青春恋爱物语果然有问题 续",
+    "กะแล้วชีวิตรักวัยรุ่นของผมมันต้องไม่สดใสเลยสักนิด ภาค 2"
+   ],
+   "y": 2015
+  },
+  {
+   "id": 167841,
+   "n": "Takashi Mitsuya",
+   "names": [
+    "Takashi Mitsuya",
+    "Takashi",
+    "Mitsuya",
+    "Taka",
+    "Joker"
+   ],
+   "img": "https://s4.anilist.co/file/anilistcdn/character/large/b167841-Pp08TBnzGhK4.jpg",
+   "aid": 120120,
+   "a": "Tokyo Revengers",
+   "altA": [
+    "重生之道",
+    "โตเกียวรีเวนเจอร์ส",
+    "โตเกียว卍รีเวนเจอร์ส",
+    "东京复仇者",
+    "נוקמי טוקיו",
+    "Токийские мстители",
+    "Răzbunătorii din Tokio"
+   ],
+   "y": 2021
+  },
+  {
+   "id": 390,
+   "n": "Mugen",
+   "names": [
+    "Mugen"
+   ],
+   "img": "https://s4.anilist.co/file/anilistcdn/character/large/b390-30DZg8NvIrVk.png",
+   "aid": 205,
+   "a": "Samurai Champloo",
+   "altA": [
+    "ساموراي تشامبلو",
+    "Самурай Чамплу"
+   ],
+   "y": 2004
+  },
+  {
+   "id": 149594,
+   "n": "Cheng Hua",
+   "names": [
+    "Cheng Hua",
+    "Cheng",
+    "Hua",
+    "Lang San (三郎)",
+    "Xueyu Tanhua (血雨探花)",
+    "Xiaohua (小花)",
+    "Hua Chengzhu (花城主)",
+    "San Ran (サンラン)"
+   ],
+   "img": "https://s4.anilist.co/file/anilistcdn/character/large/b149594-mWkRlJYUZGPG.png",
+   "aid": 113260,
+   "a": "Heaven Official's Blessing",
+   "altA": [
+    "Tian Guan Ci Fu",
+    "天官賜福",
+    "Tenkan Tamamono Fuku",
+    "La bendición del oficial del cielo",
+    "สวรรค์ประทานพร"
+   ],
+   "y": 2020
+  }
+ ]
 }

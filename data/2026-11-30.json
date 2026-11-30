@@ -488,5 +488,105 @@
    "Its cast includes a young genius inventor, her robot caretaker, and a cat that can talk.",
    "Yuuko, Mio, and Mai are the trio of high school friends at the center of this anime."
   ]
- }
+ },
+ "chars": [
+  {
+   "id": 122463,
+   "n": "Bondrewd",
+   "names": [
+    "Bondrewd",
+    "Lord of Dawn",
+    "The Novel",
+    "Delver of the Abyss"
+   ],
+   "img": "https://s4.anilist.co/file/anilistcdn/character/large/b122463-p4o7qOTJ2Lba.jpg",
+   "aid": 97986,
+   "a": "Made in Abyss",
+   "altA": [
+    "صنع في الهاوية",
+    "Созданный в Бездне",
+    "ผ่าเหวนรก",
+    "นักบุกเบิกหลุมยักษ์",
+    "Đến từ Abyss"
+   ],
+   "y": 2017
+  },
+  {
+   "id": 123182,
+   "n": "Iori Kitahara",
+   "names": [
+    "Iori Kitahara",
+    "Iori",
+    "Kitahara"
+   ],
+   "img": "https://s4.anilist.co/file/anilistcdn/character/large/b123182-tuQ2yf5IEx02.jpg",
+   "aid": 100922,
+   "a": "Grand Blue Dreaming",
+   "altA": [
+    "Grand Blue",
+    "ก๊วนป่วนชวนบุ๋งบุ๋ง"
+   ],
+   "y": 2018
+  },
+  {
+   "id": 152231,
+   "n": "Tenshi no Akuma",
+   "names": [
+    "Tenshi no Akuma",
+    "Angel Devil",
+    "Angel (エンジェル)"
+   ],
+   "img": "https://s4.anilist.co/file/anilistcdn/character/large/b152231-xNV2YsTRzEcS.png",
+   "aid": 127230,
+   "a": "Chainsaw Man",
+   "altA": [
+    "CSM",
+    "رجل المنشار",
+    "链锯人",
+    "Человек-бензопила",
+    "체인소 맨",
+    "Thợ Săn Quỷ"
+   ],
+   "y": 2022
+  },
+  {
+   "id": 230204,
+   "n": "Haruka Sakura",
+   "names": [
+    "Haruka Sakura",
+    "Haruka",
+    "Sakura",
+    "Othello-kun"
+   ],
+   "img": "https://s4.anilist.co/file/anilistcdn/character/large/b230204-cNRNjAj1FP4j.png",
+   "aid": 163270,
+   "a": "WIND BREAKER",
+   "altA": [
+    "WB",
+    "ウィンブレ",
+    "WBK",
+    "ウィンドブレイカー"
+   ],
+   "y": 2024
+  },
+  {
+   "id": 65239,
+   "n": "Esdeath",
+   "names": [
+    "Esdeath",
+    "Empire's Strongest General",
+    "Ice Queen"
+   ],
+   "img": "https://s4.anilist.co/file/anilistcdn/character/large/b65239-2S3t2vSyUew9.png",
+   "aid": 20613,
+   "a": "Akame ga Kill!",
+   "altA": [
+    "Akame ga Kiru!",
+    "أكامي: قاتلة بالإكراه!",
+    "Red Eyes Sword",
+    "斬！赤紅之瞳"
+   ],
+   "y": 2014
+  }
+ ]
 }
