@@ -302,23 +302,64 @@ Reply JSON only: {"clues":["...","...","...","...","..."]}`, 4000);
   return clues;
 }
 
+
+/* ---------- characters (Guess the Character game) ---------- */
+const CHAR_QUERY = `query($page:Int){Page(page:$page,perPage:50){characters(sort:FAVOURITES_DESC){id name{full first last alternative} image{large}
+  media(type:ANIME,sort:POPULARITY_DESC,perPage:1){nodes{id title{romaji english} synonyms seasonYear}}}}}`;
+
+// Well-known but not the very easiest: AniList favourites rank ~60-800, from anime that started in 2003 or later.
+async function loadChars() {
+  const cache = path.join(DATA, 'chars.json');
+  const cached = await readJSON(cache, null);
+  if (cached && Date.now() - cached.at < 14 * 864e5 && cached.items?.length > 150) return cached.items;
+  const items = [];
+  for (let page = 2; page <= 16; page++) {
+    let j;
+    try { j = await fetchJSON(ANILIST, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ query: CHAR_QUERY, variables: { page } }) }, 3); }
+    catch (e) { log('characters page', page, 'failed -', e.message); await sleep(2000); continue; }
+    for (const c of j.data.Page.characters) {
+      const m = c.media?.nodes?.[0];
+      if (!m || !c.image?.large || /noimage|default/i.test(c.image.large) || !c.name?.full) continue;
+      if ((m.seasonYear || 0) < 2003) continue;
+      const names = [...new Set([c.name.full, c.name.first, c.name.last, ...(c.name.alternative || [])].filter((x) => x && x.length >= 2))];
+      const raw = m.title.english || m.title.romaji, a = raw.replace(/\s*\((TV|\d{4})\)\s*$/i, '');
+      items.push({ id: c.id, n: c.name.full, names, img: c.image.large, aid: m.id, a, altA: [...new Set([raw, m.title.romaji, m.title.english, ...(m.synonyms || [])].filter((x) => x && x !== a))], y: m.seasonYear });
+    }
+    await sleep(900);
+  }
+  if (items.length < 150) throw new Error('only ' + items.length + ' usable characters');
+  await writeJSON(cache, { at: Date.now(), items });
+  return items;
+}
+function pickChars(chars, hist, r) {
+  const out = [], animes = new Set();
+  for (const c of shuffle(chars.filter((x) => !hist.cids.has(x.id)), r)) {
+    if (animes.has(c.aid)) continue;
+    out.push(c); animes.add(c.aid); hist.cids.add(c.id);
+    if (out.length >= 5) break;
+  }
+  return out;
+}
+
 /* ---------- history ---------- */
 async function history() {
   const files = (await fs.readdir(DATA).catch(() => [])).filter((f) => /^\d{4}-\d{2}-\d{2}\.json$/.test(f)).sort().slice(-60);
-  const qs = [], aids = new Set();
+  const qs = [], aids = new Set(), cids = new Set();
   for (const f of files) {
     const d = await readJSON(path.join(DATA, f), null); if (!d) continue;
     (d.prompts || []).forEach((p) => qs.push(p.q));
     (d.songs || []).forEach((s) => s.aid && aids.add(s.aid));
     if (d.clip?.aid) aids.add(d.clip.aid);
+    (d.chars || []).forEach((c) => c.id && cids.add(c.id));
   }
-  return { qs: qs.reverse(), aids };
+  return { qs: qs.reverse(), aids, cids };
 }
 
 /* ---------- one day ---------- */
 async function buildDay(date, pool, hist) {
   const r = rngFrom('rune:' + date);
-  const prompts = await genPrompts(hist.qs, r);
+  const prompts = []; // the Daily Prompts game was replaced by Guess the Character
+  const chars = pickChars(CHARS, hist, r);
 
   const order = shuffle(pool.filter((a) => !hist.aids.has(a.id)), r);
   let themeFails = 0;
@@ -362,19 +403,22 @@ async function buildDay(date, pool, hist) {
   if (!okSongs) log(`WARNING: only ${songs.length}/5 songs found - writing day without songs (site uses its built-in list)`);
   if (!clip) log('WARNING: no clip found - writing day without clip (site uses its built-in list)');
   if (okSongs) for (const s of songs) hist.aids.add(s.aid); if (clip) hist.aids.add(clip.aid); prompts.forEach((p) => hist.qs.unshift(p.q));
-  const out = { date, generated: new Date().toISOString(), model: MOCK ? 'mock' : MODEL, prompts };
+  const out = { date, generated: new Date().toISOString(), model: MOCK ? 'mock' : MODEL, prompts, chars };
   if (okSongs) out.songs = songs;
   if (clip) out.clip = clip;
   return out;
 }
 
 /* ---------- main ---------- */
+let CHARS = [];
 async function main() {
   await fs.mkdir(DATA, { recursive: true });
   const first = opt('date', addDays(isoDay(new Date()), 1));
   const count = Number(opt('days', 1));
   const pool = await loadPool();
   log('anime pool:', pool.length);
+  CHARS = await loadChars();
+  log('character pool:', CHARS.length);
   // autocomplete list: english + romaji + synonyms, de-duplicated
   const names = new Map();
   for (const a of pool) for (const n of [a.name, a.romaji, a.english, ...a.syn]) if (n && !names.has(norm(n))) names.set(norm(n), n);
@@ -395,6 +439,7 @@ async function main() {
       }
       if (n) { await writeJSON(file, have); log(date, 'added YouTube candidates to', n, 'songs'); }
     }
+    if (have && !have.chars?.length && !MOCK) { have.chars = pickChars(CHARS, hist, rngFrom('chars:' + date)); await writeJSON(file, have); log(date, 'added', have.chars.length, 'characters'); }
     if (have && !have.clip && !MOCK) { // existing day without a clip: add only a text-clue clip, keep everything else
       const usedIds = new Set([...(have.songs || []).map((x) => x.aid)]);
       for (const item of shuffle(pool.filter((a) => !hist.aids.has(a.id) && !usedIds.has(a.id)), rngFrom("clip:" + date)).slice(0, 8)) {

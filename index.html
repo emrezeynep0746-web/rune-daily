@@ -295,6 +295,12 @@ h1 .dot{color:var(--accent)}
 .write .lp{animation:stamp .35s cubic-bezier(.2,1.6,.3,1) backwards;animation-delay:inherit;transform-origin:center}
 @keyframes stamp{from{transform:scale(1.8) rotate(-8deg);opacity:0}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}#petals{display:none}}
+.charbox{width:100%;max-width:340px;aspect-ratio:3/4;margin:0 auto 14px;border-radius:18px;overflow:hidden;background:#000;position:relative;border:1px solid var(--line)}
+.charbox img{width:100%;height:100%;object-fit:cover;display:block;transition:filter .5s;transform:scale(1.06)}
+.sugf{position:relative;margin:0 0 12px}.sugf .ac{right:0}
+.sugl{display:block;font-size:12px;letter-spacing:.06em;text-transform:uppercase;opacity:.7;margin:0 0 4px}
+.sugf input{width:100%;box-sizing:border-box;font:inherit;background:var(--panel);color:var(--text);border:1px solid var(--line);border-radius:14px;padding:12px 14px}
+.sugf input:focus{border-color:var(--accent);outline:none}.sugf input:disabled{opacity:.7}
 </style>
 </head>
 <body>
@@ -308,7 +314,7 @@ h1 .dot{color:var(--accent)}
 <aside class="menu" id="menu" aria-label="Main menu">
   <div class="mh"><a class="logo" href="#home" style="padding:0" aria-label="Rune Daily"><svg class="logo-ico" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="18.5" fill="#1a1440" stroke="#2a2350" stroke-width="2"/><circle cx="20" cy="20" r="14" fill="#8f8cff" opacity=".18"/><path d="M25 7.5 A12 12 0 1 0 32.5 24 A9.4 9.4 0 1 1 25 7.5Z" fill="#f0eeff" stroke="#2a2350" stroke-width="1.5" stroke-linejoin="round"/><path d="M6.5 31 Q13 27.5 20 31 L20 36 Q13 32.5 6.5 36Z" fill="#f3e9c8" stroke="#2a2350" stroke-width="1.5" stroke-linejoin="round"/><path d="M33.5 31 Q27 27.5 20 31 L20 36 Q27 32.5 33.5 36Z" fill="#e2d4a8" stroke="#2a2350" stroke-width="1.5" stroke-linejoin="round"/><circle cx="20" cy="25" r="3.4" fill="#8dff6a" opacity=".35"/><circle cx="20" cy="25" r="1.9" fill="#8dff6a"/></svg><span class="logo-txt"><b>RUNE</b><i>DAILY</i></span></a><button class="iconbtn" id="closeBtn" aria-label="Close menu">&times;</button></div>
   <a href="#home" data-v="home">Today</a>
-  <a href="#quiz" data-v="quiz">Daily Prompts</a>
+  <a href="#chars" data-v="chars">Guess the Character</a>
   <a href="#songs" data-v="songs">Song Riddle</a>
   <a href="#clip" data-v="clip">Clip Riddle</a>
   <a href="#crew" data-v="crew">Meet the crew</a>
@@ -422,7 +428,7 @@ function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
 const pk=(g,d)=>g+':'+d;
 const getP=(g,d)=>S.days[pk(g,d)];
 const setP=(g,d,p)=>{S.days[pk(g,d)]=p;save()};
-const NAMES={quiz:'Daily Prompts',songs:'Song Riddle',clip:'Clip Riddle'};
+const NAMES={quiz:'Daily Prompts',chars:'Guess the Character',songs:'Song Riddle',clip:'Clip Riddle'};
 function complete(g,d,p){
   if(p.counted)return; p.counted=true;
   if(d===today()){
@@ -440,7 +446,7 @@ async function loadDay(day){
   if(day in DAYDATA)return DAYDATA[day];
   const iso=new Date(day*DAY_MS).toISOString().slice(0,10);
   try{const r=await fetch('data/'+iso+'.json',{cache:'no-cache'});const j=r.ok?await r.json():null;
-    DAYDATA[day]=j&&(Array.isArray(j.prompts)||Array.isArray(j.songs)||j.clip)?j:null}catch(e){DAYDATA[day]=null}
+    DAYDATA[day]=j&&(Array.isArray(j.prompts)||Array.isArray(j.songs)||Array.isArray(j.chars)||j.clip)?j:null}catch(e){DAYDATA[day]=null}
   return DAYDATA[day];
 }
 let API='';
@@ -482,7 +488,7 @@ function route(){
   closeMenu();
   document.querySelectorAll('#menu a[data-v]').forEach(a=>a.classList.toggle('on',a.dataset.v===v));
   app.replaceChildren();
-  const rid=++routeId,run=()=>{if(rid!==routeId)return;({home:viewHome,quiz:viewQuiz,songs:()=>viewRiddle('songs'),clip:()=>viewRiddle('clip'),archive:viewArchive,crew:viewCrew,faq:viewFaq}[v]||viewHome)();window.scrollTo(0,0)};
+  const rid=++routeId,run=()=>{if(rid!==routeId)return;({home:viewHome,quiz:viewQuiz,chars:viewChars,songs:()=>viewRiddle('songs'),clip:()=>viewRiddle('clip'),archive:viewArchive,crew:viewCrew,faq:viewFaq}[v]||viewHome)();window.scrollTo(0,0)};
   if(['crew','faq'].includes(v))return run();
   Promise.race([Promise.all([loadDay(viewDay),loadAnime(),loadConfig()]),new Promise(r=>setTimeout(r,2500))]).then(run,run);
 }
@@ -710,8 +716,9 @@ function burst(label,pts){
 function gameStatus(g,d){
   const p=getP(g,d);
   if(!p)return {done:false,text:'Not played'};
+  if(g==='chars'){if(!p.v)return {done:false,text:'Not played'};return p.cur>=5?{done:true,text:'Done · '+charsPts(p)+' pts'}:{done:false,text:p.started?'In progress':'Not played'}}
   if(g==='quiz'){if(!p.v2)return {done:false,text:'Not played'};return p.cur>=5?{done:true,text:'Done · '+total(p)+' pts'}:{done:false,text:p.started?'In progress':'Not played'}}
-  if(p.cur>=p.items.length)return {done:true,text:'Done · '+p.items.filter(i=>i.s==='solved').length+'/'+p.items.length};
+  if(p.cur>=p.items.length)return {done:true,text:'Done · '+riddlePts(g,p)+' pts'};
   return {done:false,text:'In progress'};
 }
 function viewHome(){
@@ -720,27 +727,28 @@ function viewHome(){
   const tick=()=>{const left=(d+1)*DAY_MS-Date.now();const t=Math.max(0,Math.floor(left/1000));cd.textContent=[Math.floor(t/3600),Math.floor(t%3600/60),t%60].map(n=>String(n).padStart(2,'0')).join(':')};
   tick();timer=setInterval(tick,1000);
   const cards=[
-    ['quiz','5 prompts · プロンプト','Daily Prompts','Five anime prompts, 25 seconds each. Type an answer. The rarer it is, the more it scores.'],
+    ['chars','5 characters · キャラ','Guess the Character','Five anime characters, no timer. Name the character and the anime. Three tries each.'],
     ['songs','5 songs · ソング','Song Riddle','Name the anime from an opening, ending or insert song. Wrong guesses unlock clues.'],
     ['clip','1 clip · クリップ','Clip Riddle','One scene a day. It gets clearer with every wrong guess.']
   ].map(([g,tag,title,desc])=>{
     const st=gameStatus(g,d);
-    return h('section',{class:'card'},avatar('thorne',{quiz:'neutral',songs:'happy',clip:'wow'}[g]),
+    return h('section',{class:'card'},avatar('thorne',{chars:'neutral',songs:'happy',clip:'wow'}[g]),
       h('div',{class:'row'},h('span',{class:'tag'},tag),h('span',{class:'status'+(st.done?' done':'')},st.text)),
       h('h2',{},title),h('p',{},desc),
       h('div',{},h('button',{class:'btn',onclick:()=>go(g)},st.done?'View result':st.text==='In progress'?'Continue':'Play')));
   });
   const stats=h('section',{class:'stats'},h('h3',{},'Your streaks · ストリーク'),
-    h('div',{class:'stat-grid'},['quiz','songs','clip'].map(g=>{
+    h('div',{class:'stat-grid'},['chars','songs','clip'].map(g=>{
       const s=S.games[g]||{played:0,streak:0,best:0,last:0};
       const live=(s.last===d||s.last===d-1)?s.streak:0;
       return h('div',{class:'stat'},h('div',{class:'g'},NAMES[g]),h('div',{class:'n'},live),h('div',{class:'l'},'day streak · best '+s.best+' · played '+s.played));
     })),
+    h('div',{class:'stat-grid',style:'margin-top:12px'},h('div',{class:'stat'},h('div',{class:'g'},'Points today'),h('div',{class:'n'},dayPts(d)),h('div',{class:'l'},'of '+DAY_MAX+' · '+rankForDay(dayPts(d)))),h('div',{class:'stat'},h('div',{class:'g'},'Total points'),h('div',{class:'n'},lifePts()),h('div',{class:'l'},'all days'))),
     h('p',{class:'note',style:'margin-top:10px'},'Stats are saved in this browser only.'));
-  const names=['quiz','songs','clip'];
+  const names=['chars','songs','clip'];
   const sts=names.map(g=>gameStatus(g,d)),doneN=sts.filter(x=>x.done).length;
   const next=names.find((g,i)=>!sts[i].done);
-  const cta=h('button',{class:'btn bigplay',onclick:()=>go(next||'quiz')},next?(doneN?'Continue':'Play'):'View results',h('small',{},next?'3 games · about 4 min':'All 3 games done'));
+  const cta=h('button',{class:'btn bigplay',onclick:()=>go(next||'chars')},next?(doneN?'Continue':'Play'):'View results',h('small',{},next?'3 games · about 4 min':'All 3 games done'));
   const streakLine=(()=>{const best=Math.max(0,...names.map(g=>{const x=S.games[g];return x&&(x.last===d||x.last===d-1)?x.streak:0}));return best?best+'-day streak going. Keep it alive.':'Start a streak today.'})();
   app.append(
     heroArt(),
@@ -751,10 +759,117 @@ function viewHome(){
         h('div',{class:'countdown'},'Next episode in ',cd)),
       h('div',{class:'right'},h('div',{class:'label'},"Tonight's Ledger"),cta,
         h('div',{class:'dots'},names.map((_,i)=>h('i',{class:sts[i].done?'on':''})),h('span',{},doneN+'/3 games done')),
-        h('div',{class:'note'},streakLine))),
+        h('div',{class:'note'},streakLine),h('div',{class:'note'},'Today: '+dayPts(d)+' / '+DAY_MAX+' pts · '+rankForDay(dayPts(d))))),
     h('div',{class:'cards',style:'margin-top:16px'},cards),stats);
 }
 
+/* ============ points (one system for every game) ============ */
+const CH_PTS=[50,35,20],SONG_PTS=[100,70,50,30,15],CLIP_PTS=[500,350,250,150,75],DAY_MAX=1500;
+const riddlePts=(g,p)=>(p&&p.items||[]).reduce((s,st)=>s+(st.s==='solved'?((g==='clip'?CLIP_PTS:SONG_PTS)[st.g.length-1]||0):0),0);
+const charsPts=p=>(p&&p.r||[]).reduce((s,r)=>s+(r.n?CH_PTS[r.n-1]||0:0)+(r.a?CH_PTS[r.a-1]||0:0),0);
+const gamePts=(g,d)=>{const p=getP(g,d);return !p?0:g==='chars'?charsPts(p):riddlePts(g,p)};
+const dayPts=d=>gamePts('chars',d)+gamePts('songs',d)+gamePts('clip',d);
+const lifePts=()=>{let t=0;for(const k of Object.keys(S.days)){const i=k.indexOf(':'),g=k.slice(0,i);if(g==='chars'||g==='songs'||g==='clip')t+=gamePts(g,Number(k.slice(i+1)))}return t};
+const rankForDay=t=>t>=1200?'Legend':t>=900?'Sensei':t>=600?'Senpai':t>=300?'Casual Otaku':'Rookie Fan';
+
+/* ============ Guess the Character ============ */
+const charItems=day=>{const dd=DAYDATA[day];return dd&&dd.chars&&dd.chars.length>=5?dd.chars.slice(0,5):null};
+const CH_BLUR=[22,12,5],CH_MAX=3;
+function nameHit(ch,txt){const n=nn(txt);if(!n)return false;const names=(ch.names||[ch.n]).map(nn);return names.includes(n)||!!findAns([{names}],n)}
+function animeHit(ch,txt){const n=nn(txt);if(!n)return false;const names=[ch.a,...(ch.altA||[])].map(nn);return names.includes(n)||!!findAns([{names}],n)}
+function suggestField(kind,placeholder,label){
+  const input=h('input',{type:'text',placeholder,autocomplete:'off',spellcheck:'false','aria-label':label,maxlength:'60'});
+  const list=h('ul',{class:'ac',role:'listbox',hidden:true});
+  let sug=[],sel=-1,seq=0,deb=null;
+  const render=()=>{list.replaceChildren(...sug.map((m,i)=>h('li',{role:'option','aria-selected':String(i===sel),onmousedown:e=>{e.preventDefault();input.value=m;sug=[];render()}},m)));list.hidden=!sug.length};
+  input.addEventListener('input',()=>{
+    clearTimeout(deb);const q=input.value.trim();sel=-1;
+    if(!q){sug=[];return render()}
+    deb=setTimeout(async()=>{const my=++seq;try{const r=await aniSuggest(q,kind);if(my===seq&&document.activeElement===input){sug=r;render()}}catch(e){}},220);
+  });
+  input.addEventListener('keydown',e=>{
+    if(!sug.length)return;
+    if(e.key==='ArrowDown'){e.preventDefault();sel=(sel+1)%sug.length;render()}
+    else if(e.key==='ArrowUp'){e.preventDefault();sel=(sel-1+sug.length)%sug.length;render()}
+    else if(e.key==='Enter'&&sel>=0){e.preventDefault();e.stopPropagation();input.value=sug[sel];sug=[];sel=-1;render()}
+    else if(e.key==='Escape'){sug=[];render()}
+  });
+  input.addEventListener('blur',()=>setTimeout(()=>{sug=[];render()},150));
+  const box=h('div',{class:'sugf'},h('label',{class:'sugl'},label),input,list);
+  return {box,input};
+}
+function viewChars(){
+  const day=viewDay,items=charItems(day);
+  if(!items){
+    app.append(head('chars',day,''),h('section',{class:'card'},h('h2',{},'Not ready yet'),h('p',{},'The characters for this day are being prepared. Try again in a few minutes, or play the songs first.'),h('div',{},h('button',{class:'btn',onclick:()=>go('songs',day)},'Song Riddle'))));
+    return;
+  }
+  let p=getP('chars',day);
+  if(!p||!p.v)p={v:1,r:items.map(()=>({n:0,a:0,att:0,done:false,g:[]})),cur:0,started:false};
+  const draw=()=>{
+    app.replaceChildren();
+    if(p.cur>=5)return charsResult(day,items,p);
+    if(!p.started){
+      app.append(head('chars',day,'5 characters'),h('section',{class:'card'},
+        h('h2',{},'How it works'),
+        h('p',{},'Five characters, no timer. Each photo starts blurry. Name the character and the anime they are from. You get three tries per character and the photo gets clearer after each miss.'),
+        h('div',{class:'stat-grid'},[['Name','up to 50'],['Anime','up to 50'],['Per character','up to 100']].map(([a,b])=>h('div',{class:'stat'},h('div',{class:'g'},a),h('div',{class:'n'},b.replace('up to ','')),h('div',{class:'l'},'points, fewer after each miss')))),
+        h('div',{},h('button',{class:'btn',onclick:()=>{p.started=true;setP('chars',day,p);draw()}},'Start'))));
+      return;
+    }
+    const ch=items[p.cur],st=p.r[p.cur],done=st.done,att=st.att;
+    app.append(head('chars',day,'Character '+(p.cur+1)+' / 5'));
+    app.append(h('div',{class:'bar'},[0,1,2,3,4].map(i=>{const r=p.r[i];return h('i',{class:r.done?((r.n&&r.a)?'ok':(r.n||r.a)?'cur':'bad'):i===p.cur?'cur':''})})));
+    app.append(vn('thorne','Thorne',done?((st.n&&st.a)?'Yatta! Both right!':(st.n||st.a)?'Half right. Not bad!':'So close… next time!'):'Who is this? And where are they from?',done?((st.n&&st.a)?'happy':'neutral'):'neutral'));
+    const blur=done?0:CH_BLUR[Math.min(att,2)];
+    const img=h('img',{src:ch.img,alt:done?ch.n:'Mystery character',referrerpolicy:'no-referrer',draggable:'false'});
+    img.style.filter=blur?'blur('+blur+'px)':'none';
+    app.append(h('div',{class:'charbox'},img));
+    // hints unlock after misses
+    const hints=[()=>'Anime year: '+ch.y,()=>'The name starts with “'+ch.n[0]+'”'];
+    const ul=h('ul',{class:'clues'});
+    hints.forEach((f,i)=>ul.append(h('li',{class:(i<att||done)?'':'locked'},(i<att||done)?f():'Hint locked · unlocks after a miss')));
+    app.append(ul);
+    if(st.g.length)app.append(h('div',{class:'guesses'},st.g.map(x=>h('span',{class:'chip'},x))));
+    if(!done){
+      app.append(h('p',{class:'note',style:'margin:0 0 10px'},'Try '+(att+1)+' of '+CH_MAX));
+      const nf=suggestField('c','Character name…','Character'),af=suggestField('m','Anime title…','Anime');
+      if(st.n){nf.input.value=ch.n;nf.input.disabled=true}
+      if(st.a){af.input.value=ch.a;af.input.disabled=true}
+      const msg=h('p',{class:'msg','aria-live':'polite'});
+      const submit=()=>{
+        const nv=nf.input.value.trim(),av=af.input.value.trim();
+        if(!(st.n?'x':nv)&&!(st.a?'x':av)){msg.textContent='Type a name or an anime first.';return}
+        st.att++;
+        const tag=[];
+        if(!st.n&&nv){if(nameHit(ch,nv))st.n=st.att;else tag.push('✗ '+nv)}
+        if(!st.a&&av){if(animeHit(ch,av))st.a=st.att;else tag.push('✗ '+av)}
+        if(!st.n&&!nv&&!st.a&&!av){}
+        tag.forEach(t=>st.g.push(t));
+        if((st.n&&st.a)||st.att>=CH_MAX)st.done=true;
+        setP('chars',day,p);draw();
+      };
+      [nf.input,af.input].forEach(i=>i.addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.defaultPrevented){e.preventDefault();submit()}}));
+      app.append(nf.box,af.box,msg,h('div',{class:'actions'},h('button',{class:'btn',onclick:submit},'Guess'),h('button',{class:'btn ghost',onclick:()=>{st.done=true;setP('chars',day,p);draw()}},'Give up')));
+    }else{
+      const pts=(st.n?CH_PTS[st.n-1]||0:0)+(st.a?CH_PTS[st.a-1]||0:0);
+      app.append(h('div',{class:'reveal'+(pts>=100?' hit':pts>0?'':' fail')},
+        h('div',{class:'eyebrow'},'It was'),h('div',{class:'big'},ch.n),h('div',{class:'note'},ch.a+' · '+ch.y),
+        h('div',{class:'note'},'Name '+(st.n?'✓ +'+CH_PTS[st.n-1]:'✗ +0')+' · Anime '+(st.a?'✓ +'+CH_PTS[st.a-1]:'✗ +0')+' · '+pts+' pts')));
+      app.append(h('div',{class:'actions'},h('button',{class:'btn',onclick:()=>{p.cur++;if(p.cur>=5)complete('chars',day,p);else setP('chars',day,p);draw()}},p.cur===4?'See result':'Next character')));
+    }
+  };
+  draw();
+}
+function charsResult(day,items,p){
+  const t=charsPts(p);
+  const sq=p.r.map(r=>(r.n?'🟩':'🟥')+(r.a?'🟩':'🟥')).join(' ');
+  const share='Rune Daily Characters EP. '+edition(day)+'\n'+sq+'\n'+t+' pts · '+rankFor(t);
+  app.append(head('chars',day,'Finished'),resultBlock(t+' pts',['Rank: '+rankFor(t)+'. Today overall: '+dayPts(day)+' / '+DAY_MAX+' pts.','Come back tomorrow for five new characters.'],share,day,t/500));
+  app.append(h('div',{class:'ledger',role:'group','aria-label':"Thorne's ledger with your scores"},h('div',{class:'lhead'},"Thorne's Ledger · EP. "+edition(day)),
+    ...items.map((c,i)=>{const r=p.r[i],pts=(r.n?CH_PTS[r.n-1]||0:0)+(r.a?CH_PTS[r.a-1]||0:0);return h('div',{class:'lrow'},h('span',{class:'lt'},(i+1)+'. '+c.n),h('b',{class:'lp'},'+'+pts))}),
+    h('div',{class:'lrow ltotal'},h('span',{class:'lt'},'Total'),h('b',{class:'lp'},String(t)))));
+}
 /* ============ prompts (daily quiz) ============ */
 const TIERS={10:['COMMON','🟦'],30:['UNCOMMON','🟩'],60:['RARE','🟪'],100:['LEGENDARY','🟨']};
 const SECS=25;
@@ -775,13 +890,14 @@ function head(g,day,extra){
 }
 // Name suggestions while typing (AniList search: characters and anime titles). Free typing still works.
 const sugCache=new Map();
-async function aniSuggest(q){
-  if(sugCache.has(q))return sugCache.get(q);
+async function aniSuggest(q,kind){
+  const ck=(kind||'')+'|'+q;
+  if(sugCache.has(ck))return sugCache.get(ck);
   const r=await fetch('https://graphql.anilist.co',{method:'POST',headers:{'content-type':'application/json',accept:'application/json'},body:JSON.stringify({query:'query($s:String){c:Page(perPage:10){characters(search:$s,sort:SEARCH_MATCH){name{full}}} m:Page(perPage:6){media(search:$s,type:ANIME,sort:SEARCH_MATCH){title{romaji english}}}}',variables:{s:q}}),signal:AbortSignal.timeout(4000)});
   const d=(await r.json()).data;
-  const names=[...d.c.characters.map(x=>x.name.full),...d.m.media.map(x=>x.title.english||x.title.romaji)].filter(Boolean);
+  const names=[...(kind==='m'?[]:d.c.characters.map(x=>x.name.full)),...(kind==='c'?[]:d.m.media.map(x=>x.title.english||x.title.romaji))].filter(Boolean);
   const nq=norm(q),ok=names.filter(t=>norm(t).split(' ').some(w=>w.startsWith(nq))||norm(t).startsWith(nq));
-  const out=[...new Set(ok)].slice(0,7);sugCache.set(q,out);return out;
+  const out=[...new Set(ok)].slice(0,7);sugCache.set(ck,out);return out;
 }
 // Exact match first, then forgiving matches: a whole-word part of a longer answer ("luffy" for "Monkey D. Luffy") or a small typo.
 function lev(a,b){const m=a.length,n=b.length;if(Math.abs(m-n)>2)return 9;let prev=Array.from({length:n+1},(_,j)=>j);for(let i=1;i<=m;i++){const cur=[i];for(let j=1;j<=n;j++)cur[j]=Math.min(prev[j]+1,cur[j-1]+1,prev[j-1]+(a[i-1]===b[j-1]?0:1));prev=cur}return prev[n]}
@@ -1095,7 +1211,7 @@ function viewRiddle(g){
     }else{
       const ok=st.s==='solved',s=it.song;
       app.append(h('div',{class:'reveal'+(ok?'':' fail')},
-        h('div',{class:'eyebrow'},ok?'Correct in '+st.g.length+(st.g.length===1?' guess':' guesses'):'It was'),
+        h('div',{class:'eyebrow'},ok?'Correct in '+st.g.length+(st.g.length===1?' guess':' guesses')+' · +'+((it.clip?CLIP_PTS:SONG_PTS)[st.g.length-1]||0)+' pts':'It was'),
         h('div',{class:'big'},it.a),
         s?h('div',{class:'note'},'“'+s.t+'” by '+s.by+' · '+s.type+' · '+s.y):null));
       app.append(h('div',{class:'actions'},h('button',{class:'btn',onclick:()=>{p.cur++;if(p.cur>=n)complete(g,day,p);else setP(g,day,p);draw()}},p.cur===n-1?'See result':'Next song')));
@@ -1109,8 +1225,9 @@ function squares(st){
 }
 function riddleResult(g,day,items,p){
   const solved=p.items.filter(i=>i.s==='solved').length,n=items.length;
-  const share='Rune Daily '+(g==='songs'?'Songs':'Clip')+' EP. '+edition(day)+'\n'+p.items.map((st,i)=>(n>1?(i+1)+'. ':'')+squares(st)).join('\n')+'\n'+solved+'/'+n;
-  app.append(head(g,day,'Finished'),resultBlock(solved+'/'+n,[solved===n?'Perfect run.':'Come back tomorrow for new ones.'],share,day,solved/n));
+  const pts=riddlePts(g,p),max=g==='clip'?CLIP_PTS[0]:SONG_PTS[0]*n;
+  const share='Rune Daily '+(g==='songs'?'Songs':'Clip')+' EP. '+edition(day)+'\n'+p.items.map((st,i)=>(n>1?(i+1)+'. ':'')+squares(st)).join('\n')+'\n'+solved+'/'+n+' · '+pts+' pts';
+  app.append(head(g,day,'Finished'),resultBlock(pts+' pts',[solved+'/'+n+' solved. Today: '+dayPts(day)+' / '+DAY_MAX+' pts.',solved===n?'Perfect run.':'Come back tomorrow for new ones.'],share,day,pts/max));
 }
 
 
@@ -1132,9 +1249,9 @@ function viewArchive(){
     const day=d-k;if(day<LAUNCH)break;
     rows.push(h('div',{class:'arow'},
       h('div',{class:'d'},k===0?'Today':fmtDay(day),h('small',{},'EP. '+edition(day))),
-      h('div',{class:'b'},['quiz','songs','clip'].map(g=>{
+      h('div',{class:'b'},['chars','songs','clip'].map(g=>{
         const st=gameStatus(g,day);
-        return h('button',{class:'btn '+(st.done?'ghost':''),onclick:()=>go(g,day)},(st.done?'✓ ':'')+({quiz:'Prompts',songs:'Songs',clip:'Clip'}[g]));
+        return h('button',{class:'btn '+(st.done?'ghost':''),onclick:()=>go(g,day)},(st.done?'✓ ':'')+({chars:'Characters',songs:'Songs',clip:'Clip'}[g]));
       }))));
   }
   app.append(h('div',{class:'hero'},h('div',{class:'eyebrow'},'Archive'),h('h1',{},'Past games'),h('p',{class:'lead'},'Missed a day? Play it here. Archive games do not count toward your streak.')),h('div',{class:'archive'},rows));
@@ -1144,7 +1261,7 @@ function viewFaq(){
   app.append(h('div',{class:'hero'},h('div',{class:'eyebrow'},'FAQ'),h('h1',{},'Questions')),
     h('div',{class:'faq'},
       q('When do new games appear?','Every day at 00:00 UTC. Everyone gets the same prompts, songs and clip.'),
-      q('How does scoring work in Daily Prompts?','Common answers score 10 points, uncommon 30, rare 60 and legendary 100. Answers we do not have listed score 10. Max is 500.'),
+      q('How does scoring work?','Every game is worth up to 500 points, so a perfect day is 1500. Characters: name and anime are worth 50 points each, less with every extra try. Songs: up to 100 points per song, fewer for each wrong guess. Clip: up to 500 points, fewer for each wrong guess.'),
       q('How do the riddles work?','Pick the anime from the search list. Each wrong guess unlocks a clue or makes the clip clearer. You have five guesses per riddle.'),
       q('Why can\'t I hear the songs?','Audio plays from official YouTube embeds. Some videos block embedding, and some songs may not have audio added yet.'),
       q('Where are my streaks saved?','In this browser only. Clearing site data resets them.'),
