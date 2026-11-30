@@ -773,6 +773,17 @@ function head(g,day,extra){
     day!==today()?h('button',{class:'back',onclick:()=>go('archive')},'← Back to archive'):null,
     h('div',{class:'gamehead'},h('div',{},h('div',{class:'eyebrow'},'EP. '+edition(day)+' · '+fmtDay(day)),h('h1',{style:'font-size:30px;margin-top:4px'},NAMES[g])),h('div',{class:'meta'},extra||'')));
 }
+// Exact match first, then forgiving matches: a whole-word part of a longer answer ("luffy" for "Monkey D. Luffy") or a small typo.
+function lev(a,b){const m=a.length,n=b.length;if(Math.abs(m-n)>2)return 9;let prev=Array.from({length:n+1},(_,j)=>j);for(let i=1;i<=m;i++){const cur=[i];for(let j=1;j<=n;j++)cur[j]=Math.min(prev[j]+1,cur[j-1]+1,prev[j-1]+(a[i-1]===b[j-1]?0:1));prev=cur}return prev[n]}
+function findAns(ans,n){
+  if(!n||n.length<2)return null;
+  let hit=ans.find(a=>a.names.includes(n));if(hit)return hit;
+  if(n.length>=4){
+    hit=ans.find(a=>a.names.some(x=>(' '+x+' ').includes(' '+n+' ')||(' '+n+' ').includes(' '+x+' ')&&x.length>=5));if(hit)return hit;
+    hit=ans.find(a=>a.names.some(x=>x.length>=5&&lev(n,x)<=(x.length>=9?2:1)));if(hit)return hit;
+  }
+  return null;
+}
 function viewQuiz(){
   const day=viewDay,items=promptItems(day);
   let p=getP('quiz',day);
@@ -783,7 +794,7 @@ function viewQuiz(){
     if(!p.started&&!p.r.length){
       app.append(head('quiz',day,'5 prompts'),h('section',{class:'card'},
         h('h2',{},'How it works'),
-        h('p',{},'You get five prompts. Type an answer for each one before the '+SECS+'-second timer runs out. Obvious answers barely score. Rare answers score big.'),
+        h('p',{},'You get five prompts. Type an answer for each one before the '+SECS+'-second timer runs out. Obvious answers barely score. Rare answers score big. Answers that are not on our list score 0.'),
         h('div',{class:'stat-grid'},Object.entries(TIERS).map(([pts,[l]])=>h('div',{class:'stat'},h('div',{class:'g'},l),h('div',{class:'n'},pts),h('div',{class:'l'},'points')))),
         h('div',{},h('button',{class:'btn',onclick:()=>{p.started=true;setP('quiz',day,p);draw()}},'Start'))));
       return;
@@ -800,8 +811,8 @@ function viewQuiz(){
       const submit=async()=>{
         if(done)return;done=true;clearInterval(timer);
         const txt=input.value.trim(),n=nn(txt);
-        const hit=n?it.ans.find(a=>a.names.includes(n)):null;
-        let rec=!n?{t:'',p:0,m:'miss'}:hit?{t:txt,p:hit.p,l:hit.label,m:'hit'}:{t:txt,p:10,m:'unlisted'};
+        const hit=findAns(it.ans,n);
+        let rec=!n?{t:'',p:0,m:'miss'}:hit?{t:txt,p:hit.p,l:hit.label,m:'hit'}:{t:txt,p:0,m:'unlisted'};
         if(hit){
           input.disabled=true;btn.disabled=true;
           const live=await rarity(day,p.cur,hit.label);
@@ -829,7 +840,7 @@ function viewQuiz(){
       app.append(vn('thorne','Thorne',REACT[tier],REACTX[tier]),h('div',{class:'reveal'+(r.p>=30?'':' fail')+(r.p>=60?' hit':'')},
         burst(tier,r.p),
         h('div',{class:'big'},r.t||'Time ran out'),
-        r.m==='unlisted'?h('div',{class:'note'},'Not on our list, so it scores the base 10 points.'):null,
+        r.m==='unlisted'?h('div',{class:'note'},'Not on our list, so it scores 0 points. The list grows every day.'):null,
         r.share!=null?h('div',{class:'note'},(r.share*100<1?'<1':Math.round(r.share*100))+'% of today\'s players gave this answer'+(r.total<MIN_PLAYERS?' (early estimate: points use our own rarity guess until '+MIN_PLAYERS+' players have played)':'')):null,
         better.length?h('div',{class:'note'},'Rarer answers: '+better.join(', ')):null));
       app.append(ledger(day,p,'last'));
