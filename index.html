@@ -993,7 +993,7 @@ function viewRiddle(g){
     }
     if(!it.clip&&it.audio){aud=h('audio',{src:it.audio,preload:'none'})}
     if(it.yt&&!it.clip){
-      const blur=done?0:[30,22,14,7,0][Math.min(wrong,4)];
+      const blur=done?0:[30,22,15,10,7][Math.min(wrong,4)];
       const mount=h('div',{style:'position:absolute;inset:0'});
       const wrap=h('div',{style:'position:absolute;inset:0;transform:scale(1.45);transition:filter .5s;filter:'+(blur?'blur('+blur+'px) saturate(.8)':'none')},mount);
       ytBox=h('div',{class:'ytbox'},wrap);media.append(ytBox);
