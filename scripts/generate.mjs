@@ -167,14 +167,14 @@ async function itunesPreview(title, artist) {
 // YouTube (optional): finds an embeddable video for a song so the Song Riddle can show the opening itself.
 async function youtubeVideo(item, t) {
   const key = process.env.YOUTUBE_API_KEY;
-  if (!key) return null;
+  if (!key) return [];
   const q = `${item.name} ${t.type === 'ED' ? 'ending' : 'opening'} ${t.title} ${t.artist || ''} creditless`;
   let j;
-  try { j = await fetchJSON(`https://www.googleapis.com/youtube/v3/search?part=snippet&type=video&videoEmbeddable=true&videoSyndicated=true&maxResults=6&q=${encodeURIComponent(q)}&key=${key}`, {}, 2); }
-  catch (e) { log('YouTube search failed -', e.message); return null; }
+  try { j = await fetchJSON(`https://www.googleapis.com/youtube/v3/search?part=snippet&type=video&videoEmbeddable=true&videoSyndicated=true&maxResults=10&q=${encodeURIComponent(q)}&key=${key}`, {}, 2); }
+  catch (e) { log('YouTube search failed -', e.message); return []; }
   const want = norm(item.name).split(' ').filter((w) => w.length > 2);
-  const hit = (j.items || []).find((v) => { const n = norm(v.snippet.title + ' ' + v.snippet.channelTitle); return want.some((w) => n.includes(w)) && !/reaction|cover|lyrics?|full ver|1 hour|loop/i.test(v.snippet.title); });
-  return hit ? hit.id.videoId : null;
+  // Some owners still block embedding (player error 150), so keep several candidates; the site tries them in order.
+  return (j.items || []).filter((v) => { const n = norm(v.snippet.title + ' ' + v.snippet.channelTitle); return want.some((w) => n.includes(w)) && !/reaction|cover|lyrics?|full ver|1 hour|loop/i.test(v.snippet.title); }).map((v) => v.id.videoId).slice(0, 6);
 }
 
 async function fallbackSongs(order, r, used, songs, need) {
@@ -198,7 +198,7 @@ async function fallbackSongs(order, r, used, songs, need) {
         t: t.title, by: t.artist, type: t.type, y: item.year, st: item.studio || 'Unknown studio', ge: item.genres.join(' / ') || 'Anime',
         audio: pv.audio, video: '', s: 0, e: 20,
       });
-      const yt = await youtubeVideo(item, t); if (yt) { songs[songs.length - 1].yt = yt; songs[songs.length - 1].s = 25; songs[songs.length - 1].e = 45; }
+      const yts = await youtubeVideo(item, t), yt = yts[0]; if (yt) { Object.assign(songs[songs.length - 1], { yt, ytAlt: yts.slice(1), s: 25, e: 45 }); }
       used.add(item.id); log('song (preview' + (yt ? ' + YouTube' : '') + '):', item.name, '-', t.title);
       break;
     }
@@ -385,15 +385,15 @@ async function main() {
   for (let i = 0; i < count; i++) {
     const date = addDays(first, i), file = path.join(DATA, date + '.json');
     const have = !FORCE && (await readJSON(file, null));
-    if (have && process.env.YOUTUBE_API_KEY && !MOCK && (have.songs || []).some((x) => !x.yt && !x.video)) { // existing day: add YouTube videos to its songs
+    if (have && process.env.YOUTUBE_API_KEY && !MOCK && (have.songs || []).some((x) => !x.video && !x.ytAlt)) { // existing day: add/refresh YouTube candidates
       let n = 0;
       for (const sg of have.songs) {
-        if (sg.yt || sg.video) continue;
-        const yt = await youtubeVideo({ name: sg.a }, { type: sg.type, title: sg.t, artist: sg.by });
-        if (yt) { sg.yt = yt; sg.s = 25; sg.e = 45; n++; }
+        if (sg.video || sg.ytAlt) continue;
+        const yts = await youtubeVideo({ name: sg.a }, { type: sg.type, title: sg.t, artist: sg.by });
+        if (yts.length) { Object.assign(sg, { yt: yts[0], ytAlt: yts.slice(1), s: 25, e: 45 }); n++; }
         await sleep(300);
       }
-      if (n) { await writeJSON(file, have); log(date, 'added YouTube video to', n, 'songs'); }
+      if (n) { await writeJSON(file, have); log(date, 'added YouTube candidates to', n, 'songs'); }
     }
     if (have && !have.clip && !MOCK) { // existing day without a clip: add only a text-clue clip, keep everything else
       const usedIds = new Set([...(have.songs || []).map((x) => x.aid)]);

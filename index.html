@@ -931,7 +931,7 @@ function guessBox(used,onGuess){
 const MAX=5;
 function riddleItems(g,day){
   const dd=DAYDATA[day];
-  if(g==='songs'&&dd&&dd.songs&&dd.songs.length>=5)return dd.songs.slice(0,5).map(s=>({a:s.a,alt:s.alt||[],label:s.type,song:s,yt:s.yt||'',audio:s.audio||'',video:s.video||'',s:s.s,e:s.e,
+  if(g==='songs'&&dd&&dd.songs&&dd.songs.length>=5)return dd.songs.slice(0,5).map(s=>({a:s.a,alt:s.alt||[],label:s.type,song:s,yt:s.yt||'',ytAlt:s.ytAlt||[],audio:s.audio||'',video:s.video||'',s:s.s,e:s.e,
       clues:['Genre: '+s.ge,'Year: '+s.y,'Studio: '+s.st,'Artist: '+s.by]}));
   if(g==='clip'&&dd&&dd.clip){const c=dd.clip;return [{a:c.a,alt:c.alt||[],label:'Clip',yt:c.yt||'',video:c.video||'',s:c.s,e:c.e,clues:c.clues,clip:true}]}
   if(g==='songs')return [0,1,2,3,4].map(i=>{
@@ -980,7 +980,7 @@ function viewRiddle(g){
       const box=h('div',{class:'ytbox'},frame);
       media.append(box);
     }
-    let aud=null,on=false,ytp=null,ytFailed=false,ytPlaying=false,ytBox=null,ytWhy='',ytState=-9,startAud=()=>{},ytFail=()=>{};
+    let aud=null,on=false,ytp=null,ytFailed=false,ytPlaying=false,ytBox=null,ytWhy='',ytState=-9,ytIdx=0,startAud=()=>{},ytFail=()=>{};
     if(!it.yt&&it.clip&&it.video){
       const blur=done?0:[26,18,11,5,0][Math.min(wrong,4)];
       const vid=h('video',{src:it.video,playsinline:true,loop:true,preload:'auto','aria-label':'Clip'});
@@ -998,7 +998,7 @@ function viewRiddle(g){
       const wrap=h('div',{style:'position:absolute;inset:0;transition:filter .5s;filter:'+(blur?'blur('+blur+'px) saturate(.8)':'none')},mount);
       ytBox=h('div',{class:'ytbox'},wrap);media.append(ytBox);
       ytFail=why=>{ytFailed=true;try{console.warn('YouTube fallback:',why)}catch(e){}ytWhy=why||'';if(ytBox)ytBox.classList.add('hidden');if(on&&aud)startAud()};
-      loadYT().then(()=>{ytp=new YT.Player(mount,{videoId:it.yt,playerVars:{controls:0,disablekb:1,modestbranding:1,rel:0,playsinline:1,iv_load_policy:3,fs:0,start:it.s||0,end:it.e||undefined,origin:location.origin},events:{onError:e=>ytFail('error '+e.data),onStateChange:e=>{ytState=e.data;ytPlaying=e.data===1}}})}).catch(e=>ytFail(String(e&&e.message||e)));
+      loadYT().then(()=>{ytp=new YT.Player(mount,{videoId:it.yt,playerVars:{controls:0,disablekb:1,modestbranding:1,rel:0,playsinline:1,iv_load_policy:3,fs:0,start:it.s||0,end:it.e||undefined,origin:location.origin},events:{onError:e=>{const list=[it.yt,...(it.ytAlt||[])];if(ytIdx+1<list.length&&ytp&&ytp.cueVideoById){ytIdx++;const o={videoId:list[ytIdx],startSeconds:it.s||0,endSeconds:it.e||undefined};if(on)ytp.loadVideoById(o);else ytp.cueVideoById(o)}else ytFail('error '+e.data+' (tried '+(ytIdx+1)+')')},onStateChange:e=>{ytState=e.data;ytPlaying=e.data===1}}})}).catch(e=>ytFail(String(e&&e.message||e)));
     }
     if(!it.clip){
       const play=h('button',{class:'play','aria-label':'Play snippet',disabled:!(it.yt||aud)},'▶');
