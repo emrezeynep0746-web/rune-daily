@@ -377,8 +377,9 @@
    "ge": "Drama / Mystery",
    "audio": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/bc/d2/4a/bcd24af7-d6c0-283b-03e1-3cbfcaeecd82/mzaf_10972252958779046157.plus.aac.p.m4a",
    "video": "",
-   "s": 0,
-   "e": 20
+   "s": 25,
+   "e": 45,
+   "yt": "g1ARRcK4LVs"
   },
   {
    "aid": 99263,
@@ -394,8 +395,9 @@
    "ge": "Action / Adventure",
    "audio": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/32/97/f7/3297f787-07bd-82a2-c8d6-36058305de65/mzaf_5879924883985778216.plus.aac.p.m4a",
    "video": "",
-   "s": 0,
-   "e": 20
+   "s": 25,
+   "e": 45,
+   "yt": "Plo0RvICDDI"
   },
   {
    "aid": 171018,
@@ -412,8 +414,9 @@
    "ge": "Action / Comedy",
    "audio": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/de/3c/55/de3c5508-301a-2aae-a8e6-069a1e2edb04/mzaf_14245211407965810210.plus.aac.p.m4a",
    "video": "",
-   "s": 0,
-   "e": 20
+   "s": 25,
+   "e": 45,
+   "yt": "a4na2opArGY"
   },
   {
    "aid": 1210,
@@ -432,8 +435,9 @@
    "ge": "Comedy / Drama",
    "audio": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/e6/32/35/e6323538-72f5-fe0a-dd31-d49e0222f725/mzaf_9380028112350804806.plus.aac.p.m4a",
    "video": "",
-   "s": 0,
-   "e": 20
+   "s": 25,
+   "e": 45,
+   "yt": "MCF4skkxTso"
   },
   {
    "aid": 269,
@@ -449,8 +453,9 @@
    "ge": "Action / Adventure",
    "audio": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/15/1d/68/151d6865-cfcd-8763-ceef-d21d02499f12/mzaf_2400936301138394563.plus.aac.p.m4a",
    "video": "",
-   "s": 0,
-   "e": 20
+   "s": 25,
+   "e": 45,
+   "yt": "iqCu1cnJTjU"
   }
  ],
  "clip": {
