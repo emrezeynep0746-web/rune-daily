@@ -459,7 +459,7 @@ async function rarity(day,i,key){
     if(!r.ok)return null;const j=await r.json();
     if(!(j.total>0))return null;
     const share=j.count/j.total;
-    return {total:j.total,share,p:j.total>=MIN_PLAYERS?tierFromShare(share):null};
+    return {total:j.total,count:j.count,share,p:j.total>=MIN_PLAYERS?tierFromShare(share):null};
   }catch(e){return null}
 }
 async function loadAnime(){
@@ -773,6 +773,16 @@ function head(g,day,extra){
     day!==today()?h('button',{class:'back',onclick:()=>go('archive')},'← Back to archive'):null,
     h('div',{class:'gamehead'},h('div',{},h('div',{class:'eyebrow'},'EP. '+edition(day)+' · '+fmtDay(day)),h('h1',{style:'font-size:30px;margin-top:4px'},NAMES[g])),h('div',{class:'meta'},extra||'')));
 }
+// Name suggestions while typing (AniList search: characters and anime titles). Free typing still works.
+const sugCache=new Map();
+async function aniSuggest(q){
+  if(sugCache.has(q))return sugCache.get(q);
+  const r=await fetch('https://graphql.anilist.co',{method:'POST',headers:{'content-type':'application/json',accept:'application/json'},body:JSON.stringify({query:'query($s:String){c:Page(perPage:10){characters(search:$s,sort:SEARCH_MATCH){name{full}}} m:Page(perPage:6){media(search:$s,type:ANIME,sort:SEARCH_MATCH){title{romaji english}}}}',variables:{s:q}}),signal:AbortSignal.timeout(4000)});
+  const d=(await r.json()).data;
+  const names=[...d.c.characters.map(x=>x.name.full),...d.m.media.map(x=>x.title.english||x.title.romaji)].filter(Boolean);
+  const nq=norm(q),ok=names.filter(t=>norm(t).split(' ').some(w=>w.startsWith(nq))||norm(t).startsWith(nq));
+  const out=[...new Set(ok)].slice(0,7);sugCache.set(q,out);return out;
+}
 // Exact match first, then forgiving matches: a whole-word part of a longer answer ("luffy" for "Monkey D. Luffy") or a small typo.
 function lev(a,b){const m=a.length,n=b.length;if(Math.abs(m-n)>2)return 9;let prev=Array.from({length:n+1},(_,j)=>j);for(let i=1;i<=m;i++){const cur=[i];for(let j=1;j<=n;j++)cur[j]=Math.min(prev[j]+1,cur[j-1]+1,prev[j-1]+(a[i-1]===b[j-1]?0:1));prev=cur}return prev[n]}
 function findAns(ans,n){
@@ -794,7 +804,7 @@ function viewQuiz(){
     if(!p.started&&!p.r.length){
       app.append(head('quiz',day,'5 prompts'),h('section',{class:'card'},
         h('h2',{},'How it works'),
-        h('p',{},'You get five prompts. Type an answer for each one before the '+SECS+'-second timer runs out. Obvious answers barely score. Rare answers score big. Answers that are not on our list score 0.'),
+        h('p',{},'You get five prompts. Type an answer for each one before the '+SECS+'-second timer runs out. Obvious answers barely score. Rare answers score big. Real names that are not on our list score 10, and more once other players agree. Made-up answers score 0.'),
         h('div',{class:'stat-grid'},Object.entries(TIERS).map(([pts,[l]])=>h('div',{class:'stat'},h('div',{class:'g'},l),h('div',{class:'n'},pts),h('div',{class:'l'},'points')))),
         h('div',{},h('button',{class:'btn',onclick:()=>{p.started=true;setP('quiz',day,p);draw()}},'Start'))));
       return;
@@ -817,6 +827,16 @@ function viewQuiz(){
           input.disabled=true;btn.disabled=true;
           const live=await rarity(day,p.cur,hit.label);
           if(live){rec.share=live.share;rec.total=live.total;if(live.p)rec.p=live.p}
+        }else if(n.length>=3){
+          // Not on our list: it still counts if it is a real character or anime name (AniList). 10 points, or live rarity once 3+ players agree.
+          input.disabled=true;btn.disabled=true;btn.textContent='Checking…';
+          let real=false;
+          try{real=(await aniSuggest(txt)).some(x=>norm(x)===n)}catch(e){}
+          if(real){
+            rec={t:txt,p:10,l:txt,m:'hit',real:1};
+            const live=await rarity(day,p.cur,n);
+            if(live){rec.total=live.total;rec.share=live.share;if(live.p&&live.count>=3)rec.p=live.p}
+          }else rec.why='fake';
         }
         p.r[p.cur]=rec;
         setP('quiz',day,p);draw();
@@ -831,7 +851,23 @@ function viewQuiz(){
       },100);
       input.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();submit()}});
       btn.onclick=submit;
-      app.append(h('div',{class:'tbar'},fill),h('div',{class:'note',style:'margin:6px 0 12px;text-align:right'},lab),h('div',{class:'guess'},input,btn));
+      const list=h('ul',{class:'ac',role:'listbox',hidden:true});
+      let sug=[],sel=-1,seq=0,deb=null;
+      const renderSug=()=>{list.replaceChildren(...sug.map((m,i)=>h('li',{role:'option','aria-selected':String(i===sel),onmousedown:e=>{e.preventDefault();input.value=m;sug=[];renderSug();input.focus()}},m)));list.hidden=!sug.length};
+      input.addEventListener('input',()=>{
+        clearTimeout(deb);const q=input.value.trim();sel=-1;
+        if(q.length<1){sug=[];return renderSug()}
+        deb=setTimeout(async()=>{const my=++seq;try{const r=await aniSuggest(q);if(my===seq&&!done){sug=r;renderSug()}}catch(e){}},220);
+      });
+      input.addEventListener('keydown',e=>{
+        if(!sug.length)return;
+        if(e.key==='ArrowDown'){e.preventDefault();sel=(sel+1)%sug.length;renderSug()}
+        else if(e.key==='ArrowUp'){e.preventDefault();sel=(sel-1+sug.length)%sug.length;renderSug()}
+        else if(e.key==='Enter'&&sel>=0){e.preventDefault();e.stopImmediatePropagation();input.value=sug[sel];sug=[];sel=-1;renderSug()}
+        else if(e.key==='Escape'){sug=[];renderSug()}
+      },true);
+      input.addEventListener('blur',()=>setTimeout(()=>{sug=[];renderSug()},150));
+      app.append(h('div',{class:'tbar'},fill),h('div',{class:'note',style:'margin:6px 0 12px;text-align:right'},lab),h('div',{class:'guess'},input,btn,list));
       setTimeout(()=>{try{input.focus({preventScroll:true})}catch(e){}},0);
     }else{
       const r=p.r[p.cur];
@@ -840,7 +876,8 @@ function viewQuiz(){
       app.append(vn('thorne','Thorne',REACT[tier],REACTX[tier]),h('div',{class:'reveal'+(r.p>=30?'':' fail')+(r.p>=60?' hit':'')},
         burst(tier,r.p),
         h('div',{class:'big'},r.t||'Time ran out'),
-        r.m==='unlisted'?h('div',{class:'note'},'Not on our list, so it scores 0 points. The list grows every day.'):null,
+        r.real?h('div',{class:'note'},'Not on our list, but it is a real name, so it counts. It scores more once other players give the same answer.'):null,
+        r.m==='unlisted'?h('div',{class:'note'},r.why==='fake'?'We could not find that as a real character or anime name, so it scores 0.':'Not on our list, so it scores 0 points.'):null,
         r.share!=null?h('div',{class:'note'},(r.share*100<1?'<1':Math.round(r.share*100))+'% of today\'s players gave this answer'+(r.total<MIN_PLAYERS?' (early estimate: points use our own rarity guess until '+MIN_PLAYERS+' players have played)':'')):null,
         better.length?h('div',{class:'note'},'Rarer answers: '+better.join(', ')):null));
       app.append(ledger(day,p,'last'));

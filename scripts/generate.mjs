@@ -262,7 +262,7 @@ Write exactly 7 NEW prompts, one for each of these themes (the 5 best will be us
 Rules:
 - Each prompt is a short English instruction such as "Name an anime character with blue hair" or "Name an anime set in space". Many valid answers must exist.
 - Every listed answer MUST be clearly and verifiably correct for the prompt. Prefer well-known anime. If unsure, leave the answer out.
-- Give 12 to 18 answers per prompt, spread over rarity tiers: 10 = very common answers people type first, 30 = known, 60 = rare, 100 = very obscure but still correct. Use at least 3 tiers.
+- Give 25 to 30 answers per prompt (the more correct ones the better), spread over rarity tiers: 10 = very common answers people type first, 30 = known, 60 = rare, 100 = very obscure but still correct. Use at least 3 tiers.
 - Use "|" inside a single string for accepted spellings/aliases, e.g. "Goku|Son Goku". Do not repeat the same answer.
 - Do not reuse these recent prompts or close variations: ${recent.slice(0, 80).map((q) => JSON.stringify(q)).join(', ') || 'none'}
 Reply in plain text only (no JSON). For each prompt write one line "### <the prompt>", then one line per answer as "<points> | <answer>" where points is 10, 30, 60 or 100. Example:
