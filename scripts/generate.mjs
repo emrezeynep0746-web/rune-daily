@@ -168,13 +168,13 @@ async function itunesPreview(title, artist) {
 async function youtubeVideo(item, t) {
   const key = process.env.YOUTUBE_API_KEY;
   if (!key) return [];
-  const q = `${item.name} ${t.type === 'ED' ? 'ending' : 'opening'} ${t.title} ${t.artist || ''} creditless`;
+  const q = `${item.name} ${t.type === 'ED' ? 'ending' : 'opening'} ${t.title} ${t.artist || ''} NCOP creditless`;
   let j;
   try { j = await fetchJSON(`https://www.googleapis.com/youtube/v3/search?part=snippet&type=video&videoEmbeddable=true&videoSyndicated=true&maxResults=10&q=${encodeURIComponent(q)}&key=${key}`, {}, 2); }
   catch (e) { log('YouTube search failed -', e.message); return []; }
   const want = norm(item.name).split(' ').filter((w) => w.length > 2);
   // Some owners still block embedding (player error 150), so keep several candidates; the site tries them in order.
-  return (j.items || []).filter((v) => { const n = norm(v.snippet.title + ' ' + v.snippet.channelTitle); return want.some((w) => n.includes(w)) && !/reaction|cover|lyrics?|full ver|1 hour|loop/i.test(v.snippet.title); }).map((v) => v.id.videoId).slice(0, 6);
+  return (j.items || []).filter((v) => { const n = norm(v.snippet.title + ' ' + v.snippet.channelTitle); return want.some((w) => n.includes(w)) && !/reaction|cover|lyrics?|letra|subt|sub esp|romaji|full ver|1 hour|loop|amv|piano/i.test(v.snippet.title); }).map((v) => v.id.videoId).slice(0, 6);
 }
 
 async function fallbackSongs(order, r, used, songs, need) {
