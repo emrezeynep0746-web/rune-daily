@@ -774,7 +774,7 @@ const rankForDay=t=>t>=1200?'Legend':t>=900?'Sensei':t>=600?'Senpai':t>=300?'Cas
 
 /* ============ Guess the Character ============ */
 const charItems=day=>{const dd=DAYDATA[day];return dd&&dd.chars&&dd.chars.length>=5?dd.chars.slice(0,5):null};
-const CH_BLUR=[22,12,5],CH_MAX=3;
+const CH_BLUR=[0,0,0],CH_MAX=3;
 function nameHit(ch,txt){const n=nn(txt);if(!n)return false;const names=(ch.names||[ch.n]).map(nn);return names.includes(n)||!!findAns([{names}],n)}
 function animeHit(ch,txt){const n=nn(txt);if(!n)return false;const names=[ch.a,...(ch.altA||[])].map(nn);return names.includes(n)||!!findAns([{names}],n)}
 function suggestField(kind,placeholder,label){
@@ -812,7 +812,7 @@ function viewChars(){
     if(!p.started){
       app.append(head('chars',day,'5 characters'),h('section',{class:'card'},
         h('h2',{},'How it works'),
-        h('p',{},'Five characters, no timer. Each photo starts blurry. Name the character and the anime they are from. You get three tries per character and the photo gets clearer after each miss.'),
+        h('p',{},'Five characters, no timer. Name the character and the anime they are from. You get three tries per character. Each miss unlocks a hint.'),
         h('div',{class:'stat-grid'},[['Name','up to 50'],['Anime','up to 50'],['Per character','up to 100']].map(([a,b])=>h('div',{class:'stat'},h('div',{class:'g'},a),h('div',{class:'n'},b.replace('up to ','')),h('div',{class:'l'},'points, fewer after each miss')))),
         h('div',{},h('button',{class:'btn',onclick:()=>{p.started=true;setP('chars',day,p);draw()}},'Start'))));
       return;
