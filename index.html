@@ -947,6 +947,17 @@ function ytSrc(it){
   if(it.s)q.set('start',it.s);if(it.e)q.set('end',it.e);
   return 'https://www.youtube-nocookie.com/embed/'+encodeURIComponent(it.yt)+'?'+q;
 }
+function loadYT(){
+  if(window.YT&&window.YT.Player)return Promise.resolve();
+  if(window.__ytp)return window.__ytp;
+  window.__ytp=new Promise((res,rej)=>{
+    const t=setTimeout(()=>rej(new Error('YouTube timeout')),8000);
+    window.onYouTubeIframeAPIReady=()=>{clearTimeout(t);res()};
+    const sc=document.createElement('script');sc.src='https://www.youtube.com/iframe_api';sc.onerror=()=>{clearTimeout(t);rej(new Error('YouTube blocked'))};
+    document.head.appendChild(sc);
+  });
+  return window.__ytp;
+}
 function ytCmd(frame,func,args){try{frame.contentWindow.postMessage(JSON.stringify({event:'command',func,args:args||''}),'*')}catch(e){}}
 function viewRiddle(g){
   const day=viewDay,items=riddleItems(g,day),n=items.length;
@@ -962,14 +973,14 @@ function viewRiddle(g){
     // media
     const media=h('div',{class:'media'});
     let frame=null;
-    if(it.yt){
+    if(it.yt&&it.clip){
       frame=h('iframe',{src:ytSrc(it),title:it.clip?'Clip':'Song audio',allow:'autoplay; encrypted-media',loading:'lazy'});
       const blur=done?0:[26,18,11,5,0][Math.min(wrong,4)];
       frame.style.filter=blur?'blur('+blur+'px) saturate(.8)':'none';
       const box=h('div',{class:'ytbox'},frame);
       media.append(box);
     }
-    let aud=null;
+    let aud=null,on=false,ytp=null,ytFailed=false,ytPlaying=false,ytBox=null,startAud=()=>{},ytFail=()=>{};
     if(!it.yt&&it.clip&&it.video){
       const blur=done?0:[26,18,11,5,0][Math.min(wrong,4)];
       const vid=h('video',{src:it.video,playsinline:true,loop:true,preload:'auto','aria-label':'Clip'});
@@ -980,22 +991,29 @@ function viewRiddle(g){
       media.append(h('div',{class:'vbox'},vid));
       vid.play().catch(()=>{});
     }
-    if(!it.yt&&!it.clip&&it.audio){aud=h('audio',{src:it.audio,preload:'none'})}
+    if(!it.clip&&it.audio){aud=h('audio',{src:it.audio,preload:'none'})}
+    if(it.yt&&!it.clip){
+      const blur=done?0:[26,18,11,5,0][Math.min(wrong,4)];
+      const mount=h('div',{style:'position:absolute;inset:0'});
+      const wrap=h('div',{style:'position:absolute;inset:0;transition:filter .5s;filter:'+(blur?'blur('+blur+'px) saturate(.8)':'none')},mount);
+      ytBox=h('div',{class:'ytbox'},wrap);media.append(ytBox);
+      ytFail=()=>{ytFailed=true;if(ytBox)ytBox.classList.add('hidden');if(on&&aud)startAud()};
+      loadYT().then(()=>{ytp=new YT.Player(mount,{videoId:it.yt,playerVars:{controls:0,disablekb:1,modestbranding:1,rel:0,playsinline:1,iv_load_policy:3,fs:0,start:it.s||0,end:it.e||undefined,origin:location.origin},events:{onError:()=>ytFail(),onStateChange:e=>{ytPlaying=e.data===1}}})}).catch(()=>ytFail());
+    }
     if(!it.clip){
       const play=h('button',{class:'play','aria-label':'Play snippet',disabled:!(it.yt||aud)},'▶');
       const eq=h('div',{class:'eq'},[0,1,2,3,4].map(()=>h('i')));
       const row=h('div',{class:'playrow'},play,eq,h('div',{},h('div',{style:'font-weight:700'},it.label==='OP'?'Opening':it.label==='ED'?'Ending':'Anime song'),h('div',{class:'note'},(it.yt||aud)?'Press play to hear the snippet.':'No audio added for this song yet.')));
-      if(it.yt){
-        let on=false;
-        play.onclick=()=>{on=!on;if(on){ytCmd(frame,'seekTo',[it.s||0,true]);ytCmd(frame,'playVideo')}else ytCmd(frame,'pauseVideo');play.textContent=on?'❚❚':'▶';row.classList.toggle('playing',on)};
-      }
-      if(aud){
-        let on=false;
-        const stop=()=>{on=false;aud.pause();play.textContent='▶';row.classList.remove('playing')};
-        aud.addEventListener('timeupdate',()=>{if(it.e&&aud.currentTime>=it.e)stop()});
-        aud.addEventListener('ended',stop);
-        play.onclick=()=>{if(on)return stop();stopMedia();curAudio=aud;try{aud.currentTime=it.s||0}catch(e){}aud.play().then(()=>{on=true;play.textContent='❚❚';row.classList.add('playing')}).catch(()=>{row.querySelector('.note').textContent='Could not load the audio. Try again.'})};
-      }
+      const note=row.querySelector('.note');
+      const setUI=v=>{on=v;play.textContent=v?'❚❚':'▶';row.classList.toggle('playing',v)};
+      const stopA=()=>{if(aud){try{aud.pause()}catch(e){}}setUI(false)};
+      startAud=()=>{stopMedia();curAudio=aud;try{aud.currentTime=0}catch(e){}aud.play().then(()=>setUI(true)).catch(()=>{note.textContent='Could not load the audio. Try again.';setUI(false)})};
+      if(aud){aud.addEventListener('timeupdate',()=>{if(aud.currentTime>=25)stopA()});aud.addEventListener('ended',stopA)}
+      play.onclick=()=>{
+        if(on){if(ytp&&!ytFailed&&ytp.pauseVideo)ytp.pauseVideo();stopA();return}
+        if(ytp&&!ytFailed&&ytp.playVideo){setUI(true);ytp.seekTo(it.s||0,true);ytp.playVideo();setTimeout(()=>{if(on&&!ytPlaying&&!ytFailed)ytFail()},3500)}
+        else if(aud)startAud();
+      };
       media.prepend(row);
       if(done&&it.video)media.append(h('div',{class:'vbox'},h('video',{src:it.video,controls:true,playsinline:true,preload:'metadata','aria-label':'Opening video'})));
     }else if(!it.yt&&!it.video){
