@@ -1,0 +1,456 @@
+{
+ "date": "2026-12-02",
+ "generated": "2026-11-30T02:09:36.009Z",
+ "model": "claude-sonnet-5-5",
+ "prompts": [
+  {
+   "q": "Name an anime character who has a Stand",
+   "a": [
+    [
+     "Jotaro Kujo|Jotaro",
+     10
+    ],
+    [
+     "Dio Brando|DIO|Dio",
+     10
+    ],
+    [
+     "Giorno Giovanna|Giorno",
+     10
+    ],
+    [
+     "Josuke Higashikata|Josuke",
+     30
+    ],
+    [
+     "Jolyne Cujoh|Jolyne",
+     30
+    ],
+    [
+     "Joseph Joestar",
+     30
+    ],
+    [
+     "Noriaki Kakyoin|Kakyoin",
+     30
+    ],
+    [
+     "Jean Pierre Polnareff|Polnareff",
+     30
+    ],
+    [
+     "Yoshikage Kira|Kira",
+     30
+    ],
+    [
+     "Bruno Bucciarati|Bucciarati",
+     30
+    ],
+    [
+     "Diavolo",
+     30
+    ],
+    [
+     "Muhammad Avdol|Avdol",
+     60
+    ],
+    [
+     "Guido Mista|Mista",
+     60
+    ],
+    [
+     "Koichi Hirose|Koichi",
+     60
+    ],
+    [
+     "Okuyasu Nijimura|Okuyasu",
+     60
+    ],
+    [
+     "Rohan Kishibe|Rohan",
+     60
+    ],
+    [
+     "Enrico Pucci|Pucci",
+     60
+    ],
+    [
+     "Iggy",
+     100
+    ]
+   ]
+  },
+  {
+   "q": "Name a Studio Ghibli film",
+   "a": [
+    [
+     "Spirited Away",
+     10
+    ],
+    [
+     "My Neighbor Totoro|Totoro",
+     10
+    ],
+    [
+     "Howl's Moving Castle|Howls Moving Castle",
+     10
+    ],
+    [
+     "Princess Mononoke",
+     30
+    ],
+    [
+     "Kiki's Delivery Service|Kikis Delivery Service",
+     30
+    ],
+    [
+     "Ponyo",
+     30
+    ],
+    [
+     "Castle in the Sky|Laputa|Laputa: Castle in the Sky",
+     30
+    ],
+    [
+     "Grave of the Fireflies",
+     30
+    ],
+    [
+     "Nausicaä of the Valley of the Wind|Nausicaa of the Valley of the Wind|Nausicaa",
+     30
+    ],
+    [
+     "The Wind Rises",
+     30
+    ],
+    [
+     "The Boy and the Heron",
+     30
+    ],
+    [
+     "Porco Rosso",
+     60
+    ],
+    [
+     "Whisper of the Heart",
+     60
+    ],
+    [
+     "The Cat Returns",
+     60
+    ],
+    [
+     "Arrietty|The Secret World of Arrietty",
+     60
+    ],
+    [
+     "When Marnie Was There",
+     60
+    ],
+    [
+     "The Tale of the Princess Kaguya|Princess Kaguya",
+     60
+    ],
+    [
+     "Pom Poko",
+     100
+    ]
+   ]
+  },
+  {
+   "q": "Name an anime character who is a student council member",
+   "a": [
+    [
+     "Kaguya Shinomiya",
+     10
+    ],
+    [
+     "Miyuki Shirogane",
+     10
+    ],
+    [
+     "Misaki Ayuzawa",
+     10
+    ],
+    [
+     "Chika Fujiwara",
+     30
+    ],
+    [
+     "Yuki Sohma",
+     30
+    ],
+    [
+     "Lelouch Lamperouge|Lelouch",
+     30
+    ],
+    [
+     "Medaka Kurokami",
+     30
+    ],
+    [
+     "Yu Ishigami|Ishigami",
+     30
+    ],
+    [
+     "Kirari Momobami",
+     30
+    ],
+    [
+     "Gakushuu Asano|Gakushu Asano",
+     60
+    ],
+    [
+     "Yuusaku Kitamura|Yusaku Kitamura|Kitamura",
+     60
+    ],
+    [
+     "Milly Ashford",
+     60
+    ],
+    [
+     "Iroha Isshiki",
+     60
+    ],
+    [
+     "Miko Iino",
+     60
+    ]
+   ]
+  },
+  {
+   "q": "Name an anime manga artist (mangaka) whose work was adapted into anime",
+   "a": [
+    [
+     "Eiichiro Oda",
+     10
+    ],
+    [
+     "Masashi Kishimoto",
+     10
+    ],
+    [
+     "Akira Toriyama",
+     10
+    ],
+    [
+     "Tite Kubo",
+     30
+    ],
+    [
+     "Hajime Isayama",
+     30
+    ],
+    [
+     "Hirohiko Araki",
+     30
+    ],
+    [
+     "Rumiko Takahashi",
+     30
+    ],
+    [
+     "Hiromu Arakawa",
+     30
+    ],
+    [
+     "Yoshihiro Togashi",
+     30
+    ],
+    [
+     "Gege Akutami",
+     30
+    ],
+    [
+     "Koyoharu Gotouge",
+     30
+    ],
+    [
+     "Kohei Horikoshi",
+     30
+    ],
+    [
+     "Osamu Tezuka",
+     60
+    ],
+    [
+     "Kentaro Miura",
+     60
+    ],
+    [
+     "Naoko Takeuchi",
+     60
+    ],
+    [
+     "Naoki Urasawa",
+     60
+    ],
+    [
+     "Haruichi Furudate",
+     60
+    ],
+    [
+     "Makoto Yukimura",
+     100
+    ]
+   ]
+  },
+  {
+   "q": "Name an anime involving time travel or time loops",
+   "a": [
+    [
+     "Steins;Gate|Steins Gate",
+     10
+    ],
+    [
+     "Tokyo Revengers",
+     10
+    ],
+    [
+     "Re:Zero|Re Zero|Re:Zero − Starting Life in Another World",
+     10
+    ],
+    [
+     "The Girl Who Leapt Through Time",
+     30
+    ],
+    [
+     "Erased|Boku dake ga Inai Machi",
+     30
+    ],
+    [
+     "Orange",
+     30
+    ],
+    [
+     "Inuyasha",
+     30
+    ],
+    [
+     "Doraemon",
+     30
+    ],
+    [
+     "Dragon Ball Z|Dragon Ball Super",
+     30
+    ],
+    [
+     "Puella Magi Madoka Magica|Madoka Magica",
+     30
+    ],
+    [
+     "Summertime Render",
+     60
+    ],
+    [
+     "Higurashi When They Cry|Higurashi",
+     60
+    ],
+    [
+     "The Melancholy of Haruhi Suzumiya|Haruhi Suzumiya",
+     60
+    ],
+    [
+     "Zipang",
+     100
+    ],
+    [
+     "Sailor Moon",
+     100
+    ]
+   ]
+  }
+ ],
+ "songs": [
+  {
+   "aid": 20661,
+   "a": "Terror in Resonance",
+   "alt": [
+    "Zankyou no Terror",
+    "Terror in Tokyo"
+   ],
+   "t": "Trigger",
+   "by": "Yuuki Ozaki (Galileo Galilei)",
+   "type": "OP",
+   "y": 2014,
+   "st": "MAPPA",
+   "ge": "Drama / Mystery",
+   "audio": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/bc/d2/4a/bcd24af7-d6c0-283b-03e1-3cbfcaeecd82/mzaf_10972252958779046157.plus.aac.p.m4a",
+   "video": "",
+   "s": 0,
+   "e": 20
+  },
+  {
+   "aid": 99263,
+   "a": "The Rising of the Shield Hero",
+   "alt": [
+    "Tate no Yuusha no Nariagari"
+   ],
+   "t": "RISE",
+   "by": "MADKID",
+   "type": "OP",
+   "y": 2019,
+   "st": "Kinema Citrus",
+   "ge": "Action / Adventure",
+   "audio": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/32/97/f7/3297f787-07bd-82a2-c8d6-36058305de65/mzaf_5879924883985778216.plus.aac.p.m4a",
+   "video": "",
+   "s": 0,
+   "e": 20
+  },
+  {
+   "aid": 171018,
+   "a": "DAN DA DAN",
+   "alt": [
+    "Dandadan",
+    "DAN DA DAN: FIRST ENCOUNTER"
+   ],
+   "t": "Otonoke",
+   "by": "Creepy Nuts",
+   "type": "OP",
+   "y": 2024,
+   "st": "Science SARU",
+   "ge": "Action / Comedy",
+   "audio": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/de/3c/55/de3c5508-301a-2aae-a8e6-069a1e2edb04/mzaf_14245211407965810210.plus.aac.p.m4a",
+   "video": "",
+   "s": 0,
+   "e": 20
+  },
+  {
+   "aid": 1210,
+   "a": "Welcome to the N-H-K",
+   "alt": [
+    "NHK ni Youkoso!",
+    "Welcome to the NHK",
+    "Welcome to the N.H.K.",
+    "Bienvenue dans la NHK"
+   ],
+   "t": "Puzzle",
+   "by": "Round Table featuring Nino",
+   "type": "OP",
+   "y": 2006,
+   "st": "GONZO",
+   "ge": "Comedy / Drama",
+   "audio": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/e6/32/35/e6323538-72f5-fe0a-dd31-d49e0222f725/mzaf_9380028112350804806.plus.aac.p.m4a",
+   "video": "",
+   "s": 0,
+   "e": 20
+  },
+  {
+   "aid": 269,
+   "a": "Bleach",
+   "alt": [
+    "BLEACH"
+   ],
+   "t": "Asterisk",
+   "by": "Orange Range",
+   "type": "OP",
+   "y": 2004,
+   "st": "Studio Pierrot",
+   "ge": "Action / Adventure",
+   "audio": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/15/1d/68/151d6865-cfcd-8763-ceef-d21d02499f12/mzaf_2400936301138394563.plus.aac.p.m4a",
+   "video": "",
+   "s": 0,
+   "e": 20
+  }
+ ]
+}
