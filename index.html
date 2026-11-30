@@ -788,9 +788,9 @@ function lev(a,b){const m=a.length,n=b.length;if(Math.abs(m-n)>2)return 9;let pr
 function findAns(ans,n){
   if(!n||n.length<2)return null;
   let hit=ans.find(a=>a.names.includes(n));if(hit)return hit;
-  if(n.length>=4){
+  if(n.length>=3){
     hit=ans.find(a=>a.names.some(x=>(' '+x+' ').includes(' '+n+' ')||(' '+n+' ').includes(' '+x+' ')&&x.length>=5));if(hit)return hit;
-    hit=ans.find(a=>a.names.some(x=>x.length>=5&&lev(n,x)<=(x.length>=9?2:1)));if(hit)return hit;
+    if(n.length>=4){hit=ans.find(a=>a.names.some(x=>x.length>=5&&lev(n,x)<=(x.length>=9?2:1)));if(hit)return hit}
   }
   return null;
 }
@@ -831,7 +831,7 @@ function viewQuiz(){
           // Not on our list: it still counts if it is a real character or anime name (AniList). 10 points, or live rarity once 3+ players agree.
           input.disabled=true;btn.disabled=true;btn.textContent='Checking…';
           let real=false;
-          try{real=(await aniSuggest(txt)).some(x=>norm(x)===n)}catch(e){}
+          try{real=(await aniSuggest(txt)).some(x=>{const nx=norm(x);return nx===n||(' '+nx+' ').includes(' '+n+' ')||(nx.length>=5&&lev(n,nx)<=1)})}catch(e){}
           if(real){
             rec={t:txt,p:10,l:txt,m:'hit',real:1};
             const live=await rarity(day,p.cur,n);
