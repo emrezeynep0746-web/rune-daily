@@ -452,5 +452,20 @@
    "s": 0,
    "e": 20
   }
- ]
+ ],
+ "clip": {
+  "aid": 116566,
+  "a": "Akudama Drive",
+  "alt": [],
+  "video": "",
+  "s": 0,
+  "e": 0,
+  "clues": [
+   "This anime originally aired in 2020 and is not adapted from a manga or novel.",
+   "It is set in a Japan divided into two regions after a great civil war.",
+   "A mysterious black cat gives out missions to a band of criminals.",
+   "Studio Pierrot made it, and its final episode later got a director's cut with about five extra minutes.",
+   "A civilian girl known as Ordinary Person gets pulled in with criminals like Cutthroat and Brawler."
+  ]
+ }
 }

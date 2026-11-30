@@ -431,5 +431,23 @@
    "s": 0,
    "e": 20
   }
- ]
+ ],
+ "clip": {
+  "aid": 10165,
+  "a": "Nichijou - My Ordinary Life",
+  "alt": [
+   "Nichijou",
+   "Everyday"
+  ],
+  "video": "",
+  "s": 0,
+  "e": 0,
+  "clues": [
+   "This comedy series aired in Japan in 2011.",
+   "Its humor swings between quiet slice-of-life moments and sudden, over-the-top absurdity.",
+   "It was animated by the studio behind K-On! and The Melancholy of Haruhi Suzumiya.",
+   "Its cast includes a young genius inventor, her robot caretaker, and a cat that can talk.",
+   "Yuuko, Mio, and Mai are the trio of high school friends at the center of this anime."
+  ]
+ }
 }
