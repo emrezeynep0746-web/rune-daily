@@ -664,6 +664,11 @@ function heroArt(){
   const finger=(pts,claw)=>{const d='M'+pts.map(p=>p.join(' ')).join(' L');
     let c='';if(claw){const q=pts[pts.length-1],o=pts[pts.length-2],dx=q[0]-o[0],dy=q[1]-o[1],l=Math.hypot(dx,dy)||1;c=`<path d="M${q[0]} ${q[1]} l${(dx/l*6).toFixed(1)} ${(dy/l*6).toFixed(1)}" stroke="${I}" stroke-width="3.4" stroke-linecap="round"/><path d="M${q[0]} ${q[1]} l${(dx/l*4.6).toFixed(1)} ${(dy/l*4.6).toFixed(1)}" stroke="#b9afc9" stroke-width="1.4" stroke-linecap="round"/>`}
     return `<path d="${d}" fill="none" stroke="${I}" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/><path d="${d}" fill="none" stroke="#d7d0ea" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/>`+pts.slice(1,-1).map(p=>`<circle cx="${p[0]}" cy="${p[1]}" r="2.3" fill="#d7d0ea" stroke="${I}" stroke-width="1"/>`).join('')+c};
+  const hand=(cx)=>{ // a skeletal hand coming up from below the book, fingers gripping the front of the pages
+    const F=[[-19,-5,-9,34],[-7,-2,-4,40],[6,2,3,38],[18,6,7,30]];
+    return F.map(([dx,x1,x2,len])=>finger([[cx+dx,306],[cx+dx+x1*.4,306-len*.45],[cx+dx+x1,306-len*.8],[cx+dx+x2,306-len]],1)).join('')+
+      finger([[cx-27,306],[cx-34,292],[cx-35,282],[cx-31,276]],1)+
+      '<ellipse cx="'+cx+'" cy="308" rx="27" ry="12" fill="#d7d0ea" stroke="'+I+'" stroke-width="2.6"/>'};
   const d=h('div',{class:'heroart night',role:'img','aria-label':'Thorne, an original tree wraith with bat wings and a rune book, under a full moon'});
   d.innerHTML='<svg viewBox="0 0 360 300" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid slice">'+
    '<defs><linearGradient id="skyN" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#14123f"/><stop offset=".6" stop-color="#2b2a6e"/><stop offset="1" stop-color="#4a3f86"/></linearGradient>'+
@@ -696,9 +701,7 @@ function heroArt(){
    '<path d="M180 250 L180 296" stroke="'+I+'" stroke-width="2.6"/>'+
    runes(false)+runes(true)+
    '<circle cx="84" cy="236" r="9" fill="'+G+'" opacity=".25"/><circle cx="84" cy="236" r="3.6" fill="'+G+'"/><circle cx="278" cy="232" r="2.6" fill="'+G+'"/><circle cx="108" cy="228" r="2" fill="'+G+'" opacity=".8"/>'+
-   '<path d="M40 318 L60 270" fill="none" stroke="'+I+'" stroke-width="12" stroke-linecap="round"/><path d="M40 318 L60 270" fill="none" stroke="#d7d0ea" stroke-width="7.6" stroke-linecap="round"/>'+
-   finger([[52,252],[50,241],[53,233],[59,231]],1)+finger([[60,250],[59,238],[63,230],[69,229]],1)+finger([[68,251],[69,240],[74,233],[80,232]],1)+finger([[75,254],[78,245],[84,240],[90,240]],1)+finger([[49,260],[41,254],[38,246],[41,240]],1)+
-   '<ellipse cx="62" cy="262" rx="15" ry="11.5" transform="rotate(-12 62 262)" fill="#d7d0ea" stroke="'+I+'" stroke-width="2.6"/><path d="M56 258 q3 3 1 8 M63 256 q3 4 1 10 M69 259 q2 3 0 7" fill="none" stroke="'+I+'" stroke-width="1.2" opacity=".45" stroke-linecap="round"/>'+
+   hand(62)+'<g transform="translate(360 0) scale(-1 1)">'+hand(62)+'</g>'+
    '</svg>';
   return d;
 }
