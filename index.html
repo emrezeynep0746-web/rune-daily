@@ -1138,11 +1138,17 @@ function viewRiddle(g){
     const media=h('div',{class:'media'});
     let frame=null;
     if(it.yt&&it.clip){
-      frame=h('iframe',{src:ytSrc(it),title:it.clip?'Clip':'Song audio',allow:'autoplay; encrypted-media',loading:'lazy'});
       const blur=done?0:[26,18,11,5,0][Math.min(wrong,4)];
-      frame.style.filter=blur?'blur('+blur+'px) saturate(.8)':'none';
-      const box=h('div',{class:'ytbox'},frame);
-      media.append(box);
+      const mount=h('div',{style:'position:absolute;inset:0'});
+      const wrap=h('div',{style:'position:absolute;inset:0;transition:filter .5s;'+(done?'':'transform:scale(1.45);')+'filter:'+(blur?'blur('+blur+'px) saturate(.8)':'none')},mount);
+      const box=h('div',{class:'ytbox'},wrap);media.append(box);
+      let cIdx=0,cOk=false,cp=null;
+      const cFail=()=>{box.remove();media.append(h('div',{class:'scene'},'The video could not be loaded: guess the anime from the clues. A new clue is revealed after every wrong guess.'))};
+      const tap=h('button',{class:'btn',style:'margin-top:8px',onclick:()=>{try{cp.seekTo(it.s||0,true);cp.playVideo()}catch(e){}tap.remove()}},'▶ Play clip');
+      loadYT().then(()=>{cp=new YT.Player(mount,{videoId:it.yt,playerVars:{autoplay:1,mute:1,controls:0,disablekb:1,modestbranding:1,rel:0,playsinline:1,iv_load_policy:3,fs:0,start:it.s||0,end:it.e||undefined,origin:location.origin},events:{
+        onReady:e=>{try{e.target.mute();e.target.playVideo()}catch(x){}setTimeout(()=>{if(!cOk&&tap.isConnected===false)media.append(tap)},3500)},
+        onError:e=>{const list=[it.yt,...(it.ytAlt||[])];if(cIdx+1<list.length&&cp&&cp.loadVideoById){cIdx++;cp.loadVideoById({videoId:list[cIdx],startSeconds:it.s||0,endSeconds:it.e||undefined})}else cFail()},
+        onStateChange:e=>{if(e.data===1){cOk=true;tap.remove()}if(e.data===0){try{cp.seekTo(it.s||0,true);cp.playVideo()}catch(x){}}}}})}).catch(cFail);
     }
     let aud=null,on=false,ytp=null,ytFailed=false,ytPlaying=false,ytBox=null,ytWhy='',ytState=-9,ytIdx=0,startAud=()=>{},ytFail=()=>{};
     if(!it.yt&&it.clip&&it.video){

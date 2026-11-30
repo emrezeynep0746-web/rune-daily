@@ -177,6 +177,18 @@ async function youtubeVideo(item, t) {
   return (j.items || []).filter((v) => { const n = norm(v.snippet.title + ' ' + v.snippet.channelTitle); return want.some((w) => n.includes(w)) && !/reaction|cover|lyrics?|letra|subt|sub esp|romaji|full ver|1 hour|loop|amv|piano/i.test(v.snippet.title); }).map((v) => v.id.videoId).slice(0, 6);
 }
 
+// Clip riddle: an official trailer/PV of the anime (several embeddable candidates, the site tries them in order).
+async function youtubeTrailer(item) {
+  const key = process.env.YOUTUBE_API_KEY;
+  if (!key) return [];
+  const q = `${item.name} anime official trailer PV`;
+  let j;
+  try { j = await fetchJSON(`https://www.googleapis.com/youtube/v3/search?part=snippet&type=video&videoEmbeddable=true&videoSyndicated=true&videoDuration=short&maxResults=10&q=${encodeURIComponent(q)}&key=${key}`, {}, 2); }
+  catch (e) { log('YouTube trailer search failed -', e.message); return []; }
+  const want = norm(item.name).split(' ').filter((w) => w.length > 2);
+  return (j.items || []).filter((v) => { const n = norm(v.snippet.title + ' ' + v.snippet.channelTitle); return want.some((w) => n.includes(w)) && /trailer|pv|promo|teaser|official/i.test(v.snippet.title) && !/reaction|review|amv|fan|cover|explained|top \d/i.test(v.snippet.title); }).map((v) => v.id.videoId).slice(0, 6);
+}
+
 async function fallbackSongs(order, r, used, songs, need) {
   log('AnimeThemes unavailable: using Jikan + iTunes previews for songs');
   let tried = 0;
@@ -394,8 +406,10 @@ async function buildDay(date, pool, hist) {
     for (const item of order.filter((x) => !used.has(x.id)).slice(0, 8)) {
       try {
         const clues = await genClues(item);
-        clip = { aid: item.id, a: item.name, alt: [...new Set([item.romaji, item.english, ...item.syn].filter((x) => x && x !== item.name))], video: '', s: 0, e: 0, clues };
-        used.add(item.id); log('clip (text clues):', item.name); break;
+        const yts = await youtubeTrailer(item), st = Math.floor(12 + r() * 30);
+        clip = { aid: item.id, a: item.name, alt: [...new Set([item.romaji, item.english, ...item.syn].filter((x) => x && x !== item.name))], video: '', s: yts.length ? st : 0, e: yts.length ? st + 15 : 0, clues };
+        if (yts.length) Object.assign(clip, { yt: yts[0], ytAlt: yts.slice(1) });
+        used.add(item.id); log('clip (' + (yts.length ? 'trailer' : 'text clues') + '):', item.name); break;
       } catch (e) { log('clues failed for', item.name, '-', e.message); }
     }
   }
@@ -440,10 +454,14 @@ async function main() {
       if (n) { await writeJSON(file, have); log(date, 'added YouTube candidates to', n, 'songs'); }
     }
     if (have && !have.chars?.length && !MOCK) { have.chars = pickChars(CHARS, hist, rngFrom('chars:' + date)); await writeJSON(file, have); log(date, 'added', have.chars.length, 'characters'); }
+    if (have?.clip && !have.clip.yt && !have.clip.video && !MOCK) {
+      const yts = await youtubeTrailer({ name: have.clip.a }), st = 12 + (rngFrom('clipstart:' + date)() * 30 | 0);
+      if (yts.length) { Object.assign(have.clip, { yt: yts[0], ytAlt: yts.slice(1), s: st, e: st + 15 }); await writeJSON(file, have); log(date, 'added trailer to clip:', have.clip.a); }
+    }
     if (have && !have.clip && !MOCK) { // existing day without a clip: add only a text-clue clip, keep everything else
       const usedIds = new Set([...(have.songs || []).map((x) => x.aid)]);
       for (const item of shuffle(pool.filter((a) => !hist.aids.has(a.id) && !usedIds.has(a.id)), rngFrom("clip:" + date)).slice(0, 8)) {
-        try { const clues = await genClues(item); have.clip = { aid: item.id, a: item.name, alt: [...new Set([item.romaji, item.english, ...item.syn].filter((x) => x && x !== item.name))], video: '', s: 0, e: 0, clues }; hist.aids.add(item.id); await writeJSON(file, have); log(date, 'added text clip:', item.name); break; } catch (e) { log('clues failed for', item.name, '-', e.message); }
+        try { const clues = await genClues(item); have.clip = { aid: item.id, a: item.name, alt: [...new Set([item.romaji, item.english, ...item.syn].filter((x) => x && x !== item.name))], video: '', s: 0, e: 0, clues }; { const yts = await youtubeTrailer(item), st = 12 + (rngFrom('clipstart:' + date)() * 30 | 0); if (yts.length) Object.assign(have.clip, { yt: yts[0], ytAlt: yts.slice(1), s: st, e: st + 15 }); } hist.aids.add(item.id); await writeJSON(file, have); log(date, 'added text clip:', item.name); break; } catch (e) { log('clues failed for', item.name, '-', e.message); }
       }
       continue;
     }
