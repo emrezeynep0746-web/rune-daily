@@ -999,7 +999,7 @@ function viewRiddle(g){
       media.prepend(row);
       if(done&&it.video)media.append(h('div',{class:'vbox'},h('video',{src:it.video,controls:true,playsinline:true,preload:'metadata','aria-label':'Opening video'})));
     }else if(!it.yt&&!it.video){
-      media.append(h('div',{class:'scene'},'Scene description mode: no video is set for this clip yet. A new line is revealed after every wrong guess.'));
+      media.append(h('div',{class:'scene'},'No video for this one: guess the anime from the clues. A new clue is revealed after every wrong guess.'));
     }
     app.append(media);
     // clues

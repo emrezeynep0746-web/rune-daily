@@ -333,6 +333,16 @@ async function buildDay(date, pool, hist) {
     }
   }
   if (songs.length < 5 && !MOCK) await fallbackSongs(order, r, used, songs, 5);
+  if (!clip && !MOCK) {
+    // No video source: fall back to a text-only clue riddle so the Clip game is still new every day.
+    for (const item of order.filter((x) => !used.has(x.id)).slice(0, 8)) {
+      try {
+        const clues = await genClues(item);
+        clip = { aid: item.id, a: item.name, alt: [...new Set([item.romaji, item.english, ...item.syn].filter((x) => x && x !== item.name))], video: '', s: 0, e: 0, clues };
+        used.add(item.id); log('clip (text clues):', item.name); break;
+      } catch (e) { log('clues failed for', item.name, '-', e.message); }
+    }
+  }
   const okSongs = songs.length >= 5;
   if (!okSongs) log(`WARNING: only ${songs.length}/5 songs found - writing day without songs (site uses its built-in list)`);
   if (!clip) log('WARNING: no clip found - writing day without clip (site uses its built-in list)');
@@ -359,7 +369,15 @@ async function main() {
   let ok = 0, failed = [];
   for (let i = 0; i < count; i++) {
     const date = addDays(first, i), file = path.join(DATA, date + '.json');
-    if (!FORCE && (await readJSON(file, null))) { log(date, 'exists, skipping (use --force)'); continue; }
+    const have = !FORCE && (await readJSON(file, null));
+    if (have && !have.clip && !MOCK) { // existing day without a clip: add only a text-clue clip, keep everything else
+      const usedIds = new Set([...(have.songs || []).map((x) => x.aid)]);
+      for (const item of shuffle(pool.filter((a) => !hist.aids.has(a.id) && !usedIds.has(a.id)), rngFrom("clip:" + date)).slice(0, 8)) {
+        try { const clues = await genClues(item); have.clip = { aid: item.id, a: item.name, alt: [...new Set([item.romaji, item.english, ...item.syn].filter((x) => x && x !== item.name))], video: '', s: 0, e: 0, clues }; hist.aids.add(item.id); await writeJSON(file, have); log(date, 'added text clip:', item.name); break; } catch (e) { log('clues failed for', item.name, '-', e.message); }
+      }
+      continue;
+    }
+    if (have) { log(date, 'exists, skipping (use --force)'); continue; }
     try { await writeJSON(file, await buildDay(date, pool, hist)); log('wrote', date); ok++; }
     catch (e) { log('FAILED', date, '-', e.message); failed.push(date); }
   }
