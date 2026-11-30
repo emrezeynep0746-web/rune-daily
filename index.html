@@ -226,6 +226,8 @@ h1 .dot{color:var(--accent)}
 @keyframes shoot{0%{transform:translate(0,0);opacity:0}4%{opacity:var(--staro)}14%{transform:translate(-140px,70px);opacity:0}100%{transform:translate(-140px,70px);opacity:0}}
 .bob{animation:bob 2.6s ease-in-out infinite}.bob.b2{animation-delay:-.9s}.bob.b3{animation-delay:-1.7s;animation-duration:2s}
 @keyframes bob{50%{transform:translateY(-5px)}}
+.wingf{transform-box:view-box;transform-origin:138px 128px;animation:flap 2.4s ease-in-out infinite}
+@keyframes flap{0%,100%{transform:rotate(5deg) scaleY(1)}50%{transform:rotate(-8deg) scaleY(.94)}}
 .card{position:relative;overflow:visible}
 .card .av{position:absolute;right:12px;bottom:12px;width:92px;height:92px;pointer-events:none;transition:transform .2s}
 .card:hover .av{transform:rotate(-6deg) scale(1.06)}
@@ -664,7 +666,7 @@ function heroArt(){
    '<rect width="360" height="300" fill="url(#skyN)"/>'+stars+
    '<g opacity=".22" fill="#b9b6ff"><ellipse cx="318" cy="46" rx="40" ry="9"/><ellipse cx="338" cy="38" rx="26" ry="8"/><ellipse cx="34" cy="86" rx="38" ry="8"/></g>'+
    '<circle cx="180" cy="100" r="122" fill="#8f8cff" opacity=".14"/><circle cx="180" cy="100" r="98" fill="url(#moonG)"/>'+craters+
-   wing+'<g transform="translate(360 0) scale(-1 1)">'+wing+'</g>'+
+   '<g class="wingf">'+wing+'</g><g transform="translate(360 0) scale(-1 1)"><g class="wingf">'+wing+'</g></g>'+
    '<g class="bob"><g transform="translate(0 28)">'+
    '<rect x="176" y="186" width="8" height="64" rx="2" fill="#2a2438" stroke="'+I+'" stroke-width="2.4"/><rect x="164" y="196" width="32" height="6" rx="2" fill="#3a3150" stroke="'+I+'" stroke-width="2"/>'+
    '<path d="M160 164 Q130 166 134 192 L158 212" fill="none" stroke="'+I+'" stroke-width="17" stroke-linecap="round" stroke-linejoin="round"/><path d="M160 164 Q130 166 134 192 L158 212" fill="none" stroke="#3c3060" stroke-width="13" stroke-linecap="round" stroke-linejoin="round"/>'+
@@ -686,9 +688,10 @@ function heroArt(){
    '<path d="M180 250 L180 296" stroke="'+I+'" stroke-width="2.6"/>'+
    runes(24,3,95)+runes(194,-3,265)+
    '<circle cx="84" cy="236" r="9" fill="'+G+'" opacity=".25"/><circle cx="84" cy="236" r="3.6" fill="'+G+'"/><circle cx="278" cy="232" r="2.6" fill="'+G+'"/><circle cx="108" cy="228" r="2" fill="'+G+'" opacity=".8"/>'+
-   '<path d="M2 296 L26 285" fill="none" stroke="'+I+'" stroke-width="12" stroke-linecap="round"/><path d="M2 296 L26 285" fill="none" stroke="#d7d0ea" stroke-width="7.6" stroke-linecap="round"/>'+
+   '<g transform="translate(22 -48)">'+
+   '<path d="M-24 322 L26 285" fill="none" stroke="'+I+'" stroke-width="12" stroke-linecap="round"/><path d="M-24 322 L26 285" fill="none" stroke="#d7d0ea" stroke-width="7.6" stroke-linecap="round"/>'+
    finger([[46,274],[58,266],[68,263],[77,263]],1)+finger([[47,279],[60,277],[72,276],[84,278]],1)+finger([[46,285],[58,286],[68,288],[78,292]],1)+finger([[40,273],[44,264],[51,258],[57,255]],1)+
-   '<ellipse cx="35" cy="282" rx="14" ry="10.5" transform="rotate(-14 35 282)" fill="#d7d0ea" stroke="'+I+'" stroke-width="2.6"/><path d="M30 276 q3 3 1 8 M37 274 q3 4 1 10 M43 277 q2 3 0 7" fill="none" stroke="'+I+'" stroke-width="1.2" opacity=".45" stroke-linecap="round"/>'+
+   '<ellipse cx="35" cy="282" rx="14" ry="10.5" transform="rotate(-14 35 282)" fill="#d7d0ea" stroke="'+I+'" stroke-width="2.6"/><path d="M30 276 q3 3 1 8 M37 274 q3 4 1 10 M43 277 q2 3 0 7" fill="none" stroke="'+I+'" stroke-width="1.2" opacity=".45" stroke-linecap="round"/>'+'</g>'+
    '</svg>';
   return d;
 }
