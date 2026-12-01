@@ -1,0 +1,262 @@
+{
+ "date": "2026-12-03",
+ "generated": "2026-12-01T09:31:39.550Z",
+ "model": "claude-sonnet-5-5",
+ "prompts": [],
+ "chars": [
+  {
+   "id": 89335,
+   "n": "Yuzuru Nishimiya",
+   "names": [
+    "Yuzuru Nishimiya",
+    "Yuzuru",
+    "Nishimiya"
+   ],
+   "img": "https://s4.anilist.co/file/anilistcdn/character/large/b89335-3fy5a7Qa9h9J.jpg",
+   "aid": 20954,
+   "a": "A Silent Voice",
+   "altA": [
+    "Koe no Katachi",
+    "The Shape of Voice",
+    "A Voz do Silêncio",
+    "A Forma da Voz",
+    "La Forma della Voce",
+    "צורתו של קול",
+    "声之形",
+    "الحزن الصامت",
+    "Una voz silenciosa",
+    "La Forme de la voix",
+    "Форма голоса",
+    "Форма голосу",
+    "Tylus balsas",
+    "Balss forma",
+    "Дауыс пішіні",
+    "Sakit səs",
+    "รักไร้เสียง",
+    "Dáng hình thanh âm"
+   ],
+   "y": 2016
+  },
+  {
+   "id": 19492,
+   "n": "Johnny Joestar",
+   "names": [
+    "Johnny Joestar",
+    "Johnny",
+    "Joestar",
+    "Joe Kid",
+    "JoJo"
+   ],
+   "img": "https://s4.anilist.co/file/anilistcdn/character/large/b19492-gvMnKxhUhT9V.jpg",
+   "aid": 190327,
+   "a": "STEEL BALL RUN JoJo's Bizarre Adventure 1st STAGE",
+   "altA": [
+    "JoJo no Kimyou na Bouken: Steel Ball Run - 1st STAGE",
+    "JoJo's Bizarre Adventure: Part 7–Steel Ball Run",
+    "SBR",
+    "ГОНКА «СТАЛЬНОЙ ШАР»: Невероятные приключения ДжоДжо",
+    "Перегони «Сталева куля»: Химерні пригоди ДжоДжо"
+   ],
+   "y": 2026
+  },
+  {
+   "id": 123213,
+   "n": "Suzune Horikita",
+   "names": [
+    "Suzune Horikita",
+    "Suzune",
+    "Horikita",
+    "Muddykita"
+   ],
+   "img": "https://s4.anilist.co/file/anilistcdn/character/large/b123213-jUfrGBXfW7BL.png",
+   "aid": 98659,
+   "a": "Classroom of the Elite",
+   "altA": [
+    "Youkoso Jitsuryoku Shijou Shugi no Kyoushitsu e",
+    "Youjitsu",
+    "You-Zitsu",
+    "ขอต้อนรับสู่ห้องเรียนนิยม (เฉพาะ) ยอดคน",
+    "Cote",
+    "歡迎來到實力至上主義的教室",
+    "Добро пожаловать в класс для особо одарённых",
+    "فصل النخبة",
+    "Chào mừng đến với lớp học đề cao thực lực",
+    "Chào mừng tới lớp học biết tuốt"
+   ],
+   "y": 2017
+  },
+  {
+   "id": 89201,
+   "n": "Ranpo Edogawa",
+   "names": [
+    "Ranpo Edogawa",
+    "Ranpo",
+    "Edogawa",
+    "Rampo"
+   ],
+   "img": "https://s4.anilist.co/file/anilistcdn/character/large/b89201-K0X5HNq88Oub.png",
+   "aid": 21311,
+   "a": "Bungo Stray Dogs",
+   "altA": [
+    "Bungou Stray Dogs",
+    "BSD",
+    "Văn hào lưu lạc",
+    "คณะประพันธกรจรจัด",
+    "כלבי ספרות נודדים"
+   ],
+   "y": 2016
+  },
+  {
+   "id": 162248,
+   "n": "Delta",
+   "names": [
+    "Delta",
+    "Delta the Loose Cannon",
+    "Delta the Suicide Weapon"
+   ],
+   "img": "https://s4.anilist.co/file/anilistcdn/character/large/b162248-57Xgk6EmwKRQ.png",
+   "aid": 130298,
+   "a": "The Eminence in Shadow",
+   "altA": [
+    "Kage no Jitsuryokusha ni Naritakute!",
+    "To Be a Power in the Shadows!",
+    "ชีวิตไม่ต้องเด่น ขอแค่เป็นเทพในเงา",
+    "Un giorno sarò l'eminenza grigia",
+    "TEIS",
+    "Кардинал теней"
+   ],
+   "y": 2022
+  }
+ ],
+ "songs": [
+  {
+   "aid": 18507,
+   "a": "Free! -Iwatobi Swim Club-",
+   "alt": [
+    "Free!"
+   ],
+   "t": "Rage on",
+   "by": "OLDCODEX",
+   "type": "OP",
+   "y": 2013,
+   "st": "Kyoto Animation",
+   "ge": "Comedy / Drama",
+   "audio": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/a1/8a/2b/a18a2b11-e78a-a734-9002-2c95a6a4a714/mzaf_12951810376310759472.plus.aac.p.m4a",
+   "video": "",
+   "s": 0,
+   "e": 20
+  },
+  {
+   "aid": 98437,
+   "a": "Overlord II",
+   "alt": [
+    "Over Lord 2"
+   ],
+   "t": "GO CRY GO",
+   "by": "OxT",
+   "type": "OP",
+   "y": 2018,
+   "st": "MADHOUSE",
+   "ge": "Action / Adventure",
+   "audio": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview118/v4/15/8c/af/158cafba-b284-9014-a68b-b59a44cdc65a/mzaf_4429068157746787964.plus.aac.p.m4a",
+   "video": "",
+   "s": 25,
+   "e": 45,
+   "yt": "qf9_o8heIEk",
+   "ytAlt": [
+    "vci9YwpFFcA",
+    "5TQ7lRM4N84",
+    "71SUGL4Z0GI",
+    "xj_KcVup9DU"
+   ]
+  },
+  {
+   "aid": 20792,
+   "a": "Fate/stay night: Unlimited Blade Works 2nd Season",
+   "alt": [],
+   "t": "Last Stardust",
+   "by": "Aimer",
+   "type": "ED",
+   "y": 2015,
+   "st": "ufotable",
+   "ge": "Action / Drama",
+   "audio": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/c4/b7/d2/c4b7d24c-2cf6-6054-c000-f5f5f5dd3beb/mzaf_10342309510096492048.plus.aac.p.m4a",
+   "video": "",
+   "s": 25,
+   "e": 45,
+   "yt": "rIuJQJRwAhc",
+   "ytAlt": []
+  },
+  {
+   "aid": 20832,
+   "a": "Overlord",
+   "alt": [
+    "Over Lord"
+   ],
+   "t": "Clattanoia",
+   "by": "OxT",
+   "type": "OP",
+   "y": 2015,
+   "st": "MADHOUSE",
+   "ge": "Action / Adventure",
+   "audio": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/b9/b5/9a/b9b59ad6-1c16-5850-fe95-a59e6ea72d02/mzaf_214556386988390428.plus.aac.p.m4a",
+   "video": "",
+   "s": 25,
+   "e": 45,
+   "yt": "vci9YwpFFcA",
+   "ytAlt": [
+    "qf9_o8heIEk",
+    "7WUtcSdEXgs",
+    "1wN2KpW2I2U",
+    "71SUGL4Z0GI"
+   ]
+  },
+  {
+   "aid": 98659,
+   "a": "Classroom of the Elite",
+   "alt": [
+    "Youkoso Jitsuryoku Shijou Shugi no Kyoushitsu e",
+    "Youjitsu",
+    "You-Zitsu",
+    "Cote"
+   ],
+   "t": "Caste Room",
+   "by": "ZAQ",
+   "type": "OP",
+   "y": 2017,
+   "st": "Lerche",
+   "ge": "Drama / Psychological",
+   "audio": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/27/3d/17/273d1750-07eb-1cbd-a97d-fcd29e78c27b/mzaf_1513249890218318533.plus.aac.p.m4a",
+   "video": "",
+   "s": 0,
+   "e": 20
+  }
+ ],
+ "clip": {
+  "aid": 4898,
+  "a": "Black Butler",
+  "alt": [
+   "Kuroshitsuji",
+   "Kuro Shitsuji",
+   "Kuroshitsuzi"
+  ],
+  "video": "",
+  "s": 31,
+  "e": 46,
+  "clues": [
+   "This anime is set in Victorian-era Europe.",
+   "Its main character is a young boy who runs a company and also does secret work for the monarchy.",
+   "The boy made a deal with a demon, offering his soul in exchange for revenge.",
+   "His loyal servant is a demon who is also an exceptionally skilled household attendant.",
+   "Ciel Phantomhive and his demon butler Sebastian Michaelis investigate the murder of Ciel's parents."
+  ],
+  "yt": "S8j5iEklHyI",
+  "ytAlt": [
+   "c0OsOxzXbBc",
+   "iGqRJGhH0LQ",
+   "ue_GjpV8nrc",
+   "YFRGd6DMtjs",
+   "QEzaz6e0-ws"
+  ]
+ }
+}
