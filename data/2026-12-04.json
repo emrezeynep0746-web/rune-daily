@@ -1,0 +1,248 @@
+{
+ "date": "2026-12-04",
+ "generated": "2026-12-02T16:20:49.706Z",
+ "model": "claude-sonnet-5-5",
+ "prompts": [],
+ "chars": [
+  {
+   "id": 127596,
+   "n": "Rui Tachibana",
+   "names": [
+    "Rui Tachibana",
+    "Rui",
+    "Tachibana"
+   ],
+   "img": "https://s4.anilist.co/file/anilistcdn/character/large/b127596-VJjQQk2uWrgM.png",
+   "aid": 103139,
+   "a": "Domestic Girlfriend",
+   "altA": [
+    "Domestic na Kanojo",
+    "DomeKano",
+    "บทเรียนรักเส้นทางหัวใจ"
+   ],
+   "y": 2019
+  },
+  {
+   "id": 84769,
+   "n": "Twenty-Fifth Baam",
+   "names": [
+    "Twenty-Fifth Baam",
+    "Twenty-fifth Bam",
+    "Bam",
+    "Baam",
+    "Yoru",
+    "二十五日の夜",
+    "Black Turtle",
+    "Completed One",
+    "Berserker Boy",
+    "The Wild Card"
+   ],
+   "img": "https://s4.anilist.co/file/anilistcdn/character/large/b84769-NaLHptr4KXKd.png",
+   "aid": 115230,
+   "a": "Tower of God",
+   "altA": [
+    "Kami no Tou: Tower of God",
+    "タワーオブ・ゴッド",
+    "신의 탑",
+    "Sinui Tap",
+    "Kami no Tou",
+    "TOG",
+    "Башня Бога"
+   ],
+   "y": 2020
+  },
+  {
+   "id": 184313,
+   "n": "Stark",
+   "names": [
+    "Stark"
+   ],
+   "img": "https://s4.anilist.co/file/anilistcdn/character/large/b184313-CQl6GSt4RSny.jpg",
+   "aid": 154587,
+   "a": "Frieren: Beyond Journey’s End",
+   "altA": [
+    "Sousou no Frieren",
+    "Frieren at the Funeral",
+    "장송의 프리렌",
+    "Frieren - Oltre la Fine del Viaggio",
+    "คำอธิษฐานในวันที่จากลา Frieren",
+    "Frieren e a Jornada para o Além",
+    "Frieren – Nach dem Ende der Reise",
+    "葬送的芙莉蓮",
+    "Frieren: Más allá del final del viaje",
+    "Frieren en el funeral",
+    "Sōsō no Furīren",
+    "Frieren. U kresu drogi",
+    "Frieren - Pháp sư tiễn táng",
+    "Фрирен, провожающая в последний путь",
+    "فريرن: ما وراء نهاية الرحلة",
+    "Frieren: Tras finalizar el viaje"
+   ],
+   "y": 2023
+  },
+  {
+   "id": 89617,
+   "n": "Ekubo",
+   "names": [
+    "Ekubo",
+    "Dimple",
+    "Covinhas",
+    "Fossette"
+   ],
+   "img": "https://s4.anilist.co/file/anilistcdn/character/large/b89617-HHZ1kziYxc0q.png",
+   "aid": 21507,
+   "a": "Mob Psycho 100",
+   "altA": [
+    "מוב פסיכו 100",
+    "ม็อบไซโค 100 คนพลังจิต",
+    "Моб Психо 100"
+   ],
+   "y": 2016
+  },
+  {
+   "id": 5833,
+   "n": "Shizuku Murasaki",
+   "names": [
+    "Shizuku Murasaki",
+    "Shizuku",
+    "Murasaki"
+   ],
+   "img": "https://s4.anilist.co/file/anilistcdn/character/large/5833.jpg",
+   "aid": 11061,
+   "a": "Hunter x Hunter",
+   "altA": [
+    "Hunter x Hunter (2011)",
+    "HUNTER×HUNTER (2011)",
+    "ハンター×ハンター",
+    "HxH",
+    "全职猎人",
+    "האנטר האנטר",
+    "ฮันเตอร์ x ฮันเตอร์",
+    "القناص ",
+    "Мисливець X Мисливець"
+   ],
+   "y": 2011
+  }
+ ],
+ "songs": [
+  {
+   "aid": 104276,
+   "a": "My Hero Academia Season 4",
+   "alt": [
+    "Boku no Hero Academia 4",
+    "BNHA 4",
+    "MHA 4"
+   ],
+   "t": "Odd Future",
+   "by": "UVERworld",
+   "type": "OP",
+   "y": 2019,
+   "st": "bones",
+   "ge": "Action / Adventure",
+   "audio": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/ea/46/91/ea46913f-34cb-fedf-9f68-a706d6881807/mzaf_17602584307939082605.plus.aac.p.m4a",
+   "video": "",
+   "s": 0,
+   "e": 20
+  },
+  {
+   "aid": 166240,
+   "a": "Demon Slayer: Kimetsu no Yaiba Hashira Training Arc",
+   "alt": [
+    "Kimetsu no Yaiba: Hashira Geiko-hen",
+    "KnY 4"
+   ],
+   "t": "Mugen",
+   "by": "MY FIRST STORY × HYDE",
+   "type": "OP",
+   "y": 2024,
+   "st": "ufotable",
+   "ge": "Action / Adventure",
+   "audio": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/1b/33/38/1b333810-3d0b-360e-4add-d0854d642931/mzaf_4459120395971724554.plus.aac.p.m4a",
+   "video": "",
+   "s": 0,
+   "e": 20
+  },
+  {
+   "aid": 166610,
+   "a": "MASHLE: MAGIC AND MUSCLES Season 2",
+   "alt": [
+    "MASHLE: Kami Shinkakusha Kouho Senbatsu Shiken-hen",
+    "MASHLE 2nd Season",
+    "MASHLE: MAGIC AND MUSCLES - The Divine Visionary Candidate Exam Arc"
+   ],
+   "t": "Bling-Bang-Bang-Born",
+   "by": "Creepy Nuts",
+   "type": "OP",
+   "y": 2024,
+   "st": "A-1 Pictures",
+   "ge": "Action / Comedy",
+   "audio": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/5c/54/5e/5c545e9a-c8ca-c673-f85d-a74b14c2c882/mzaf_2313943576213161760.plus.aac.p.m4a",
+   "video": "",
+   "s": 0,
+   "e": 20
+  },
+  {
+   "aid": 113717,
+   "a": "Ranking of Kings",
+   "alt": [
+    "Ousama Ranking",
+    "King Ranking"
+   ],
+   "t": "Hadaka no Yusha",
+   "by": "Vaundy",
+   "type": "OP",
+   "y": 2021,
+   "st": "WIT STUDIO",
+   "ge": "Action / Adventure",
+   "audio": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/d6/7b/19/d67b1925-8936-d652-085d-31bd38b46087/mzaf_15125331200186203967.plus.aac.p.m4a",
+   "video": "",
+   "s": 25,
+   "e": 45,
+   "yt": "PJSrVBSng-k",
+   "ytAlt": []
+  },
+  {
+   "aid": 21827,
+   "a": "Violet Evergarden",
+   "alt": [],
+   "t": "Sincerely",
+   "by": "TRUE",
+   "type": "OP",
+   "y": 2018,
+   "st": "Kyoto Animation",
+   "ge": "Drama / Fantasy",
+   "audio": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/5a/4c/12/5a4c1236-1599-dce5-9da6-ffee6f89fafd/mzaf_14104737971239170877.plus.aac.p.m4a",
+   "video": "",
+   "s": 0,
+   "e": 20
+  }
+ ],
+ "clip": {
+  "aid": 6045,
+  "a": "Kimi ni Todoke: From Me to You",
+  "alt": [
+   "Kimi ni Todoke",
+   "Reaching You",
+   "Arrivare a te",
+   "Llegando a ti"
+  ],
+  "video": "",
+  "s": 35,
+  "e": 50,
+  "clues": [
+   "This slice-of-life romance is set in a Japanese high school and is adapted from a manga.",
+   "The heroine is a shy girl who struggles to be understood by her classmates.",
+   "Her appearance leads classmates to compare her to a horror movie ghost and give her a spooky nickname.",
+   "She admires the most popular boy in class, whose sunny personality is described as completely refreshing.",
+   "Sawako Kuronuma slowly makes her first real friends and falls for Kazehaya in this 2009 Production I.G anime."
+  ],
+  "yt": "_gJR6gfRYEQ",
+  "ytAlt": [
+   "sNoEdTqPr8o",
+   "SYm4PcSi9aw",
+   "0Hvc7E_3SXs",
+   "Sb_q1DPuHyo",
+   "Cn3ptvCkM7k"
+  ]
+ }
+}
