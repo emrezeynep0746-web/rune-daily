@@ -1,0 +1,260 @@
+{
+ "date": "2026-12-05",
+ "generated": "2026-12-03T02:24:01.291Z",
+ "model": "claude-sonnet-5-5",
+ "prompts": [],
+ "chars": [
+  {
+   "id": 369,
+   "n": "Hatsuharu Souma",
+   "names": [
+    "Hatsuharu Souma",
+    "Hatsuharu",
+    "Souma",
+    "Hatsuharu Soma",
+    "Black Haru",
+    "White Haru",
+    "Haru"
+   ],
+   "img": "https://s4.anilist.co/file/anilistcdn/character/large/b369-NDFi2A2BzqO6.png",
+   "aid": 105334,
+   "a": "Fruits Basket",
+   "altA": [
+    "Fruits Basket (2019)",
+    "Fruits Basket: 1st Season",
+    "Fruits Basket (Zenpen)",
+    "Furuba",
+    "Fruba",
+    "フルバ",
+    "水果篮子（第一季）",
+    "水果篮子（2019）",
+    "เสน่ห์สาวข้าวปั้น",
+    "Корзинка фруктов"
+   ],
+   "y": 2019
+  },
+  {
+   "id": 1427,
+   "n": "Rena Ryuuguu",
+   "names": [
+    "Rena Ryuuguu",
+    "Rena",
+    "Ryuuguu"
+   ],
+   "img": "https://s4.anilist.co/file/anilistcdn/character/large/b1427-28AR4oy0y2Hw.png",
+   "aid": 934,
+   "a": "When They Cry",
+   "altA": [
+    "Higurashi no Naku Koro ni",
+    "When the Cicadas Cry",
+    "Higurashi: When They Cry",
+    "Cuando las Cigarras Lloran",
+    "Quando as Cigarras Choram",
+    "쓰르라미 울 적에",
+    "כשהציקדות בוכות",
+    "Hinamizawa, le village maudit",
+    "Higurashi When They Cry (2006 anime version) ",
+    "ยามเมื่อเหล่าจักจั่นกรีดร้อง",
+    "Khi ve sầu ngân",
+    "Higurashi: Όταν Κλαίνε τα Τζιτζίκια",
+    "Gdy zapłaczą cykady"
+   ],
+   "y": 2006
+  },
+  {
+   "id": 89836,
+   "n": "Jeanne",
+   "names": [
+    "Jeanne",
+    "The Hellfire Witch",
+    "Lord Ruthven's Bourreau"
+   ],
+   "img": "https://s4.anilist.co/file/anilistcdn/character/large/b89836-xLr4mkxojjc3.png",
+   "aid": 131646,
+   "a": "The Case Study of Vanitas",
+   "altA": [
+    "Vanitas no Carte",
+    "Vanitas no Karte",
+    "Les Mémoires de Vanitas",
+    "瓦尼塔斯的手记",
+    "บันทึกแวมไพร์วานิทัส"
+   ],
+   "y": 2021
+  },
+  {
+   "id": 22552,
+   "n": "Meme Oshino",
+   "names": [
+    "Meme Oshino",
+    "Meme",
+    "Oshino"
+   ],
+   "img": "https://s4.anilist.co/file/anilistcdn/character/large/b22552-CZz1T3AjRyVd.png",
+   "aid": 5081,
+   "a": "Bakemonogatari",
+   "altA": [
+    "Monster Tale",
+    "化物语",
+    "ปกรณัมของเหล่าภูต",
+    "Monogatari"
+   ],
+   "y": 2009
+  },
+  {
+   "id": 36765,
+   "n": "Kazuto Kirigaya",
+   "names": [
+    "Kazuto Kirigaya",
+    "Kazuto",
+    "Kirigaya",
+    "Kirito (キリト)",
+    "The Black Swordsman",
+    "Papa (パパ)",
+    "Daddy"
+   ],
+   "img": "https://s4.anilist.co/file/anilistcdn/character/large/b36765-BnLbXg0Tzzh9.png",
+   "aid": 11757,
+   "a": "Sword Art Online",
+   "altA": [
+    "S.A.O",
+    "SAO",
+    "אומנות החרב אונליין",
+    "刀剑神域",
+    "ซอร์ดอาร์ตออนไลน์",
+    "Мастера меча онлайн"
+   ],
+   "y": 2012
+  }
+ ],
+ "songs": [
+  {
+   "aid": 21,
+   "a": "ONE PIECE",
+   "alt": [
+    "All'arrembaggio!",
+    "Tutti all'arrembaggio!",
+    "OP"
+   ],
+   "t": "We Are!",
+   "by": "Kitadani Hiroshi",
+   "type": "OP",
+   "y": 1999,
+   "st": "Toei Animation",
+   "ge": "Action / Adventure",
+   "audio": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/04/bc/39/04bc393e-ef31-9dc8-02c8-d81dc374eab4/mzaf_9305643876212171362.plus.aac.p.m4a",
+   "video": "",
+   "s": 25,
+   "e": 45,
+   "yt": "dWO3fgVjqAo",
+   "ytAlt": [
+    "4swjaFUunlI",
+    "fVBPA5qkHuc",
+    "EeEMSAi4X10",
+    "bjepMSjR7f4"
+   ]
+  },
+  {
+   "aid": 1735,
+   "a": "Naruto: Shippuden",
+   "alt": [
+    "NARUTO: Shippuuden",
+    "Naruto Shippuuden",
+    "Naruto Shippuden"
+   ],
+   "t": "Blue Bird",
+   "by": "Ikimono-gakari",
+   "type": "OP",
+   "y": 2007,
+   "st": "Studio Pierrot",
+   "ge": "Action / Adventure",
+   "audio": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/9a/a5/c3/9aa5c3d6-b763-a852-e3f2-60f5270f196e/mzaf_13214537326205111491.plus.aac.p.m4a",
+   "video": "",
+   "s": 25,
+   "e": 45,
+   "yt": "frv-NfdsyoU",
+   "ytAlt": []
+  },
+  {
+   "aid": 21858,
+   "a": "Little Witch Academia (TV)",
+   "alt": [
+    "LWA (TV)",
+    "Det lille hekseakademiet"
+   ],
+   "t": "Mind Conductor",
+   "by": "YURiKA",
+   "type": "OP",
+   "y": 2017,
+   "st": "TRIGGER",
+   "ge": "Comedy / Fantasy",
+   "audio": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview125/v4/58/f4/e2/58f4e229-2fe2-66ed-a4f9-d294a6f349f1/mzaf_4685884731453116024.plus.aac.p.m4a",
+   "video": "",
+   "s": 0,
+   "e": 20
+  },
+  {
+   "aid": 3588,
+   "a": "Soul Eater",
+   "alt": [],
+   "t": "Resonance",
+   "by": "T.M.Revolution",
+   "type": "OP",
+   "y": 2008,
+   "st": "bones",
+   "ge": "Action / Adventure",
+   "audio": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/88/ce/c3/88cec3d7-3306-74cc-2319-d178e121923f/mzaf_1611961246795320310.plus.aac.p.m4a",
+   "video": "",
+   "s": 25,
+   "e": 45,
+   "yt": "WGJgq80JVq8",
+   "ytAlt": [
+    "Abl6F_2GyQk",
+    "KqDBwIJC-AI",
+    "pG0aIQlVaaQ"
+   ]
+  },
+  {
+   "aid": 105310,
+   "a": "Fire Force",
+   "alt": [
+    "Enen no Shouboutai"
+   ],
+   "t": "Inferno",
+   "by": "Mrs. GREEN APPLE",
+   "type": "OP",
+   "y": 2019,
+   "st": "david production",
+   "ge": "Action / Drama",
+   "audio": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/ac/c0/17/acc017cc-c110-03bb-c94a-8195e6568698/mzaf_17290573489629338079.plus.aac.p.m4a",
+   "video": "",
+   "s": 25,
+   "e": 45,
+   "yt": "gjwtq9uT9E8",
+   "ytAlt": []
+  }
+ ],
+ "clip": {
+  "aid": 98034,
+  "a": "The Disastrous Life of Saiki K. Season 2",
+  "alt": [
+   "Saiki Kusuo no Ψ-nan 2",
+   "Saiki Kusuo no Psi Nan 2"
+  ],
+  "video": "",
+  "s": 35,
+  "e": 50,
+  "clues": [
+   "This comedy series is a sequel season that aired in 2018.",
+   "Its protagonist is a teenager who wants nothing more than a quiet, ordinary school life.",
+   "The hero was born with nearly every supernatural power imaginable, yet he treats them as a burden.",
+   "Most of the humor comes from the hero's deadpan inner monologue as he reacts to his eccentric classmates.",
+   "The hero is a pink-haired psychic named Kusuo Saiki."
+  ],
+  "yt": "RChRfCHWsOI",
+  "ytAlt": [
+   "lGwfc1sIWTk",
+   "cVASKlpSVVY",
+   "KKMZTe2Q23w"
+  ]
+ }
+}
