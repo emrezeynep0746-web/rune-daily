@@ -3,9 +3,10 @@ name: Daily content
 # Fills today (UTC) and the next 2 days, skipping days that already exist.
 # GitHub can delay scheduled runs by hours, so this runs twice a day and always covers today first.
 on:
-  schedule:
-    - cron: '30 20 * * *'
-    - cron: '15 3 * * *'
+  # PAUSED (no automatic runs, so no Claude API costs). To resume, uncomment these three lines:
+  # schedule:
+  #   - cron: '30 20 * * *'
+  #   - cron: '15 3 * * *'
   workflow_dispatch:
     inputs:
       date:
