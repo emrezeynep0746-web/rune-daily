@@ -1,0 +1,269 @@
+{
+ "date": "2026-12-06",
+ "generated": "2026-12-04T04:22:46.271Z",
+ "model": "claude-sonnet-5-5",
+ "prompts": [],
+ "chars": [
+  {
+   "id": 174190,
+   "n": "Anna Yamada",
+   "names": [
+    "Anna Yamada",
+    "Anna",
+    "Yamada"
+   ],
+   "img": "https://s4.anilist.co/file/anilistcdn/character/large/b174190-Yl9xcIc5VTtI.jpg",
+   "aid": 153152,
+   "a": "The Dangers in My Heart",
+   "altA": [
+    "Boku no Kokoro no Yabai Yatsu",
+    "BokuYaba",
+    "เธอผู้อันตรายต่อใจผม",
+    "내 마음의 위험한 녀석",
+    "我內心的糟糕念頭",
+    "僕ヤバ",
+    "Peligros en mi corazón",
+    "Czarne chmury w moim sercu"
+   ],
+   "y": 2023
+  },
+  {
+   "id": 18769,
+   "n": "Tetsuya Kuroko",
+   "names": [
+    "Tetsuya Kuroko",
+    "Tetsuya",
+    "Kuroko",
+    "The Phantom Sixth Member",
+    "Tetsu",
+    "Kurokocchi",
+    "Kuro-chin"
+   ],
+   "img": "https://s4.anilist.co/file/anilistcdn/character/large/b18769-1SOeKdgkjBef.png",
+   "aid": 21170,
+   "a": "Assassination Classroom Second Season",
+   "altA": [
+    "Ansatsu Kyoushitsu 2nd Season",
+    "فصل الاغتيال 2",
+    "Klasa skrytobójców 2",
+    "Assassination Classroom Season 2"
+   ],
+   "y": 2016
+  },
+  {
+   "id": 89897,
+   "n": "Kyouka Jirou",
+   "names": [
+    "Kyouka Jirou",
+    "Kyouka",
+    "Jirou",
+    "Kyoka Jiro",
+    "Hearing Hero: Earphone Jack"
+   ],
+   "img": "https://s4.anilist.co/file/anilistcdn/character/large/b89897-5vU7N3ayiKRr.png",
+   "aid": 21459,
+   "a": "My Hero Academia",
+   "altA": [
+    "Boku no Hero Academia",
+    "BNHA",
+    "MHA",
+    "나의 히어로 아카데미아 1기",
+    "나히아 1기",
+    "אקדמיית הגיבורים שלי",
+    "我的英雄学院",
+    "มายฮีโร่ อคาเดเมีย",
+    "أكاديميتي للأبطال",
+    "Η Δική Μου Ακαδημία Ηρώων",
+    "Akademia bohaterów",
+    "Моя геройская академия",
+    "Hősakadémia",
+    "Học Viện Anh Hùng"
+   ],
+   "y": 2016
+  },
+  {
+   "id": 81645,
+   "n": "Atsuko Kagari",
+   "names": [
+    "Atsuko Kagari",
+    "Atsuko",
+    "Kagari",
+    "Akko"
+   ],
+   "img": "https://s4.anilist.co/file/anilistcdn/character/large/81645-dvD1Ac67IkpJ.png",
+   "aid": 21858,
+   "a": "Little Witch Academia",
+   "altA": [
+    "Little Witch Academia (TV)",
+    "LWA (TV)",
+    "小魔女学园",
+    "Det lille hekseakademiet",
+    "האקדמיה למכשפות קטנות"
+   ],
+   "y": 2017
+  },
+  {
+   "id": 130716,
+   "n": "Iris",
+   "names": [
+    "Iris",
+    "Sister (シスター)",
+    "Tenshi (天使)",
+    "Angel"
+   ],
+   "img": "https://s4.anilist.co/file/anilistcdn/character/large/n130716-5564jUgQxK9a.png",
+   "aid": 105310,
+   "a": "Fire Force",
+   "altA": [
+    "Enen no Shouboutai",
+    "หน่วยผจญคนไฟลุก",
+    "כוח האש",
+    "Полум'яні вогнеборці",
+    "Пламенный отряд"
+   ],
+   "y": 2019
+  }
+ ],
+ "songs": [
+  {
+   "aid": 145139,
+   "a": "Demon Slayer: Kimetsu no Yaiba Swordsmith Village Arc",
+   "alt": [
+    "Kimetsu no Yaiba: Katanakaji no Sato-hen",
+    "KnY 3",
+    "Demon Slayer: Kimetsu no Yaiba - Le village des forgerons"
+   ],
+   "t": "Kizuna no Kiseki",
+   "by": "MAN WITH A MISSION x milet",
+   "type": "OP",
+   "y": 2023,
+   "st": "ufotable",
+   "ge": "Action / Adventure",
+   "audio": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/d5/83/37/d583377d-2838-c953-0d1d-9623715987b8/mzaf_3797477771085865228.plus.aac.p.m4a",
+   "video": "",
+   "s": 25,
+   "e": 45,
+   "yt": "pVIKv59Muf8",
+   "ytAlt": []
+  },
+  {
+   "aid": 21202,
+   "a": "KONOSUBA -God's blessing on this wonderful world!",
+   "alt": [
+    "Kono Subarashii Sekai ni Shukufuku wo!",
+    "Konosuba",
+    "Kono Subarashii Sekai ni Syukufuku wo!",
+    "Konosuba: Un mundo maravilloso!"
+   ],
+   "t": "Fantastic Dreamer",
+   "by": "Machico",
+   "type": "OP",
+   "y": 2016,
+   "st": "Studio DEEN",
+   "ge": "Adventure / Comedy",
+   "audio": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview115/v4/2e/73/ff/2e73ff1d-48b2-ba29-9988-6e38dc60ae68/mzaf_8893982320474129165.plus.aac.p.m4a",
+   "video": "",
+   "s": 0,
+   "e": 20
+  },
+  {
+   "aid": 114535,
+   "a": "To Your Eternity",
+   "alt": [
+    "Fumetsu no Anata e",
+    "To You, the Immortal",
+    "Uma vida imortal",
+    "A te, l'immortale",
+    "Untukmu yang Abadi"
+   ],
+   "t": "Anytime Anywhere",
+   "by": "milet",
+   "type": "OP",
+   "y": 2021,
+   "st": "Brain's Base",
+   "ge": "Adventure / Drama",
+   "audio": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/5e/37/bc/5e37bc4d-24f4-2bb8-9167-03ff36eff3ef/mzaf_12019400102538358885.plus.aac.p.m4a",
+   "video": "",
+   "s": 0,
+   "e": 20
+  },
+  {
+   "aid": 101474,
+   "a": "Overlord III",
+   "alt": [
+    "Over Lord 3"
+   ],
+   "t": "VORACITY",
+   "by": "MYTH & ROID",
+   "type": "OP",
+   "y": 2018,
+   "st": "MADHOUSE",
+   "ge": "Action / Adventure",
+   "audio": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/d2/5b/f7/d25bf7ae-d296-0410-debe-6a90842904ab/mzaf_7309078861887107577.plus.aac.p.m4a",
+   "video": "",
+   "s": 25,
+   "e": 45,
+   "yt": "vci9YwpFFcA",
+   "ytAlt": [
+    "hmeLjupbXBs",
+    "qf9_o8heIEk"
+   ]
+  },
+  {
+   "aid": 110277,
+   "a": "Attack on Titan Final Season",
+   "alt": [
+    "Shingeki no Kyojin: The Final Season",
+    "SnK 4",
+    "AoT 4",
+    "Shingeki no Kyojin 4",
+    "Attack on Titan Season 4"
+   ],
+   "t": "The Rumbling",
+   "by": "SiM",
+   "type": "OP",
+   "y": 2021,
+   "st": "MAPPA",
+   "ge": "Action / Drama",
+   "audio": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/42/81/ee/4281ee26-10b9-b596-0b33-eede676753eb/mzaf_11152246900383586621.plus.aac.p.m4a",
+   "video": "",
+   "s": 25,
+   "e": 45,
+   "yt": "Tmyd04xkr6E",
+   "ytAlt": [
+    "EtjQVqXUPHo",
+    "2S4qGKmzBJE",
+    "9l9Wa-5ph6o",
+    "xCKtwh8XI7M",
+    "INQzrLoekL8"
+   ]
+  }
+ ],
+ "clip": {
+  "aid": 20993,
+  "a": "Seraph of the End: Battle in Nagoya",
+  "alt": [
+   "Owari no Seraph: Nagoya Kessen-hen",
+   "OwaSera 2",
+   "Seraph of the End: El Reino de los Vampiros"
+  ],
+  "video": "",
+  "s": 24,
+  "e": 39,
+  "clues": [
+   "This series is set in a world where a deadly virus wiped out most of humanity.",
+   "It was produced by a studio best known for its work on a famous giant-hunting series.",
+   "Its second season (2015) is set largely in a major Japanese city far from Tokyo.",
+   "The story follows a young man trying to find a way to turn a vampire friend back into a human.",
+   "The protagonist Yuuichirou trains with Cursed Gear as the Moon Demon Company heads to Nagoya."
+  ],
+  "yt": "KRYkpjKW9sQ",
+  "ytAlt": [
+   "kNv4gyzLhG0",
+   "8Vf_QfkNe9c",
+   "_63seZTwaw8",
+   "qpul1vn5zUY",
+   "dTVnXhMwmrY"
+  ]
+ }
+}
